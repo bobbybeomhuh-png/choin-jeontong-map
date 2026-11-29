@@ -6,11 +6,11 @@ import * as THREE from 'three';
 let _thin=null,_mat=null,_cap=null,_arch=null,_door=null;
 function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function stoneCanvas(seed,dressed,thin=false){const W=512,H=512,c=document.createElement('canvas');c.width=W;c.height=H;const q=c.getContext('2d'),r=rng(seed);
- q.fillStyle='#57524a';q.fillRect(0,0,W,H);
- const rows=[];let y=0;while(y<H){const h=thin?7+r()*9:dressed?40+r()*14:24+r()*30;rows.push(h);y+=h}const k=H/y;
- y=0;for(const rh0 of rows){const rh=rh0*k;let x=-r()*60;while(x<W){const w=thin?rh*(3+r()*5):dressed?rh*(1.6+r()*1.2):rh*(1+r()*1.8);
-   const v=thin?118+r()*52:dressed?168+r()*30:132+r()*52,wa=thin?r()*8-6:r()*10-3;for(const ox of[0,-W,W]){const x0=x+ox+2,y0=y+2,ww=w-4,hh=rh-4;if(x0>W||x0+ww<0)continue;
-    q.beginPath();const j=()=>dressed?r()*1.5:r()*5;q.moveTo(x0+j(),y0+j());q.lineTo(x0+ww-j(),y0+j());q.lineTo(x0+ww-j(),y0+hh-j());q.lineTo(x0+j(),y0+hh-j());q.closePath();
+ q.fillStyle=thin?'#3a352e':'#57524a';q.fillRect(0,0,W,H);
+ const rows=[];let y=0;while(y<H){const h=thin?(r()<.12?24+r()*14:10+r()*14):dressed?40+r()*14:24+r()*30;rows.push(h);y+=h}const k=H/y;
+ y=0;for(const rh0 of rows){const rh=rh0*k;let x=-r()*60;while(x<W){const w=thin?rh*(2.2+r()*4.5):dressed?rh*(1.6+r()*1.2):rh*(1+r()*1.8);
+   const v=thin?108+r()*44:dressed?168+r()*30:132+r()*52,wa=thin?r()*12-2:r()*10-3;for(const ox of[0,-W,W]){const x0=x+ox+2,y0=y+2,ww=w-4,hh=rh-4;if(x0>W||x0+ww<0)continue;
+    q.beginPath();const j=()=>dressed?r()*1.5:thin?r()*3.5:r()*5;/* 11/29 삼년산성 실사 대조: 5~12cm 고른 얇은 줄(타일처럼) → 8~25cm 판석에 가끔 두꺼운 돌, 길이·색(회갈~녹슨 갈색) 들쭉날쭉, 줄눈 짙게 */q.moveTo(x0+j(),y0+j());q.lineTo(x0+ww-j(),y0+j());q.lineTo(x0+ww-j(),y0+hh-j());q.lineTo(x0+j(),y0+hh-j());q.closePath();
     const g=q.createLinearGradient(x0,y0,x0+ww*.3,y0+hh);g.addColorStop(0,`rgb(${v+wa+16|0},${v+12|0},${v-wa+2|0})`);g.addColorStop(1,`rgb(${v+wa-18|0},${v-20|0},${v-wa-28|0})`);q.fillStyle=g;q.fill()}
    x+=w}y+=rh}
  /* 얼룩·이끼 */for(let i=0;i<260;i++){const a=r()*.08;q.fillStyle=r()<.5?`rgba(60,70,40,${a})`:`rgba(30,28,24,${a})`;q.beginPath();q.arc(r()*W,r()*H,4+r()*22,0,7);q.fill()}
