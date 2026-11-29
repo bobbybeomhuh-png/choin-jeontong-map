@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
-import {tex,noise,mulb,materials,hipRoof} from './sungnyemun.js';
+import {tex,noise,mulb,materials,hipRoof,ageMat} from './sungnyemun.js';
 import {tamePineRoots} from './treekit.js';
 import {JG_COL} from './suwon_col.js';
 const MURL=k=>new URL('../models/suwon/'+k+'.glb',import.meta.url).href;
@@ -18,7 +18,7 @@ export function buildSuwon(opts={}){const mini=!!opts.mini;const MT=materials();
  const gl=new GLTFLoader();const dr=new DRACOLoader();dr.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/');gl.setDRACOLoader(dr);
  const TL=new THREE.TextureLoader();
  /* 모델 놓기: h 높이 맞춤, len 긴 변 맞춤, 없으면 원래 크기. 바닥을 y에 붙이고 가운데 정렬 */
- function place(k,{x,y=0,z,h=null,len=null,ry=0,cb=null}={}){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;G.add(g);if(mini)return g;gl.load(MURL(k),m=>{const o=m.scene;o.traverse(e=>{if(e.isMesh){e.castShadow=true;e.receiveShadow=true}});o.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(o),s=b.getSize(V(0,0,0));const sc=h?h/s.y:len?len/Math.max(s.x,s.z):1;o.scale.setScalar(sc);
+ function place(k,{x,y=0,z,h=null,len=null,ry=0,cb=null}={}){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;G.add(g);if(mini)return g;gl.load(MURL(k),m=>{const o=m.scene;o.traverse(e=>{if(e.isMesh){e.castShadow=true;e.receiveShadow=true;/* 11/29 실사 대조: 장안문 성벽 돌이 깨끗한 회색 벽돌 반복 → 누런 화강암빛+빗물 때·얼룩 */const mm=e.material;if(mm&&!Array.isArray(mm)&&/^MI_T_(CW_|B_CastleWall|Fortification|B_GateHouse|B_Arch|G_Arch)/.test(mm.name||'')&&!mm.userData.aged){mm.color.multiply(new THREE.Color(0xe6dccb));ageMat(mm,{fade:.05,dirt:.45,key:'jgw'})}}});o.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(o),s=b.getSize(V(0,0,0));const sc=h?h/s.y:len?len/Math.max(s.x,s.z):1;o.scale.setScalar(sc);
    o.position.set(-(b.min.x+b.max.x)/2*sc,-b.min.y*sc,-(b.min.z+b.max.z)/2*sc);g.add(o);if(cb)cb(o)},undefined,e=>console.warn('모델 못 불러옴',k,e));return g}
  /* ---------- 땅: 잔디, 앞마당 흙길 ---------- */
  {const GT=tex(256,256,(q,w,h)=>{q.fillStyle='#7a9a4c';q.fillRect(0,0,w,h);noise(q,w,h,7000,['#86a85a','#6a8a40','#8fae60'],2)});GT.wrapS=GT.wrapT=THREE.RepeatWrapping;GT.repeat.set(50,50);const gr=new THREE.Mesh(new THREE.PlaneGeometry(320,320),new THREE.MeshStandardMaterial({map:GT,roughness:1}));gr.rotation.x=-Math.PI/2;gr.position.y=.01;gr.receiveShadow=true;G.add(gr);
