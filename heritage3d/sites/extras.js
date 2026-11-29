@@ -10,11 +10,11 @@ import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
 import {tex,noise,mulb,materials,hipRoof} from './sungnyemun.js';
 import {buildMarket} from './market.js';
 import {COURTS} from './envkit.js';
-import {placeHanok,footOf} from './hanokkit.js';
+import {placeHanok,footOf,thatchify} from './hanokkit.js';
 import {buildHall} from './hallkit.js';
 const U=p=>new URL('../models/'+p+'.glb',import.meta.url).href;
 const gl=new GLTFLoader();{const d=new DRACOLoader();d.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/');gl.setDRACOLoader(d)}
-const CACHE={};function getModel(p,cb){if(!CACHE[p])CACHE[p]=new Promise(res=>gl.load(U(p),m=>res(m.scene),undefined,()=>res(null)));CACHE[p].then(s=>s&&cb(s))}
+const CACHE={};function getModel(p,cb){if(!CACHE[p])CACHE[p]=new Promise(res=>gl.load(U(p),m=>{/* 11/29: 초가 지붕 볏짚 사진 결(hanokkit과 같게) */if(/choga/.test(p))try{thatchify(m.scene)}catch(e){}res(m.scene)},undefined,()=>res(null)));CACHE[p].then(s=>s&&cb(s))}
 /* 초가: [종류 1|2, x, z, ry]  1=ㄱ자 집(약 15x14m), 2=일자 집(약 23x7m) */
 const SITES={
  wolji:{village:false,pines:[[-40,30,10],[40,30,9],[-42,-36,10],[40,-36,11]],fx:[]},
