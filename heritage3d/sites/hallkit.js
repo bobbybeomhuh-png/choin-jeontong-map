@@ -8,7 +8,7 @@ let _K=null;function kitMats(){if(_K)return _K;const MT=materials();
  /* 띠살문: 세로 살 촘촘, 위·가운데·아래에 가로 띠 */
  const DOOR=tex(128,512,(q,w,h)=>{q.fillStyle='#efe6cf';q.fillRect(0,0,w,h);q.strokeStyle='#6a4024';q.lineWidth=12;q.strokeRect(6,6,w-12,h-12);q.lineWidth=3;for(let x=18;x<w-10;x+=12){q.beginPath();q.moveTo(x,10);q.lineTo(x,h-10);q.stroke()}for(const yc of[64,256,448])for(let k=-2;k<=2;k++){q.beginPath();q.moveTo(10,yc+k*9);q.lineTo(w-10,yc+k*9);q.stroke()}q.fillStyle='rgba(120,80,40,.08)';q.fillRect(0,h*.55,w,h*.45)});
  /* 빗살창(창 칸) */
- const WIN=tex(256,256,(q,w,h)=>{q.fillStyle='#efe6cf';q.fillRect(0,0,w,h);q.strokeStyle='#6a4024';q.lineWidth=4;for(let k=-h;k<w+h;k+=18){q.beginPath();q.moveTo(k,0);q.lineTo(k+h,h);q.stroke();q.beginPath();q.moveTo(k,h);q.lineTo(k+h,0);q.stroke()}q.lineWidth=14;q.strokeRect(7,7,w-14,h-14)});
+ /* 11/29 실사 대조: 칸 하나에 가는 빗살만 촘촘해 멀리서 바구니 짠 무늬(모아레) → 분합문 세 짝(문울거미 세로대·가운데 띠)+살 간격 넓히고 굵게, 살 사이 창호지 */const WIN=tex(256,256,(q,w,h)=>{q.fillStyle='#efe6cf';q.fillRect(0,0,w,h);q.strokeStyle='#5e3420';q.lineWidth=5;for(let k=-h;k<w+h;k+=26){q.beginPath();q.moveTo(k,0);q.lineTo(k+h,h);q.stroke();q.beginPath();q.moveTo(k,h);q.lineTo(k+h,0);q.stroke()}q.fillStyle='#5a2e1c';for(const x of[w/3,2*w/3])q.fillRect(x-6,0,12,h);q.fillRect(0,h*.6-5,w,10);q.lineWidth=14;q.strokeStyle='#5a2e1c';q.strokeRect(7,7,w-14,h-14)});
  /* 머름: 낮은 판, 칸막이 */
  const MEO=tex(256,64,(q,w,h)=>{q.fillStyle='#8a5a34';q.fillRect(0,0,w,h);q.fillStyle='#6a4024';for(let x=0;x<=w;x+=64)q.fillRect(x-4,0,8,h);q.fillRect(0,0,w,8);q.fillRect(0,h-8,w,8);q.fillStyle='rgba(255,220,170,.12)';for(let x=8;x<w;x+=64)q.fillRect(x+4,12,48,h-24)});
  /* 난간 청판: 풍혈(구멍 무늬) */
