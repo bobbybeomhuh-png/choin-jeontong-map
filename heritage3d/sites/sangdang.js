@@ -4,7 +4,7 @@
    놀이: 산성 병사 우물고누(우리 옛 땅따먹기 놀이 '고누' 가운데 가장 쉬운 우물고누를 컴퓨터와 둬요. 말이 움직일 곳이 없게 막으면 이겨요. 컴퓨터와 차례로 두기, 새 방식), 발굴 탐지, 밤 등. */
 import * as THREE from 'three';
 import {buildHall} from './hallkit.js';
-import {lumpyHill} from './treekit.js';
+import {lumpyHill,plantBroad} from './treekit.js';
 import {fortWall,archGate} from './seongkit.js';
 import {placeHanok} from './hanokkit.js';
 import {tex,mulb} from './sungnyemun.js';
@@ -88,4 +88,5 @@ export function buildSangdang(opts={}){const mini=!!opts.mini;const G=new THREE.
   npc:[['science',[[-6,RW*.9+8],[6,RW*.9+8],[6,RW*.9+14],[-6,RW*.9+14]]]],bounds:[-46,46,-44,56],level:()=>'청주 상당산성',camCap:()=>Infinity,
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:2.2,ox:0,oz:4,draw(g,X,Z,S){g.fillStyle='#7a9448';g.fillRect(0,0,300,300)}}};
+ /* 11/29 실제 대조: 성 안이 나무 하나 없는 민 잔디 → 성벽 안쪽 비탈을 따라 활엽수 숲띠(실제 상당산성 안 둘레숲), 길·건물·연못·빛기둥은 비움 */if(!mini){G.updateMatrixWorld(true);const rc=new THREE.Raycaster(),dn=new THREE.Vector3(0,-1,0),L=[];const free=(x,z)=>!solids.some(q=>q.cx!==undefined?Math.hypot(x-q.cx,z-q.cz)<(q.r||1)+2.5:(x>q.x0-2.5&&x<q.x1+2.5&&z>q.z0-2.5&&z<q.z1+2.5))&&Math.hypot((x-8)/1.3,z+12)>11&&Math.abs(x)>3.5;for(let i=0;i<70&&L.length<26;i++){const a=r()*Math.PI*2,rr=RW-6-r()*9,x=Math.cos(a)*rr,z=Math.sin(a)*rr*.9;if(!free(x,z))continue;rc.set(new THREE.Vector3(x,60,z),dn);const h=rc.intersectObjects(G.children,true).find(e=>e.face&&e.face.normal.y>.5);const y=h?h.point.y:0;if(y>6)continue;L.push([x,y-.1,z,r()*6,.8+r()*.5,[0x4f7f3a,0x5a8a40,0x466e34][i%3]])}if(L.length)plantBroad(G,L,{shadow:true})}
  return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:RW*.9+12,yaw:Math.PI},size:{}},meta)}
