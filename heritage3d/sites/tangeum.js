@@ -12,7 +12,7 @@ export function buildTangeum(opts={}){const mini=!!opts.mini;const G=new THREE.G
  const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.9},o));
  const sp=(x,z,rr,t,h)=>spots.push({x,y:0,z,r:rr,t,h});
  {const GT=tex(256,256,(q,w,h)=>{q.fillStyle='#fff';q.fillRect(0,0,w,h);for(let i=0;i<3000;i++){const v=200+(r()*55|0);q.fillStyle=`rgb(${v},${v},${v})`;q.fillRect(r()*w,r()*h,2,2)}},[60,60]);const gr=new THREE.Mesh(new THREE.PlaneGeometry(220,220),new THREE.MeshStandardMaterial({map:GT,color:0x6e9448,roughness:1}));gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;G.add(gr)}
- /* 남한강(북)·달천(서) 합류 */const WM=M(0x4a7e98,{roughness:.15,metalness:.08});{const n=new THREE.Mesh(new THREE.PlaneGeometry(200,60),WM);n.rotation.x=-Math.PI/2;n.position.set(0,.06,-58);G.add(n);const w=new THREE.Mesh(new THREE.PlaneGeometry(40,120),WM);w.rotation.x=-Math.PI/2;w.position.set(-62,.06,10);G.add(w)}
+ /* 남한강(북)·달천(서) 합류 */const WM=M(0x233f42,{roughness:.18,metalness:.08});/* 11/29 실사 대조: 수영장 파랑(0x4a7e98) → 남한강·달천 합수머리의 짙은 녹청 강물빛 */{const n=new THREE.Mesh(new THREE.PlaneGeometry(200,60),WM);n.rotation.x=-Math.PI/2;n.position.set(0,.06,-58);G.add(n);const w=new THREE.Mesh(new THREE.PlaneGeometry(40,120),WM);w.rotation.x=-Math.PI/2;w.position.set(-62,.06,10);G.add(w)}
  for(let i=0;i<9;i++){const h=new THREE.Mesh(new THREE.SphereGeometry(22+r()*8,14,8,0,Math.PI*2,0,Math.PI/2),M(0x4a6a3a,{flatShading:true}));h.scale.y=.6;h.position.set(-80+i*20,0,-104-r()*8);G.add(h)}
  /* 소나무 숲: 11/23 품질 — 덩어리 나무를 지우고 실제 소나무 모델(extras pines)로 */
  const ST=M(0xa8a296),ROCK=M(0x8e8a7e,{flatShading:true});
