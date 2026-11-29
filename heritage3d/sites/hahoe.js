@@ -6,7 +6,7 @@ import {mergeVertices as __mgV} from 'three/addons/utils/BufferGeometryUtils.js'
 import {tex,mulb,materials,hipRoof} from './sungnyemun.js';
 import {placeHanok,hanokWall} from './hanokkit.js';
 import {stoneLantern} from './stonekit.js';
-export function buildHahoe(opts={}){const mini=!!opts.mini;const MT=materials();const G=new THREE.Group();const solids=[],cam=[],spots=[];const r=mulb(517);
+export function buildHahoe(opts={}){globalThis.__WALLSTYLE='todam';const mini=!!opts.mini;const MT=materials();const G=new THREE.Group();const solids=[],cam=[],spots=[];const r=mulb(517);
  const TOUCH=typeof matchMedia!=='undefined'&&matchMedia('(pointer:coarse)').matches;
  const S=(x0,x1,y0,y1,z0,z1)=>solids.push({x0:Math.min(x0,x1),x1:Math.max(x0,x1),y0,y1,z0:Math.min(z0,z1),z1:Math.max(z0,z1)});
  const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.9},o));
