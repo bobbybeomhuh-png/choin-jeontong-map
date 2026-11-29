@@ -11,3 +11,4 @@ sand.jpg     = sandstone_blocks_08 (2026-11-28)
 gidan.jpg    = stone_block_wall (회색 보정, 2026-11-28)
 rock.jpg     = rock_wall_02 (2026-11-28)
 thatch.jpg, thatch_n.jpg = Poly Haven CC0 'reed_roof_04' 1k (diff, nor_gl) 2026-11-29 초가 지붕용
+fortwall.jpg, fortwall_n.jpg = Poly Haven CC0 'stone_wall' 1k (diff, nor_gl) 2026-11-29 산성 막돌 성벽
