@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import {lumpyHill} from './treekit.js';
 import {curvedRoof,buildHall} from './hallkit.js';
-import {tex,mulb} from './sungnyemun.js';
+import {tex,mulb,materials} from './sungnyemun.js';
 export function buildByeongsan(opts={}){const mini=!!opts.mini;const G=new THREE.Group();const solids=[],cam=[],spots=[];const r=mulb(1572);
  const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.9},o));
  const sp=(x,z,rr,t,h)=>spots.push({x,y:0,z,r:rr,t,h});
@@ -73,4 +73,5 @@ export function buildByeongsan(opts={}){const mini=!!opts.mini;const G=new THREE
   npc:[['science',[[-6,26],[6,26],[6,32],[-6,32]]]],bounds:[-60,60,-50,46],level:()=>'안동 병산서원',camCap:()=>Infinity,
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:2.2,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#86a04c';g.fillRect(0,0,300,300);g.fillStyle='#4a7a8a';g.fillRect(0,Z(47),300,300);g.fillStyle='#b8a080';g.fillRect(X(-24),Z(20),48*S,1.5*S);g.fillStyle='#8a6a4a';g.fillRect(X(-10.5),Z(6),21*S,6*S)}}};
+ /* 11/29 실제 대조: 서원은 단청 없는 백골집 — 만대루 등 처마 밑 단청 서까래(초록·파랑)를 맨 나무로 */{const MT=materials();const T=tex(128,128,(q,w,h)=>{q.fillStyle='#6a5038';q.fillRect(0,0,w,h);for(let x=0;x<w;x+=16){q.fillStyle='#8a6a48';q.fillRect(x,0,10,h);q.fillStyle='rgba(40,28,18,.35)';q.fillRect(x+9,0,2,h);q.fillStyle='#9a7a55';q.fillRect(x,h-18,10,10)}});const rp=new THREE.MeshStandardMaterial({map:T,roughness:.85,side:THREE.DoubleSide,emissive:0x5a4030,emissiveMap:T,emissiveIntensity:.25});const wd=new THREE.MeshStandardMaterial({color:0x7a5638,roughness:.8});G.traverse(e=>{if(!e.isMesh)return;if(e.material===MT.raft)e.material=rp;else if(e.material===MT.dan2||e.material===MT.dan||e.material===MT.bracket)e.material=wd})}
  return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:36,yaw:Math.PI},size:{}},meta)}
