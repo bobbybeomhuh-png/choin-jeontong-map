@@ -25,7 +25,7 @@ export function buildNamsa(opts={}){const mini=!!opts.mini;const G=new THREE.Gro
  {house(22,26,10,4.6);sp(22,19,3,'사양정사','선비가 학문을 닦던 정사(공부하는 집)예요. 여러 칸의 큰 대청이 시원하게 트였어요.')}
  {const X=20,Z=-12;const t=new THREE.Mesh(new THREE.CylinderGeometry(.3,.45,3,8),M(0x4a3a2a));t.position.set(X,1.5,Z);t.rotation.z=.25;G.add(t);for(let k=0;k<7;k++){const f=new THREE.Mesh(new THREE.SphereGeometry(.9,8,6),M(0xf0d8e0));f.position.set(X+(r()-.5)*3,2.8+r()*1.4,Z+(r()-.5)*3);G.add(f)}solids.push({cx:X,cz:Z,r:.5,y0:0,y1:3});house(28,-16,7,4)}
  sp(18,-7.5,2.6,'원정매','하씨고가 마당의 아주 오래된 매화나무예요. 고려 말 원정공 하즙이 심었다는 이야기가 전해 와요(전해 오는 이야기, 지금 나무는 원래 줄기에서 다시 자란 것).');
- /* 남사천 */{const w=new THREE.Mesh(new THREE.PlaneGeometry(220,6),M(0x5a8a9a,{roughness:.2}));w.rotation.x=-Math.PI/2;w.position.set(0,.04,-46);G.add(w);solids.push({x0:-110,x1:110,y0:-2,y1:3,z0:-49,z1:-43})}
+ /* 남사천 */{const w=new THREE.Mesh(new THREE.PlaneGeometry(220,6),M(0x233f42,{roughness:.2}));w.rotation.x=-Math.PI/2;w.position.set(0,.04,-46);G.add(w);solids.push({x0:-110,x1:110,y0:-2,y1:3,z0:-49,z1:-43})}
  sp(0,-40,3,'남사천','마을을 감싸고 흐르는 냇물이에요. 마을 모양이 반달 같다고 해요.');
  /* 장독 밀기(11/23): 최씨고가 뒤뜰 판 */const BX=-20,BZ=-24;const bg=new THREE.Group();bg.position.set(BX,0,BZ);bg.visible=false;G.add(bg);
  const LV=[["#######","#..#..#","#.$*$.#","#..@..#","#.*$*.#","#.....#","#######"],["########","#...#..#","#.$..$.#","#*#.*..#","#..@#..#","#.$..*.#","#.*$...#","########"],["########","#..#...#","#.$..$.#","#.#*#..#","#.*@.*.#","#..$##.#","#......#","########"]];

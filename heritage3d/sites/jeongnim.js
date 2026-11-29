@@ -15,7 +15,7 @@ export function buildJeongnim(opts={}){const mini=!!opts.mini;const G=new THREE.
  const ST=M(0xb0aa9c),ST2=M(0x9a9486),WALLW=M(0xeee6d4),WOOD=M(0x8a7458),ROOF=M(0x4a4a50);
  /* 회랑 터(낮은 돌 줄) */for(const[w,d,x,z]of[[32,.6,0,-26],[32,.6,0,26],[.6,52,-16,0],[.6,52,16,0]]){const l=new THREE.Mesh(new THREE.BoxGeometry(w,.3,d),ST2);l.position.set(x,.15,z);G.add(l)}
  sp(-12,22,2.4,'회랑 터','절 마당을 네모나게 둘러쌌던 지붕 있는 복도 자리예요. 지금은 낮은 돌로 자리만 보여 줘요.');
- /* 연지 둘 + 중문 터 */for(const s of[-1,1]){const p=new THREE.Mesh(new THREE.PlaneGeometry(8,6),M(0x4a7a8a,{roughness:.2}));p.rotation.x=-Math.PI/2;p.position.set(s*7,.05,34);G.add(p);for(let i=0;i<5;i++){const lf=new THREE.Mesh(new THREE.CircleGeometry(.4,12),M(0x4a8a3a));lf.rotation.x=-Math.PI/2;lf.position.set(s*7+(r()-.5)*6,.07,34+(r()-.5)*4);G.add(lf)}solids.push({x0:s*7-4,x1:s*7+4,y0:0,y1:.3,z0:31,z1:37})}
+ /* 연지 둘 + 중문 터 */for(const s of[-1,1]){const p=new THREE.Mesh(new THREE.PlaneGeometry(8,6),M(0x233f42,{roughness:.2}));p.rotation.x=-Math.PI/2;p.position.set(s*7,.05,34);G.add(p);for(let i=0;i<5;i++){const lf=new THREE.Mesh(new THREE.CircleGeometry(.4,12),M(0x4a8a3a));lf.rotation.x=-Math.PI/2;lf.position.set(s*7+(r()-.5)*6,.07,34+(r()-.5)*4);G.add(lf)}solids.push({x0:s*7-4,x1:s*7+4,y0:0,y1:.3,z0:31,z1:37})}
  sp(0,36,2.6,'연지','중문 앞 연못 두 개예요. 발굴로 자리를 찾아 다시 만들었어요.');
  {const p=new THREE.Mesh(new THREE.BoxGeometry(8,.5,4),ST);p.position.set(0,.25,26);G.add(p);for(let i=0;i<4;i++)for(const s of[-1,1]){const c=new THREE.Mesh(new THREE.CylinderGeometry(.35,.4,.2,10),ST2);c.position.set(-3+i*2,.6,26+s*1.4);G.add(c)}}
  sp(0,29,2.6,'중문 터','절로 들어가던 가운데 문 자리예요. 중문·탑·금당·강당이 한 줄로 서는 것이 백제 절의 배치예요.');

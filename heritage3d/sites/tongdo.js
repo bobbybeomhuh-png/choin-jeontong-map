@@ -13,7 +13,7 @@ export function buildTongdo(opts={}){const mini=!!opts.mini;const G=new THREE.Gr
  const gr=new THREE.Mesh(new THREE.PlaneGeometry(320,240),new THREE.MeshStandardMaterial({map:GT,roughness:1}));gr.rotation.x=-Math.PI/2;gr.position.y=.01;gr.receiveShadow=true;G.add(gr);
  const ST=tex(256,256,(q,w,h)=>{q.fillStyle='#cbbd9c';q.fillRect(0,0,w,h);for(let i=0;i<3000;i++){q.fillStyle=r()<.5?'rgba(160,140,110,.45)':'rgba(230,220,190,.4)';q.fillRect(r()*w,r()*h,2,2)}},[30,10]);
  {const yard=new THREE.Mesh(new THREE.PlaneGeometry(130,34),new THREE.MeshStandardMaterial({map:ST,roughness:1}));yard.rotation.x=-Math.PI/2;yard.position.set(-4,.02,2);yard.receiveShadow=true;G.add(yard);const path=new THREE.Mesh(new THREE.PlaneGeometry(70,4.5),new THREE.MeshStandardMaterial({map:ST,roughness:1}));path.rotation.x=-Math.PI/2;path.position.set(92,.02,0);G.add(path)}
- /* 계곡 시내(입구 남쪽) */{const w=new THREE.Mesh(new THREE.PlaneGeometry(140,7),M(0x4a7a84,{roughness:.15,metalness:.15}));w.rotation.x=-Math.PI/2;w.position.set(70,.04,-14);G.add(w);solids.push({x0:0,x1:140,y0:0,y1:1,z0:-17.5,z1:-10.5})}
+ /* 계곡 시내(입구 남쪽) */{const w=new THREE.Mesh(new THREE.PlaneGeometry(140,7),M(0x233f42,{roughness:.15,metalness:.15}));w.rotation.x=-Math.PI/2;w.position.set(70,.04,-14);G.add(w);solids.push({x0:0,x1:140,y0:0,y1:1,z0:-17.5,z1:-10.5})}
  const hall=(spec)=>{if(mini)return null;const h=buildHall(Object.assign({solids,light:false,mini,bracket:'ik',pillar:0x9a3a26},spec));G.add(h.group);h.group.traverse(e=>{if(e.isMesh)cam.push(e)});return h};
  /* 문 셋(동→서) */
  hall({x:60,z:0,ry:Math.PI/2,W:6,D:3.4,nx:1,nz:1,FY:.3,PH:3.6,roof:'hip',name:'靈鷲山通度寺',front:'open',back:'open',left:'wall',right:'wall',stairs:'none',roofScale:.9});

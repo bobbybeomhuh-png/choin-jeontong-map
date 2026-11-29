@@ -11,7 +11,7 @@ export function buildDodam(opts={}){const mini=!!opts.mini;const G=new THREE.Gro
  const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.9},o));
  const sp=(x,z,rr,t,h)=>spots.push({x,y:0,z,r:rr,t,h});
  {const GT=tex(256,256,(q,w,h)=>{q.fillStyle='#fff';q.fillRect(0,0,w,h);for(let i=0;i<3000;i++){const v=200+(r()*55|0);q.fillStyle=`rgb(${v},${v},${v})`;q.fillRect(r()*w,r()*h,2,2)}},[60,60]);const gr=new THREE.Mesh(new THREE.PlaneGeometry(220,220),new THREE.MeshStandardMaterial({map:GT,color:0x7a9a4a,roughness:1}));gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;G.add(gr)}
- /* 남한강(넓은 강, 남쪽 강가에서 바라봄) */const WZ0=-6,WZ1=-70;const WM=M(0x4a7e98,{roughness:.15,metalness:.08});{const w=new THREE.Mesh(new THREE.PlaneGeometry(200,WZ0-WZ1),WM);w.rotation.x=-Math.PI/2;w.position.set(0,.06,(WZ0+WZ1)/2);G.add(w);const gv=new THREE.Mesh(new THREE.PlaneGeometry(200,5),M(0xc8c0a8));gv.rotation.x=-Math.PI/2;gv.position.set(0,.04,WZ0+2);G.add(gv)}
+ /* 남한강(넓은 강, 남쪽 강가에서 바라봄) */const WZ0=-6,WZ1=-70;const WM=M(0x233f42,{roughness:.15,metalness:.08});{const w=new THREE.Mesh(new THREE.PlaneGeometry(200,WZ0-WZ1),WM);w.rotation.x=-Math.PI/2;w.position.set(0,.06,(WZ0+WZ1)/2);G.add(w);const gv=new THREE.Mesh(new THREE.PlaneGeometry(200,5),M(0xc8c0a8));gv.rotation.x=-Math.PI/2;gv.position.set(0,.04,WZ0+2);G.add(gv)}
  /* 건너편 산 + 절벽 */for(let i=0;i<9;i++){const h=new THREE.Mesh(new THREE.SphereGeometry(22+r()*8,14,8,0,Math.PI*2,0,Math.PI/2),M(0x4a6a3a,{flatShading:true}));h.scale.y=.7;h.position.set(-80+i*20,0,-92-r()*8);G.add(h)}
  const ROCK=M(0x8a8478,{flatShading:true}),ROCK2=M(0x7a756a,{flatShading:true});
  /* 삼봉(11/23 품질: 원뿔 → 울퉁불퉁 석회암 봉우리 + 바위틈 나무) */const SBX=0,SBZ=-26;const TL=[];
