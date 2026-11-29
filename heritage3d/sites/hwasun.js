@@ -2,6 +2,7 @@
    도곡면 효산리~춘양면 대신리 보검재 골짜기 약 5km에 청동기 고인돌 590여 기. 핑매바위(덮개돌 길이 7.3m·너비 5m·높이 4m, 200톤 넘음), 감태바위 채석장(덮개돌을 떼어 낸 바위 벼랑), 관청바위 무리.
    놀이: 덮개돌 옮기기(통나무 굴림—뒤로 빠진 통나무를 들어 돌 앞에 다시 깔기, 마지막엔 흙 경사로로 받침돌 위에 올림), 발굴 탐지(__DETECT), 밤엔 모닥불. */
 import * as THREE from 'three';
+import {mergeVertices as __mgV} from 'three/addons/utils/BufferGeometryUtils.js';/* 11/29: 다면체 돌이 비색인이라 면 각 음영 → 점 합침 */
 import {tex,mulb} from './sungnyemun.js';
 export function buildHwasun(opts={}){const mini=!!opts.mini;const G=new THREE.Group();const solids=[],cam=[],spots=[];const r=mulb(2000);
  const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.92},o));
@@ -13,7 +14,7 @@ export function buildHwasun(opts={}){const mini=!!opts.mini;const G=new THREE.Gr
  /* 화강암 결: 회색에 얼룩 이끼 */
  const ST=tex(256,256,(q,w,h)=>{q.fillStyle='#8c8880';q.fillRect(0,0,w,h);for(let i=0;i<4200;i++){const v=110+(r()*70|0);q.fillStyle=`rgba(${v},${v-2},${v-8},.5)`;q.fillRect(r()*w,r()*h,1+r()*3,1+r()*3)}for(let i=0;i<40;i++){q.fillStyle=r()<.5?'rgba(150,160,90,.35)':'rgba(200,190,150,.3)';q.beginPath();q.arc(r()*w,r()*h,3+r()*12,0,7);q.fill()}},[1,1]);
  const stoneM=new THREE.MeshStandardMaterial({map:ST,roughness:.9,flatShading:true});
- const rock=(sx,sy,sz,seed)=>{const g=new THREE.IcosahedronGeometry(1,3);const p=g.attributes.position;const a1=seed*1.3,a2=seed*2.1;for(let k=0;k<p.count;k++){let x=p.getX(k),y=p.getY(k),z=p.getZ(k);const f=1+.1*Math.sin(3*x+a1)*Math.sin(3.4*z+a2)+.05*Math.sin(7*y+a1);x*=f*sx;z*=f*sz;y=Math.max(-.55,Math.min(.62,y))*f*sy;p.setXYZ(k,x,y,z)}g.computeVertexNormals();const m=new THREE.Mesh(g,stoneM);m.castShadow=m.receiveShadow=true;return m};
+ const rock=(sx,sy,sz,seed)=>{const g=__mgV(new THREE.IcosahedronGeometry(1,3).deleteAttribute('normal'));const p=g.attributes.position;const a1=seed*1.3,a2=seed*2.1;for(let k=0;k<p.count;k++){let x=p.getX(k),y=p.getY(k),z=p.getZ(k);const f=1+.1*Math.sin(3*x+a1)*Math.sin(3.4*z+a2)+.05*Math.sin(7*y+a1);x*=f*sx;z*=f*sz;y=Math.max(-.55,Math.min(.62,y))*f*sy;p.setXYZ(k,x,y,z)}g.computeVertexNormals();const m=new THREE.Mesh(g,stoneM);m.castShadow=m.receiveShadow=true;return m};
  /* 고인돌 하나: 바둑판식(짧은 받침돌 위 덮개돌) 또는 개석식(땅에 바로) */
  const dolmen=(x,z,L,W,H,kind,ry,seed)=>{const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;const sup=kind==='go'?.5+r()*.3:0;
   if(kind==='go')for(const[a,b]of[[-.3,-.25],[.3,-.25],[-.25,.28],[.28,.25]]){const s=rock(.32,sup*.9,.3,seed+a);s.position.set(a*L,sup*.5,b*W);g.add(s)}

@@ -4,6 +4,7 @@
    저장: 이 기기(localStorage) + 서버(Supabase muui_homes, save_home 함수). 서버 표가 없으면 이 기기에만 저장된다.
    남의 집: 서버 공개 보기(muui_homes_pub)에서 받아 같은 섬에 그린다(읽기만). */
 import * as THREE from 'three';
+import {mergeVertices as __mgV} from 'three/addons/utils/BufferGeometryUtils.js';/* 11/29: 다면체 돌이 비색인이라 면 각 음영 → 점 합침 */
 import {hipRoof,materials,tex,noise} from './sungnyemun.js';
 import {buildHall} from './hallkit.js';
 import {hanokWall,getModel} from './hanokkit.js';
@@ -75,7 +76,7 @@ export function buildHomes(G,{TOP,WATER_Y,MS=1,mulb}){
   /* 나루(동쪽, 육지 쪽) */for(let i=0;i<8;i++)box(1.4,.2,2.4,mats.wood,IX+RC+i*1.4,TOP-.1,IZ,root);rects.push({x:IX+RC+5,z:IZ,hw:6,hd:1.3,ry:0});
   /* 가운데 마당: 디딤돌 둥근 판 + 우물 */const pl=cyl(7,7,.12,mats.stone,IX+6,TOP+.06,IZ,root,32);{const wg=new THREE.Group();wg.position.set(IX+6,TOP+.12,IZ);wg.scale.setScalar(1.3);root.add(wg);setTimeout(()=>{try{buildPart(wg,'well')}catch(e){}},0)};}
  /* ---------- 캐는 곳: 북쪽 숲(나무) · 남쪽 돌밭(돌) ---------- */
- const nodes=[];const trunkG=new THREE.CylinderGeometry(.22,.3,2.2,8).translate(0,1.1,0),crownG=new THREE.IcosahedronGeometry(1.4,1).translate(0,3,0),rockG=(()=>{/* 울퉁불퉁한 바위: 면을 쪼개고 꼭짓점을 흔듦 */const g=new THREE.DodecahedronGeometry(1,1),P=g.attributes.position;for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i);const k=1+.16*Math.sin(x*5.1+y*3.3)+.1*Math.sin(z*7.7-x*2.2);P.setXYZ(i,x*k,y*k*.82,z*k)}g.computeVertexNormals();return g})(),rockM=new THREE.MeshStandardMaterial({color:0x9c968a,roughness:.95,flatShading:true});
+ const nodes=[];const trunkG=new THREE.CylinderGeometry(.22,.3,2.2,8).translate(0,1.1,0),crownG=__mgV(new THREE.IcosahedronGeometry(1.4,1).deleteAttribute('normal')).translate(0,3,0),rockG=(()=>{/* 울퉁불퉁한 바위: 면을 쪼개고 꼭짓점을 흔듦 */const g=__mgV(new THREE.DodecahedronGeometry(1,1).deleteAttribute('normal')),P=g.attributes.position;for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i);const k=1+.16*Math.sin(x*5.1+y*3.3)+.1*Math.sin(z*7.7-x*2.2);P.setXYZ(i,x*k,y*k*.82,z*k)}g.computeVertexNormals();return g})(),rockM=new THREE.MeshStandardMaterial({color:0x9c968a,roughness:.95,flatShading:true});
  for(let i=0;i<22;i++){const a=r()*Math.PI*2,d=8+r()*(RC-11);let x=IX+Math.cos(a)*d,z=IZ+Math.sin(a)*d;const tree=z<IZ;/* 북쪽 반=숲, 남쪽 반=돌밭 */if(Math.abs(x-IX-6)<9&&Math.abs(z-IZ)<9)continue;if(x>IX+RC-8&&Math.abs(z-IZ)<5)continue;if(Math.abs(x-(IX-12))<7&&Math.abs(z-IZ)<7)continue;/* 모두의 누각 자리 */
   const g=new THREE.Group();g.position.set(x,TOP,z);root.add(g);if(tree){/* 마을과 같은 넓은잎 나무(가을엔 몇 그루 붉게) */plantBroad(g,[[0,0,0,r()*6,.5+r()*.18,r()<.3?0xc8462a:0x4f7f3a]])}else{/* 바위 무리: 큰 바위 하나 + 작은 바위 둘 */const n=1+(r()*2|0)+1;for(let k=0;k<n;k++){const rk=new THREE.Mesh(rockG,rockM);const sc=k?.45+r()*.25:1;rk.scale.set((1.1+r()*.4)*sc,(.8+r()*.4)*sc,(1+r()*.4)*sc);rk.position.set(k?(r()-.5)*2.4:0,.45*sc,k?(r()-.5)*2.4:0);rk.rotation.set(r()*.4,r()*3,r()*.3);rk.castShadow=rk.receiveShadow=true;g.add(rk)}}
   nodes.push({g,x,z,kind:tree?'wood':'stone',hp:3,back:0})}

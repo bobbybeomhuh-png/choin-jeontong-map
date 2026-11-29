@@ -3,6 +3,7 @@
    반구대 암각화 절벽은 공개 실측이 없어 간추려 지음(그림 바위 너비 약 8m·높이 약 4m, 고래 50여 마리를 포함해 300점 넘는 그림). 실제로는 두 바위가 대곡천을 따라 2km쯤 떨어져 있어요.
    놀이: 고래 그림 찾기(강 건너 전망대 망원경으로 바위 그림 속 고래만 골라 누르기), 발굴 탐지(__DETECT). */
 import * as THREE from 'three';
+import {mergeVertices as __mgV} from 'three/addons/utils/BufferGeometryUtils.js';/* 11/29: 다면체 돌이 비색인이라 면 각 음영 → 점 합침 */
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
 import {tex,mulb} from './sungnyemun.js';
@@ -19,7 +20,7 @@ export function buildBangudae(opts={}){const mini=!!opts.mini;const G=new THREE.
  const RT=tex(512,512,(q,w,h)=>{q.fillStyle='#857a6a';q.fillRect(0,0,w,h);let y=0;while(y<h){const bh=4+r()*16;const v=110+(r()*50|0);q.fillStyle=`rgb(${v},${v-8},${v-22})`;q.fillRect(0,y,w,bh);y+=bh;q.fillStyle='rgba(40,34,28,.45)';q.fillRect(0,y,w,1.5)}for(let i=0;i<3000;i++){const v=90+(r()*80|0);q.fillStyle=`rgba(${v},${v-6},${v-18},.35)`;q.fillRect(r()*w,r()*h,2+r()*4,1+r()*2)}q.strokeStyle='rgba(30,26,20,.45)';q.lineWidth=2;for(let i=0;i<26;i++){q.beginPath();let x=r()*w,yy=r()*h;q.moveTo(x,yy);for(let k=0;k<4;k++){x+=(r()-.5)*20;yy+=10+r()*30;q.lineTo(x,yy)}q.stroke()}},[2,2]);
  const rockM=new THREE.MeshStandardMaterial({map:RT,roughness:.95,flatShading:true});
  /* 울퉁불퉁한 바위 덩어리: 공 모양을 늘이고 물결 무늬로 흔든 뒤 바닥을 평평하게 */
- const blob=(cx,cy,cz,sx,sy,sz,seed)=>{const g=new THREE.IcosahedronGeometry(1,4);const p=g.attributes.position;const a1=seed*1.7,a2=seed*2.3,a3=seed*.9;for(let k=0;k<p.count;k++){let x=p.getX(k),y=p.getY(k),z=p.getZ(k);const f=1+.13*Math.sin(3.1*x+a1)*Math.sin(3.7*y+a2)+.07*Math.sin(8*z+a3+y*5)+.05*Math.sin(13*y+a1);x*=f*sx;y*=f*sy;z*=f*sz;if(y<-sy*.85)y=-sy*.85;p.setXYZ(k,x,y,z)}g.computeVertexNormals();const m=new THREE.Mesh(g,rockM);m.position.set(cx,cy+sy*.85,cz);m.castShadow=m.receiveShadow=true;G.add(m);return m};
+ const blob=(cx,cy,cz,sx,sy,sz,seed)=>{const g=__mgV(new THREE.IcosahedronGeometry(1,4).deleteAttribute('normal'));const p=g.attributes.position;const a1=seed*1.7,a2=seed*2.3,a3=seed*.9;for(let k=0;k<p.count;k++){let x=p.getX(k),y=p.getY(k),z=p.getZ(k);const f=1+.13*Math.sin(3.1*x+a1)*Math.sin(3.7*y+a2)+.07*Math.sin(8*z+a3+y*5)+.05*Math.sin(13*y+a1);x*=f*sx;y*=f*sy;z*=f*sz;if(y<-sy*.85)y=-sy*.85;p.setXYZ(k,x,y,z)}g.computeVertexNormals();const m=new THREE.Mesh(g,rockM);m.position.set(cx,cy+sy*.85,cz);m.castShadow=m.receiveShadow=true;G.add(m);return m};
  for(let i=0;i<26;i++){const x=-124+i*9.6+(r()-.5)*3;if(Math.abs(x)<9)continue;const h=10+r()*9+(Math.abs(x)<34?5:0);blob(x,-.6,17+r()*3,7+r()*2.5,h,6.5+r()*2,i+1)}
  /* 그림 바위 둘레: 뒤 큰 바위와 그림 면 위로 처마처럼 튀어나온 바위(실제로 비를 막아 줘 그림이 남았어요) */
  blob(0,-.6,17.5,9,15,7.5,77);blob(-7.6,-.6,12.4,3.2,4.2,3,31);blob(7.6,-.6,12.4,3.2,4.4,3,43);

@@ -2,6 +2,7 @@
    유적 땅은 공개 수치로 간추려 지음(한탄강 현무암 주상절리 벼랑, 발굴 구덩이, 막집). 진열장 주먹도끼는 공개 실측 3D(MicroPasts 「Handaxe EFHR-LO-17」, 탄자니아 올두바이 출토 아슐리안 주먹도끼, CC BY, 길이 약 13cm 실제 크기) — 전곡리 주먹도끼와 같은 형식이라 견주어 보라고 놓음.
    놀이: 주먹도끼 만들기(돌을 떼어 내 날 세우기), 발굴 탐지(구석기 석기). 밤 모닥불. */
 import * as THREE from 'three';
+import {mergeVertices as __mgV} from 'three/addons/utils/BufferGeometryUtils.js';/* 11/29: 다면체 돌이 비색인이라 면 각 음영 → 점 합침 */
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
 import {tex,mulb} from './sungnyemun.js';
@@ -43,7 +44,7 @@ const hut=(x,z,s)=>{const g=new THREE.Group();g.position.set(x,0,z);for(let i=0;
  /* 주먹도끼 만들기(11/21): 몸돌의 빛나는 자리를 눌러 격지를 떼어 내기 여덟 번 → 주먹도끼 모양이 됨. 90초 */
  window.__JGKNAP=()=>{if(document.getElementById('jgP'))return;const H=window.__H3,ctx=H.ctx();try{H.tp(26,13.6,0);H.face(Math.PI)}catch(e){}
   const KX=26,KY=1.05,KZ=11.4;const g=new THREE.Group();G.add(g);const anvil=new THREE.Mesh(new THREE.DodecahedronGeometry(.6,0),M(0x6a6660));anvil.scale.y=.6;anvil.position.set(KX,.35,KZ);g.add(anvil);
-  const geo=new THREE.IcosahedronGeometry(1,3);const P=geo.attributes.position;const A=[],B=[];for(let k=0;k<P.count;k++){const x=P.getX(k),y=P.getY(k),z=P.getZ(k);const n=1+.18*Math.sin(x*5+1)*Math.cos(z*4)+.1*Math.sin(y*7);A.push(x*.13*n,y*.1*n,z*.16*n);const t=(z+1)/2;const wdt=.07*Math.sin(Math.min(1,t*1.15)*Math.PI*.62+.12)*(1.1-t*.5);B.push(x*wdt*1.3,y*.032*(1.05-t*.6),z*.14)}
+  const geo=__mgV(new THREE.IcosahedronGeometry(1,3).deleteAttribute('normal'));const P=geo.attributes.position;const A=[],B=[];for(let k=0;k<P.count;k++){const x=P.getX(k),y=P.getY(k),z=P.getZ(k);const n=1+.18*Math.sin(x*5+1)*Math.cos(z*4)+.1*Math.sin(y*7);A.push(x*.13*n,y*.1*n,z*.16*n);const t=(z+1)/2;const wdt=.07*Math.sin(Math.min(1,t*1.15)*Math.PI*.62+.12)*(1.1-t*.5);B.push(x*wdt*1.3,y*.032*(1.05-t*.6),z*.14)}
   const core=new THREE.Mesh(geo,M(0x8a8070,{roughness:.8,flatShading:true}));core.position.set(KX,KY,KZ);core.rotation.y=Math.PI/2;g.add(core);let prog=0;const setShape=u=>{for(let k=0;k<P.count;k++)P.setXYZ(k,A[k*3]+(B[k*3]-A[k*3])*u,A[k*3+1]+(B[k*3+1]-A[k*3+1])*u,A[k*3+2]+(B[k*3+2]-A[k*3+2])*u);P.needsUpdate=true;geo.computeVertexNormals()};setShape(0);
   const SPOTS=[];for(let i=0;i<8;i++){const side=i%2?1:-1;const along=-.75+((i/2)|0)*.45;const dx=side,dy=.25*side,dz=along;let best=0,bd=-1e9;for(let k=0;k<P.count;k++){const x=A[k*3]/.13,y=A[k*3+1]/.1,z=A[k*3+2]/.16;const dd=x*dx+y*dy*.5+z*dz-Math.abs(z-along)*2;if(dd>bd){bd=dd;best=k}}SPOTS.push({k:best})}
   const mk=new THREE.Mesh(new THREE.SphereGeometry(.018,10,8),new THREE.MeshBasicMaterial({color:0xffe060}));g.add(mk);
