@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import {tex,noise,mulb,materials,hipRoof} from './sungnyemun.js';
 /* row: {x, z0, z1, face:+1|-1(가게 앞이 +x 쪽이면 +1)} */
-export function buildMarket(G,solids,spots,rows,{seed=5,mini=false}={}){const MT=materials();const r=mulb(seed);
+export function buildMarket(G,solids,spots,rows,{seed=5,mini=false}={}){const MT=Object.assign({},materials());/* 11/29: 장터 시전 처마 밑이 궁궐 단청(초록 바탕·파란 끝) → 민가처럼 칠 안 한 서까래+흙 앙토 */MT.raft=globalThis.__MKRAFT||(globalThis.__MKRAFT=(()=>{const T=tex(128,128,(q,w,h)=>{q.fillStyle='#b4a184';q.fillRect(0,0,w,h);for(let i=0;i<500;i++){q.fillStyle=Math.random()<.5?'rgba(90,70,45,.12)':'rgba(230,215,190,.12)';q.fillRect(Math.random()*w,Math.random()*h,2,2)}for(let x=0;x<w;x+=16){q.fillStyle='#6e5034';q.fillRect(x,0,10,h);for(let k=0;k<4;k++){q.fillStyle='rgba(40,26,14,.25)';q.fillRect(x+1+Math.random()*8,0,1,h)}q.fillStyle='rgba(30,20,10,.35)';q.fillRect(x+9,0,1,h)}});const m=new THREE.MeshStandardMaterial({map:T,roughness:.9,side:THREE.DoubleSide,emissive:0x6a5038,emissiveMap:T,emissiveIntensity:.3});m.userData.fin=null;return m})());const r=mulb(seed);
  const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85},o));
  const box=(w,h,d,m)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.castShadow=b.receiveShadow=true;return b};
  const S=(x0,x1,y0,y1,z0,z1)=>solids.push({x0:Math.min(x0,x1),x1:Math.max(x0,x1),y0,y1,z0:Math.min(z0,z1),z1:Math.max(z0,z1)});
