@@ -28,7 +28,7 @@ export function buildJongmyo(opts={}){const mini=!!opts.mini;const MT=materials(
  {const g=new THREE.Mesh(new THREE.PlaneGeometry(240,140),M(0x7d8a5a));g.rotation.x=-Math.PI/2;g.position.set(-30,-.01,0);g.receiveShadow=true;G.add(g)}
  {const yd=new THREE.Mesh(new THREE.PlaneGeometry(92,60),M(0xb5a888));yd.rotation.x=-Math.PI/2;yd.position.set(0,.005,0);yd.receiveShadow=true;G.add(yd)}
  /* ---------- 상월대: 정전 앞 넓은 돌 기단 ---------- */
- {const top=new THREE.Mesh(new THREE.BoxGeometry(80,WH,36),[jds(20),jds(20),stone(16,7),stone(1,1),jds(20),jds(20)]);top.position.set(0,WH/2,-4);top.receiveShadow=true;G.add(top);S(-40,40,0,WH,-22,14);
+ {const top=new THREE.Mesh(new THREE.BoxGeometry(80,WH,36),[jds(20),jds(20),(()=>{/* 11/29 실제 대조: 반듯한 네모 판석 → 종묘 월대처럼 거칠고 크기 제각각인 박석(사진 결, CC0) */const t=new THREE.TextureLoader().load(new URL('../textures/photo/bakseok.jpg',import.meta.url).href);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(80/3.4,36/3.4);t.anisotropy=8;const m=new THREE.MeshStandardMaterial({map:t,color:0xd8d2c6,roughness:.95});m.userData.fin='bakseok-top';return m})(),stone(1,1),jds(20),jds(20)]);top.position.set(0,WH/2,-4);top.receiveShadow=true;G.add(top);S(-40,40,0,WH,-22,14);
   /* 계단 셋: 가운데(신로가 닿는 곳)와 동·서 */for(const sx of[-14,0,14]){const w=sx?3.2:4.4;for(let i=0;i<3;i++){const st=box(w,WH*(i+1)/3,.42,jds(2));st.position.set(sx,WH*(i+1)/6,14+(3-i)*.42-.21);G.add(st);S(sx-w/2,sx+w/2,0,WH*(i+1)/3,14+(2-i)*.42,14+(3-i)*.42)}}
   /* 월대 가장자리 돌 띠 */const ed=box(80.4,.12,.5,M(0x8e887c));ed.position.set(0,WH+.06,13.8);G.add(ed)}
  /* ---------- 정전: 신실 19칸, 맞배지붕, 붉은 기둥 ---------- */
