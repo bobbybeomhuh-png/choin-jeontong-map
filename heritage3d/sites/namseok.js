@@ -1,0 +1,117 @@
+/* 남석교(南石橋)와 고려견(남석교 석조견상) — 청주 마당 남문 밖. 2026-12-01 갱신.
+   고증(기록 수치 그대로): 청주읍성 남문(청남문) 밖 무심천 옛 물줄기를 건너던 돌다리. 길이 80.85m, 너비 4.10m, 높이 약 2m.
+   돌기둥을 3행 26열로 세우고 멍에돌 위에 널빤지 화강석을 대청마루처럼 이어 얹은 가구식 널다리(2004 발굴로 확인).
+   1530년 『신증동국여지승람』에 이미 나옴(고려 때 놓았다는 견해). 1930년대 초 무심천 개수·육거리시장 조성으로 묻힘. 대보름 답교놀이.
+   다리 머리 양쪽에 돌 개(법수) 2기씩 모두 4기. 남은 3기: 충북대박물관 1기(윗부분 깨짐), 청주대 용암사 2기.
+   출처: 디지털청주문화대전 GC00202405·GC00201642, 서울신문 2018-10-29, 세계일보 2017-05-31.
+   고려견 3D: 허범 「남석교와 고려견」 작품 속 모습(웅크려 고개 숙이고 여의주를 안은 돌 개)을 블렌더로 깎음(models/cheongju/goryeogyeon.glb).
+   단위 1 = 1m. 다리는 남북(+z)으로 놓임. */
+import * as THREE from 'three';
+import {mergeGeometries,mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
+import {getModel,placeHanok} from './hanokkit.js';
+import {mulb} from './sungnyemun.js';
+
+export function buildNamseok(G,S,spots,{TOUCH=false,mini=false}={}){
+ const r=mulb(77),NG=new THREE.Group();NG.userData.grade='자료';G.add(NG);
+ const L=80.85,W=4.1,N=26,SP=L/(N-1),Z0=41,Z1=Z0+L,TOP=1.9,X0=-170,X1=170;
+ /* 땅 높이(제방 단면): 남문(z36) 밖 둑을 올라 다리 머리, 강바닥 0, 건너편 둑 */
+ const NB=[[36,0],[39,TOP],[41,TOP],[45.5,0]],SB=[[Z1-4.5,0],[Z1,TOP],[Z1+2.2,TOP],[Z1+5.2,0]];
+ const lin=(P,z)=>{for(let i=0;i<P.length-1;i++){const[a,ya]=P[i],[b,yb]=P[i+1];if(z>=a&&z<=b)return ya+(yb-ya)*(z-a)/(b-a)}return 0};
+ const gy=z=>z<NB[3][0]?lin(NB,z):lin(SB,z);
+ const tl=new THREE.TextureLoader();
+ const ph=(f,rx,ry)=>{const t=tl.load(new URL('../textures/photo/'+f,import.meta.url).href);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;t.repeat.set(rx,ry);return t};
+ const mat=(t,c,o={})=>{const m=new THREE.MeshStandardMaterial(Object.assign({map:t,roughness:.95},o));m.color.setRGB(c[0],c[1],c[2]);m.userData.fin=null;return m};
+ const add=(geo,m,{cast=!TOUCH,grade=null}={})=>{const o=new THREE.Mesh(geo,m);o.castShadow=cast;o.receiveShadow=true;if(grade)o.userData.grade=grade;NG.add(o);return o};
+ /* 상자 여러 개를 재질별로 한 덩어리로(그리기 횟수 줄임). 상자마다 결 자리를 달리 */
+ const bucket=new Map();
+ const bx=(m,w,h,d,x,y,z,ry=0)=>{const g=new THREE.BoxGeometry(w,h,d);const uv=g.attributes.uv,ou=r()*4,ov=r()*4;
+  /* 면마다 실제 크기에 맞춘 결: 옆면 w×h, 윗면 w×d, 앞면 d×h (BoxGeometry 면 순서 px,nx,py,ny,pz,nz) */
+  const sz=[[d,h],[d,h],[w,d],[w,d],[w,h],[w,h]];for(let f=0;f<6;f++)for(let k=0;k<4;k++){const i=f*4+k;uv.setXY(i,uv.getX(i)*sz[f][0]+ou,uv.getY(i)*sz[f][1]+ov)}
+  g.rotateY(ry);g.translate(x,y,z);if(!bucket.has(m))bucket.set(m,[]);bucket.get(m).push(g)};
+ const flush=()=>{for(const[m,gs]of bucket){add(mergeGeometries(gs),m)}bucket.clear()};
+
+ /* ---------- 강바닥(모래·자갈) ---------- */
+ {const D=SB[3][0]-NB[0][0],m=mat(ph('yard2.jpg',(X1-X0)/6,D/6),[1.1,1.06,.98]);const p=add(new THREE.PlaneGeometry(X1-X0,D).rotateX(-Math.PI/2),m,{cast:false,grade:'-'});p.position.set((X0+X1)/2,-.04,NB[0][0]+D/2)}
+ /* ---------- 제방 둑(풀) 두 줄: 단면을 x로 길게 뽑음 ---------- */
+ {const gt=ph('grass.jpg',1,1);const gm=mat(gt,[.82,.9,.62]);
+  for(const P of[NB,SB]){const sh=new THREE.Shape();sh.moveTo(P[0][0],-.05);for(const[z,y]of P)sh.lineTo(z,y);sh.lineTo(P[P.length-1][0],-.05);
+   const g=new THREE.ExtrudeGeometry(sh,{depth:X1-X0,bevelEnabled:false});const uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)/4,uv.getY(i)/4);
+   g.rotateY(-Math.PI/2);g.translate(X1,0,0);add(g,gm,{cast:false,grade:'-'})}
+  /* 걸어 오르내리는 둑: 경사를 낮은 단으로 */
+  const steps=(za,zb,ya,yb,n)=>{for(let i=0;i<n;i++){const z0=za+(zb-za)*i/n,z1=za+(zb-za)*(i+1)/n,y=ya+(yb-ya)*(i+.5)/n;S.push({x0:X0,x1:X1,y0:-9,y1:Math.max(.05,y),z0:Math.min(z0,z1),z1:Math.max(z0,z1)})}};
+  steps(36,39,0,TOP,4);S.push({x0:X0,x1:X1,y0:-9,y1:TOP,z0:39,z1:41});steps(41,45.5,TOP,0,4);
+  steps(Z1-4.5,Z1,0,TOP,4);S.push({x0:X0,x1:X1,y0:-9,y1:TOP,z0:Z1,z1:Z1+2.2});steps(Z1+2.2,Z1+5.2,TOP,0,4)}
+ /* ---------- 물줄기: 넓은 강바닥 안에 굽이진 얕은 물 셋 ---------- */
+ {const c=document.createElement('canvas');c.width=c.height=256;const q=c.getContext('2d');q.fillStyle='#2c4846';q.fillRect(0,0,256,256);for(let i=0;i<70;i++){q.strokeStyle='rgba(200,222,220,'+(.06+r()*.12)+')';q.lineWidth=2;q.beginPath();q.ellipse(r()*256,r()*256,8+r()*22,2+r()*3,0,0,7);q.stroke()}
+  const wt=new THREE.CanvasTexture(c);wt.colorSpace=THREE.SRGBColorSpace;wt.wrapS=wt.wrapT=THREE.RepeatWrapping;wt.repeat.set(1/9,1/9);
+  const wm=new THREE.MeshStandardMaterial({map:wt,roughness:.12,metalness:.1});NG.userData.water=wt;
+  for(const[zc,w,amp,ph0,xa,xb]of[[78,22,9,1.7,X0,X1],[56,6,5,0,-95,70],[100,5,4,3.1,-60,120],[66,3,3,2.2,20,110]]){const sh=new THREE.Shape(),n=140;const wd=x=>{const t=(x-xa)/(xb-xa);return xa===X0?1:Math.pow(Math.sin(Math.PI*t),.6)};const zz=x=>zc+amp*Math.sin(x*.021+ph0)+2.2*Math.sin(x*.067+ph0*2);
+   for(let i=0;i<=n;i++){const x=xa+(xb-xa)*i/n,z=zz(x)-w/2*wd(x)*(1+.25*Math.sin(x*.09+ph0));i?sh.lineTo(x,-z):sh.moveTo(x,-z)}
+   for(let i=n;i>=0;i--){const x=xa+(xb-xa)*i/n,z=zz(x)+w/2*wd(x)*(1+.2*Math.sin(x*.07+ph0*3));sh.lineTo(x,-z)}
+   const g=new THREE.ShapeGeometry(sh).rotateX(-Math.PI/2);const o=add(g,wm,{cast:false,grade:'-'});o.position.y=-.015;o.userData.fin=null}}
+ /* ---------- 냇돌: 물가에 닳은 돌 ---------- */
+ if(!mini){const rg=mergeVertices(new THREE.DodecahedronGeometry(1,1).deleteAttribute('normal').deleteAttribute('uv'));const P=rg.attributes.position;for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i);const k=1+.15*Math.sin(x*5.3+y*2.9)+.09*Math.sin(z*7.1-x*2.4);P.setXYZ(i,x*k,y*k*.55,z*k)}rg.computeVertexNormals();
+  const rm=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.95});rm.userData.fin=null;const NR=420,im=new THREE.InstancedMesh(rg,rm,NR),o=new THREE.Object3D(),col=new THREE.Color();let k=0;
+  for(let t=0;t<NR*4&&k<NR;t++){const x=X0+20+r()*(X1-X0-40);if(Math.abs(x)<4)continue;const z=47+r()*(Z1-52);const s=.12+r()*r()*.5;o.position.set(x,-.02,z);o.rotation.set(0,r()*6,0);o.scale.set(s*(1+r()*.5),s,s*(1+r()*.4));o.updateMatrix();im.setMatrixAt(k,o.matrix);col.setHSL(.09,.05+r()*.05,.5+r()*.2);im.setColorAt(k,col);k++}
+  im.count=k;im.receiveShadow=true;im.userData.grade='-';NG.add(im)}
+ /* ---------- 갈대: 강바닥·둑 아래 무리 ---------- */
+ if(!mini){const c=document.createElement('canvas');c.width=128;c.height=256;const q=c.getContext('2d');for(let i=0;i<26;i++){const x=10+r()*108,h=140+r()*110;q.strokeStyle=`hsl(${38+r()*12},${30+r()*20}%,${48+r()*18}%)`;q.lineWidth=2+r()*1.5;q.beginPath();q.moveTo(x,256);q.quadraticCurveTo(x+(r()-.5)*20,256-h*.5,x+(r()-.5)*30,256-h);q.stroke();if(r()<.6){q.fillStyle=`hsl(36,30%,${70+r()*12}%)`;q.beginPath();q.ellipse(x+(r()-.5)*28,256-h+6,4,16,(r()-.5)*.5,0,7);q.fill()}}
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const m=new THREE.MeshStandardMaterial({map:t,alphaTest:.5,side:THREE.DoubleSide,roughness:1});m.userData.fin=null;
+  const g1=new THREE.PlaneGeometry(1.4,2.2);g1.translate(0,1.1,0);const g2=g1.clone().rotateY(Math.PI/2);const g=mergeGeometries([g1,g2]);
+  const NR=360,im=new THREE.InstancedMesh(g,m,NR),o=new THREE.Object3D();let k=0;
+  for(let t2=0;t2<NR*5&&k<NR;t2++){const x=X0+15+r()*(X1-X0-30);if(Math.abs(x)<6)continue;const z=44+r()*(Z1-48);const edge=r()<.5;if(!edge&&r()<.75)continue;const s=.6+r()*.7;o.position.set(x,0,z);o.rotation.set(0,r()*6,0);o.scale.set(s,s*(.8+r()*.5),s);o.updateMatrix();im.setMatrixAt(k++,o.matrix)}
+  im.count=k;im.userData.grade='-';NG.add(im)}
+ /* ---------- 버드나무: 둑 위, 다리에서 떨어져 ---------- */
+ if(!mini){const tr=new THREE.MeshStandardMaterial({color:0x4a3c2c,roughness:.95});const lc=document.createElement('canvas');lc.width=64;lc.height=256;const q=lc.getContext('2d');for(let i=0;i<40;i++){const x=4+r()*56;q.strokeStyle=`hsl(${78+r()*20},${35+r()*20}%,${30+r()*18}%)`;q.lineWidth=1.5+r()*2;q.beginPath();q.moveTo(x,0);q.bezierCurveTo(x+(r()-.5)*10,90,x+(r()-.5)*14,170,x+(r()-.5)*16,150+r()*106);q.stroke()}
+  const lt=new THREE.CanvasTexture(lc);lt.colorSpace=THREE.SRGBColorSpace;const lm=new THREE.MeshStandardMaterial({map:lt,alphaTest:.45,side:THREE.DoubleSide,roughness:.9});lm.userData.fin=null;
+  const tg=[],lg=[];for(const zb of[40,Z1+1.1])for(let x=-150;x<=150;x+=8+r()*7){if(Math.abs(x)<9)continue;const xx=x+(r()-.5)*4,zz=zb+(r()-.5)*1.2,H=4.6+r()*2.6;
+   const t=new THREE.CylinderGeometry(.2,.38,H,7);t.rotateZ((r()-.5)*.25);t.translate(xx,TOP+H/2-.1,zz);tg.push(t);
+   for(let j=0;j<34;j++){const a=r()*6.28,rr=.4+r()*3.2,hl=2.6+r()*2.4;const p=new THREE.PlaneGeometry(1.3,hl);p.translate(0,-hl/2,0);p.rotateY(a+1.57);p.translate(xx+Math.cos(a)*rr,TOP+H+.4+r()*1.2-rr*.25,zz+Math.sin(a)*rr);lg.push(p)}}
+  add(mergeGeometries(tg),tr,{grade:'-'});const lo=add(mergeGeometries(lg),lm,{grade:'-'});lo.userData.fin=null}
+ /* ---------- 다리: 돌기둥 3행 26열 → 멍에돌 → 판석 ---------- */
+ {const GT=ph('gidan.jpg',.16,.16);const gm=k=>mat(GT,[1.08*k,1.05*k,1*k],{roughness:.93});const g1=gm(1),g2=gm(.9),g3=gm(1.06),gd=gm(.78);
+  const BY=TOP-.45;/* 멍에돌 밑 */
+  for(let c=0;c<N;c++){const z=Z0+c*SP;for(const x of[-1.55,0,1.55]){const b=Math.max(-.3,gy(z)-.25),h=BY-b,s=.4+r()*.06;bx(c%3?g1:g2,s,h,s,x+(r()-.5)*.04,b+h/2,z+(r()-.5)*.05,(r()-.5)*.05);S.push({cx:x,cz:z,r:.26,y0:-9,y1:BY})}
+   bx(g2,W+.2,.25,.5,0,BY+.125,z,(r()-.5)*.01)}
+  /* 판석: 칸마다 일곱 장, 결 방향 길게. 높이·색 조금씩 다르게(닳은 돌다리) */
+  const n=7,pw=(W-.5)/n;for(let c=0;c<N-1;c++){const zm=Z0+(c+.5)*SP;for(let j=0;j<n;j++)bx([g1,g2,g3][(j+c*2)%3],pw-.035,.2,SP-.05,-(W-.5)/2+pw*(j+.5),BY+.25+.1+(r()-.5)*.025,zm);
+   for(const sx of[-1,1])bx(gd,.25,.26,SP-.02,sx*(W/2-.125),BY+.25+.13,zm)}
+  /* 다리 머리 돌계단(남문 쪽은 둑 오르는 길에 붙임) */
+  for(let i=0;i<4;i++){const h=(i+1)*TOP/4;bx(g2,W-.2,h,.75,0,h/2,36.375+i*.75);bx(g2,W-.2,h,.75,0,h/2,Z1+5.2-.375-i*.75)}
+  flush();
+  S.push({x0:-W/2,x1:W/2,y0:BY,y1:TOP,z0:Z0,z1:Z1})}
+ /* ---------- 고려견 4기: 다리 머리 양쪽 법수(돌기둥) 위 ---------- */
+ {const GT2=ph('gidan.jpg',.3,.3);const pm=mat(GT2,[1.02,1,.95],{roughness:.95});
+  /* 화강암 결: 점박이 캔버스, 모델엔 UV가 없어 위치로 둘러 씌움 */
+  const gc=document.createElement('canvas');gc.width=gc.height=256;const q=gc.getContext('2d');q.fillStyle='#9a958c';q.fillRect(0,0,256,256);for(let i=0;i<5200;i++){const v=r();q.fillStyle=v<.45?`rgba(40,38,36,${.25+r()*.5})`:v<.8?`rgba(230,226,218,${.25+r()*.5})`:`rgba(150,120,95,${.2+r()*.4})`;q.fillRect(r()*256,r()*256,1+r()*2.2,1+r()*2.2)}
+  const gt=new THREE.CanvasTexture(gc);gt.colorSpace=THREE.SRGBColorSpace;gt.wrapS=gt.wrapT=THREE.RepeatWrapping;
+  const dm=new THREE.MeshStandardMaterial({map:gt,roughness:.93});dm.userData.fin=null;
+  const heads=[[Z0-1.05,Math.PI/2],[Z1+1.05,-Math.PI/2]];
+  for(const[z,ry]of heads)for(const sx of[-1,1]){const x=sx*(W/2+.55),b=TOP;
+   const bs=new THREE.Mesh(new THREE.BoxGeometry(.72,.22,.72),pm);bs.position.set(x,b+.11,z);
+   const sh=new THREE.Mesh(new THREE.BoxGeometry(.48,1.1,.48),pm);sh.position.set(x,b+.22+.55,z);
+   const cp=new THREE.Mesh(new THREE.CylinderGeometry(.42,.38,.22,8),pm);cp.position.set(x,b+1.32+.11,z);cp.rotation.y=Math.PI/8;
+   for(const o of[bs,sh,cp]){o.castShadow=!TOUCH;o.receiveShadow=true;o.userData.grade='추정';NG.add(o)}
+   S.push({cx:x,cz:z,r:.42,y0:-9,y1:b+1.54});
+   const g=new THREE.Group();g.position.set(x,b+1.54,z);g.rotation.y=ry+sx*.18;g.userData.grade='추정';NG.add(g);
+   if(!mini)getModel('cheongju/goryeogyeon').then(src=>{if(!src)return;const o=src.clone();o.traverse(e=>{if(!e.isMesh)return;const P=e.geometry.attributes.position;if(!e.geometry.attributes.uv){const uv=new Float32Array(P.count*2);for(let i=0;i<P.count;i++){uv[i*2]=(P.getX(i)+P.getZ(i)*.7)*2.4;uv[i*2+1]=P.getY(i)*2.4}e.geometry.setAttribute('uv',new THREE.BufferAttribute(uv,2))}e.material=dm;e.castShadow=!TOUCH;e.receiveShadow=true});o.scale.setScalar(1.1);g.add(o)})}}
+ /* ---------- 건너편: 장터 가는 흙길과 초가 몇 채(다리가 어디로 이어졌는지 보이게) ---------- */
+ {const yt=ph('yard.jpg',1,1);const ym=mat(yt,[1.45,1.33,1.1]);yt.repeat.set(3.4/2.4,30/2.4);const pth=add(new THREE.PlaneGeometry(3.4,30).rotateX(-Math.PI/2),ym,{cast:false,grade:'-'});pth.position.set(0,.02,Z1+5.2+15);
+  if(!mini){placeHanok(NG,S,'choga1',-11,Z1+15,Math.PI/2,{TOUCH});placeHanok(NG,S,'nongga',12,Z1+17,-Math.PI/2,{TOUCH});placeHanok(NG,S,'choga1',-9.5,Z1+29,Math.PI/2,{TOUCH})}}
+ /* ---------- 표지석 「南石橋」: 남문 쪽 다리 머리 ---------- */
+ {const c=document.createElement('canvas');c.width=128;c.height=320;const q=c.getContext('2d');q.fillStyle='#8f8a80';q.fillRect(0,0,128,320);for(let i=0;i<900;i++){q.fillStyle=`rgba(${r()<.5?40:225},${r()<.5?38:220},36,${.15+r()*.3})`;q.fillRect(r()*128,r()*320,1.5,1.5)}q.fillStyle='rgba(38,32,26,.88)';q.font='bold 74px serif';q.textAlign='center';for(const[i,ch]of['南','石','橋'].entries())q.fillText(ch,64,95+i*92);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const sm=new THREE.MeshStandardMaterial({color:0x9a958b,roughness:.95});const fm=new THREE.MeshStandardMaterial({map:t,roughness:.95});
+  const st=new THREE.Mesh(new THREE.BoxGeometry(.5,1.25,.32),[sm,sm,sm,sm,sm,fm]);st.position.set(W/2+2.2,TOP+.62,40.05);st.rotation.y=Math.PI;st.castShadow=!TOUCH;st.userData.grade='-';NG.add(st)}
+ spots.push({x:0,y:TOP,z:Z0+3.5,r:2.4,t:'남석교',g:'자료',gs:'길이 80.85m·너비 4.10m·높이 약 2m, 돌기둥 3행 26열 위 판석은 기록대로(2004 발굴). 판석 하나하나의 모양은 본떠 지음',
+  h:'청주읍성 남문 밖 무심천을 건너던 돌다리예요. 길이 80.85m, 너비 4.1m로 옛 돌다리 가운데 손꼽히게 길어요. 돌기둥을 세 줄, 스물여섯 열로 세우고 그 위에 널빤지처럼 깎은 화강석을 대청마루 놓듯 이어 얹었어요. 1530년 『신증동국여지승람』에 이미 나와 고려 때 놓았다고 보기도 해요. 대보름이면 사람들이 다리를 밟으며 한 해 건강을 빌었어요(답교놀이). 1930년대 초 물길을 고치고 시장이 들어서면서 땅에 묻혀, 지금은 육거리시장 아래에 잠들어 있어요. (출처: 디지털청주문화대전, 서울신문 2018)'});
+ spots.push({x:W/2+1.4,y:TOP,z:Z0-2.2,r:1.8,t:'고려견',g:'추정',gs:'다리 머리 양쪽 2기씩 4기라는 자리는 기록대로. 모습은 남은 세 기를 본뜬 작품 속 고려견을 깎아 지음',
+  h:'남석교 다리 머리 양쪽에 두 마리씩, 모두 네 마리가 서 있던 돌 개예요. 정식 이름은 「남석교 석조견상」, 흔히 "고려견"이라 불러요. 다리 난간 끝 돌기둥(법수) 위에서 다리를 건너는 사람들을 지켰지요. 지금은 세 마리가 남아 있어요. 충북대박물관에 한 마리(윗부분이 깨짐), 청주대 용암사에 두 마리가 있어요. (출처: 디지털청주문화대전)'});
+ /* 바깥 숲·바위가 강바닥과 둑 위에 나지 않게: 처음 몇 초 동안 이 구역의 들러리 물체를 걷어 냄 */
+ const inZ=(x,z)=>x>X0-5&&x<X1+5&&z>35.6&&z<Z1+6;let tt=0,pass=0;
+ const clear=()=>{const sc=NG.parent&&NG.parent.parent;if(!sc)return;const m4=new THREE.Matrix4(),p=new THREE.Vector3(),q4=new THREE.Quaternion(),s=new THREE.Vector3(),wp=new THREE.Vector3();
+  sc.traverse(o=>{let a=o;while(a){if(a===NG||a===G)return;a=a.parent}
+   if(o.isInstancedMesh){for(let i=0;i<o.count;i++){o.getMatrixAt(i,m4);m4.decompose(p,q4,s);p.applyMatrix4(o.matrixWorld);if(inZ(p.x,p.z)&&p.y<8){s.set(0,0,0);m4.compose(p.applyMatrix4(new THREE.Matrix4().copy(o.matrixWorld).invert()),q4,s);o.setMatrixAt(i,m4);o.instanceMatrix.needsUpdate=true}}}
+   else if(o.isMesh&&!o.isSkinnedMesh&&o.geometry){if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();if(o.geometry.boundingSphere.radius>14)return;o.getWorldPosition(wp);if(inZ(wp.x,wp.z)&&wp.y<10)o.visible=false}})};
+ const tick=dt=>{if(NG.userData.water)NG.userData.water.offset.x+=dt*.012;if(pass<3){tt+=dt;if(tt>[1,4,9][pass]){pass++;try{clear()}catch(e){}}}};
+ return {tick,Z0,Z1,TOP,level:P=>P.z>35.5&&P.z<Z1+6?(Math.abs(P.x)<3&&P.y>1.2?'남석교':'무심천 옛 물줄기'):null};
+}
