@@ -53,7 +53,7 @@ export function buildApgaksu(G,S,spots,{AX=2,AZ=-30,TOUCH=false,mini=false}={}){
  const SP={x:AX,y:0,z:AZ+7.4,r:2.6,t:'압각수',g:'자료',gs:'높이 23.5m·밑둘레 8.5m는 기록 수치(2025 국가유산청). 가지와 잎 모양은 늙은 은행나무를 본떠 지음',
   h:'청주 중앙공원에 있는 900살쯤 된 은행나무예요. 높이 23.5m, 둘레 8.5m로, 2026년 천연기념물이 되었어요. 잎이 오리발을 닮아 "압각수(鴨脚樹)"라고 불러요. 1390년 고려 공양왕 때 목은 이색 등 선비들이 억울하게 청주 감옥에 갇혔는데, 큰물이 지자 이 나무에 올라 목숨을 건졌어요. 왕은 하늘이 죄 없음을 보여 준 것이라며 이들을 풀어 주었대요. 이 자리에 서 있으면 봄·여름·가을·겨울이 차례로 지나가요.'};spots.push(SP);
  /* 바깥 숲·마을 나무가 900살 나무 둘레를 가리지 않게 처음 몇 초 동안 걷어 냄 */
- let tt=0,pass=0;const clear=()=>{const sc=G.parent;if(!sc)return;const m4=new THREE.Matrix4(),p=new THREE.Vector3(),q4=new THREE.Quaternion(),sv=new THREE.Vector3(),wp=new THREE.Vector3(),inv=new THREE.Matrix4();const near=(x,z)=>Math.hypot(x-AX,z-AZ)<11;
+ let tt=0,pass=0;const clear=()=>{const sc=G.parent;if(!sc)return;const m4=new THREE.Matrix4(),p=new THREE.Vector3(),q4=new THREE.Quaternion(),sv=new THREE.Vector3(),wp=new THREE.Vector3(),inv=new THREE.Matrix4();const near=(x,z)=>Math.hypot(x-AX,z-AZ)<15.5;
   sc.traverse(ob=>{let a=ob;while(a){if(a===T)return;a=a.parent}if(ob.isInstancedMesh&&ob!==leaves){inv.copy(ob.matrixWorld).invert();for(let i=0;i<ob.count;i++){ob.getMatrixAt(i,m4);m4.decompose(p,q4,sv);p.applyMatrix4(ob.matrixWorld);if(near(p.x,p.z)&&p.y<6&&sv.x>0){sv.set(0,0,0);m4.compose(p.applyMatrix4(inv),q4,sv);ob.setMatrixAt(i,m4);ob.instanceMatrix.needsUpdate=true}}}})};
  const tick=(dt,P)=>{if(pass<3){tt+=dt;if(tt>[1,4,9][pass]){pass++;try{clear()}catch(e){}}}
   const here=P&&Math.hypot(P.x-SP.x,P.z-SP.z)<SP.r+.6;
