@@ -10,6 +10,7 @@ import * as THREE from 'three';
 import {mergeGeometries,mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
 import {getModel,placeHanok} from './hanokkit.js';
 import {mulb} from './sungnyemun.js';
+import {buildHall} from './hallkit.js';
 
 export function buildNamseok(G,S,spots,{TOUCH=false,mini=false}={}){
  const r=mulb(77),NG=new THREE.Group();NG.userData.grade='자료';G.add(NG);
@@ -98,6 +99,19 @@ export function buildNamseok(G,S,spots,{TOUCH=false,mini=false}={}){
  /* ---------- 건너편: 장터 가는 흙길과 초가 몇 채(다리가 어디로 이어졌는지 보이게) ---------- */
  {const yt=ph('yard.jpg',1,1);const ym=mat(yt,[1.45,1.33,1.1]);yt.repeat.set(3.4/2.4,30/2.4);const pth=add(new THREE.PlaneGeometry(3.4,30).rotateX(-Math.PI/2),ym,{cast:false,grade:'-'});pth.position.set(0,.02,Z1+5.2+15);
   if(!mini){placeHanok(NG,S,'choga1',-11,Z1+15,Math.PI/2,{TOUCH});placeHanok(NG,S,'sarang',12,Z1+17,-Math.PI/2,{TOUCH});placeHanok(NG,S,'choga1',-9.5,Z1+29,Math.PI/2,{TOUCH})}}
+ /* ---------- 청남문(淸南門): 청주읍성 남문. 남석교는 이 문 밖에서 시작. 1911년 무렵 성과 함께 헐려 모습은 다른 읍성 남문(해미읍성 진남문 등)을 본떠 지음 ---------- */
+ {const GW=12,GD=5.2,AW=3.6,AH=3.1,TOPY=4.3,zf=36.0;const ft=ph('fortwall.jpg',1/3.2,1/3.2);const fm=mat(ft,[1.0,1.0,1.02],{roughness:.95});
+  const sh=new THREE.Shape();sh.moveTo(-GW/2,0);sh.lineTo(-AW/2,0);sh.lineTo(-AW/2,AH);sh.absarc(0,AH,AW/2,Math.PI,0,true);sh.lineTo(AW/2,0);sh.lineTo(GW/2,0);sh.lineTo(GW/2-.25,TOPY);sh.lineTo(-GW/2+.25,TOPY);sh.closePath();
+  const geo=new THREE.ExtrudeGeometry(sh,{depth:GD,bevelEnabled:false,curveSegments:28});geo.translate(0,0,zf-GD);const gm=add(geo,fm,{grade:'추정'});
+  const tm=new THREE.MeshStandardMaterial({color:0x8d877c,roughness:.95});const tp=new THREE.Mesh(new THREE.BoxGeometry(GW-.5,.14,GD),tm);tp.position.set(0,TOPY+.07,zf-GD/2);tp.userData.grade='추정';NG.add(tp);
+  /* 홍예 무지개돌·문설주 돌(안팎 두 면) */const rm=new THREE.MeshStandardMaterial({color:0xbab2a2,roughness:.85});rm.userData.fin=null;const vs=[];const n=13;
+  for(const fz of[zf+.02,zf-GD-.02]){for(let i=0;i<n;i++){const a=Math.PI-i/(n-1)*Math.PI;const g=new THREE.BoxGeometry(.5,.36,.42);g.rotateZ(a-Math.PI/2);g.translate(Math.cos(a)*(AW/2+.18),AH+Math.sin(a)*(AW/2+.18),fz);vs.push(g)}for(const sx of[-1,1])for(let y=0;y<AH;y+=.62){const g=new THREE.BoxGeometry(.42,.58,.42);g.translate(sx*(AW/2+.18),y+.29,fz);vs.push(g)}}
+  const vm=add(mergeGeometries(vs),rm,{grade:'추정'});
+  /* 문짝 두 짝: 활짝 열려 홍예 안 벽에 붙음, 쇠 띠 */if(!mini){const dm=new THREE.MeshStandardMaterial({color:0x6a4428,roughness:.8}),iron=new THREE.MeshStandardMaterial({color:0x2b2a28,metalness:.5,roughness:.5});for(const sx of[-1,1]){const d=new THREE.Mesh(new THREE.BoxGeometry(.14,AH+.4,AW/2),dm);d.position.set(sx*(AW/2-.12),(AH+.4)/2,zf-GD+1.4);d.userData.grade='추정';NG.add(d);for(let y=.4;y<AH;y+=.7){const st=new THREE.Mesh(new THREE.BoxGeometry(.16,.06,AW/2-.1),iron);st.position.set(sx*(AW/2-.12),y,zf-GD+1.4);st.userData.grade='추정';NG.add(st)}}}
+  S.push({x0:-GW/2,x1:-AW/2,y0:-9,y1:TOPY+2,z0:zf-GD,z1:zf});S.push({x0:AW/2,x1:GW/2,y0:-9,y1:TOPY+2,z0:zf-GD,z1:zf});S.push({x0:-AW/2,x1:AW/2,y0:AH,y1:TOPY+2,z0:zf-GD,z1:zf});
+  /* 문루: 사방 트인 3칸 누각, 팔작지붕, 붉은 기둥, 현판 淸南門 */const hall=buildHall({x:0,z:zf-GD/2,W:9,D:4.6,nx:3,nz:2,FY:TOPY,PH:3.0,roof:'hip',base:false,name:'淸南門',pillar:0x9a3a26,bracket:'ik',front:'open',back:'open',left:'open',right:'open',rail:true,stairs:'none',mini,solids:[],light:false});hall.group.userData.grade='추정';NG.add(hall.group);
+  spots.push({x:-3.2,y:0,z:zf-GD-1.6,r:2.2,t:'청남문',g:'추정',gs:'남문이 남석교 바로 앞에 있었다는 자리는 기록대로. 1911년 무렵 성과 함께 헐려 문 모습은 다른 읍성 남문을 본떠 지음',
+   h:'청주읍성의 남쪽 문이에요. 이 문을 나서면 바로 무심천을 건너는 돌다리 남석교가 이어졌어요. 성 안의 남문과 북문을 잇던 길이 오늘의 성안길이에요. 청주읍성은 일제강점기에 헐려 지금은 성벽 일부만 다시 쌓아 두었어요.'})}
  /* ---------- 대보름 답교놀이 등불(작품 마지막 장면): 다리 양쪽 장대에 줄을 매고 청사초롱. 무이가 다리 머리에 오르면 남석교에서부터 차례로 켜져 건너편까지 번짐 ---------- */
  const LAN={n:0};
  if(!mini){const posts=[],lamps=[];for(let c=0;c<N;c++){const z=Z0+c*SP;for(const sx of[-1,1])posts.push([sx*(W/2-.12),z])}
