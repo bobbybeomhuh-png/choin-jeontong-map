@@ -43,7 +43,7 @@ export function buildCheongju(opts={}){const mini=!!opts.mini,TOUCH=opts.touch!=
   const ring=new THREE.Mesh(new THREE.TorusGeometry(.3,.012,8,40),new THREE.MeshBasicMaterial({color:0xe7b75a,toneMapped:false}));ring.rotation.x=Math.PI/2;ring.position.set(DX,D3,DZ);ring.visible=false;G.add(ring);
   const SPm={x:DX+1.75,y:.5,z:DZ+1.75,r:1.1,t:'셋째 단 명문',g:'자료',gs:'명문 내용(준풍 3년 962년, 30단)은 기록. 셋째 단 높이는 남은 쇠통 크기로 잰 것',h:'아래에서 셋째 쇠통에 글이 새겨져 있어요. 준풍 3년, 곧 고려 광종 13년(962)에 이 당간을 세웠고 쇠통을 서른 단 이어 올렸다는 내용이에요. 그래서 철당간은 세운 해가 분명하게 남은 드문 유물이에요. 이 자리에 서 있으면 셋째 단을 가까이 볼 수 있어요.'};spots.push(SPm);
   let mine=null,tt=0;G.userData.closeup={tick:(P,dt)=>{const here=Math.hypot(P.x-SPm.x,P.z-SPm.z)<SPm.r+.3&&P.y>.3;tt+=dt;
-   if(here&&!window.__GCAM){mine=()=>[DX+1.25,D3+.15,DZ+.95,DX,D3,DZ,38];window.__GCAM=mine}else if(!here&&mine&&window.__GCAM===mine){window.__GCAM=null;mine=null}
+   if(here&&!window.__GCAM){mine=()=>[DX+.25,D3+.35,DZ+1.55,DX,D3,DZ,40];window.__GCAM=mine}else if(!here&&mine&&window.__GCAM===mine){window.__GCAM=null;mine=null}
    const on=!!mine&&window.__GCAM===mine;lab.visible=ring.visible=on;if(on)ring.material.opacity=1,ring.scale.setScalar(1+.05*Math.sin(tt*3))}}}
 spots.push({x:DX-4.4,y:0,z:DZ-3.6,r:2,t:'당간지주',h:'철당간을 붙잡아 세운 두 돌기둥이에요. 기둥 사이에 당간을 끼우고 구멍에 빗장을 질러 고정했어요. 용두사라는 절은 사라지고 이 당간만 남아 청주 시내 한가운데에 서 있어요.'})}
  gr('추정');/* ---------- 흥덕사 터: 대문, 금속활자 공방, 직지 진열 ---------- */
