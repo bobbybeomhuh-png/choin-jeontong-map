@@ -55,10 +55,15 @@ export function buildApgaksu(G,S,spots,{AX=2,AZ=-30,TOUCH=false,mini=false}={}){
  /* 바깥 숲·마을 나무가 900살 나무 둘레를 가리지 않게 처음 몇 초 동안 걷어 냄 */
  let tt=0,pass=0;const clear=()=>{const sc=G.parent;if(!sc)return;const m4=new THREE.Matrix4(),p=new THREE.Vector3(),q4=new THREE.Quaternion(),sv=new THREE.Vector3(),wp=new THREE.Vector3(),inv=new THREE.Matrix4();const near=(x,z)=>Math.hypot(x-AX,z-AZ)<15.5;
   sc.traverse(ob=>{let a=ob;while(a){if(a===T)return;a=a.parent}if(ob.isInstancedMesh&&ob!==leaves){inv.copy(ob.matrixWorld).invert();for(let i=0;i<ob.count;i++){ob.getMatrixAt(i,m4);m4.decompose(p,q4,sv);p.applyMatrix4(ob.matrixWorld);if(near(p.x,p.z)&&p.y<6&&sv.x>0){sv.set(0,0,0);m4.compose(p.applyMatrix4(inv),q4,sv);ob.setMatrixAt(i,m4);ob.instanceMatrix.needsUpdate=true}}}})};
+ /* 계절 놀이(12/2): 계절이 바뀔 때마다 무이가 그 계절의 몸짓(봄 올려다보기, 여름 그늘에 앉아 졸기, 가을 낙엽 쓸기, 겨울 눈 속 깡충), 겨울엔 눈이 내림 */
+ const ACT=['look_up','sit_doze','sweep','hop'];const act=n=>{try{window.__H3&&window.__H3.act(n,4.4)}catch(e){}};
+ const NS2=mini?0:500,sg=new THREE.BufferGeometry(),sp=new Float32Array(NS2*3),sv2=new Float32Array(NS2);for(let i=0;i<NS2;i++){const a=r()*6.283,d=Math.sqrt(r())*13;sp[i*3]=AX+Math.cos(a)*d;sp[i*3+1]=r()*20;sp[i*3+2]=AZ+Math.sin(a)*d;sv2[i]=.7+r()*.8}sg.setAttribute('position',new THREE.BufferAttribute(sp,3));
+ const smt=new THREE.PointsMaterial({color:0xffffff,size:.16,transparent:true,opacity:0,depthWrite:false});smt.userData.fin=null;const snow=new THREE.Points(sg,smt);snow.userData.grade='-';snow.visible=false;G.add(snow);
  const tick=(dt,P)=>{if(pass<3){tt+=dt;if(tt>[1,4,9][pass]){pass++;try{clear()}catch(e){}}}
   const here=P&&Math.hypot(P.x-SP.x,P.z-SP.z)<SP.r+.6;
-  if(here){timer+=dt;if(mix>=1&&timer>3.2){timer=0;cur=tgt;tgt=(tgt+1)%4;mix=0;if(SEAS[tgt].carpet)paintCarpet(...SEAS[tgt].carpet)}}else if(tgt!==2&&mix>=1){cur=tgt;tgt=2;mix=0;timer=0;paintCarpet(...SEAS[2].carpet)}
+  if(here){timer+=dt;if(mix>=1&&timer>3.2){timer=0;cur=tgt;tgt=(tgt+1)%4;mix=0;if(SEAS[tgt].carpet)paintCarpet(...SEAS[tgt].carpet);act(ACT[tgt])}}else if(tgt!==2&&mix>=1){cur=tgt;tgt=2;mix=0;timer=0;paintCarpet(...SEAS[2].carpet)}
   if(mix<1){mix=Math.min(1,mix+dt/1.4);apply()}
+  {const w=(cur===3?1-mix:0)+(tgt===3?mix:0);smt.opacity=.9*w;snow.visible=w>.02;if(snow.visible){const a=sg.attributes.position;for(let i=0;i<NS2;i++){let y=a.getY(i)-dt*sv2[i];if(y<.05)y=18+r()*2;a.setY(i,y);a.setX(i,a.getX(i)+Math.sin(tt*.9+i)*dt*.2)}a.needsUpdate=true}}
   if(fall.visible){const a=fg.attributes.position;for(let i=0;i<NF;i++){let y=a.getY(i)-dt*fv[i];if(y<.1)y=14+r()*6;a.setY(i,y);a.setX(i,a.getX(i)+Math.sin(tt*1.3+i)*dt*.3)}a.needsUpdate=true}tt+=0};
  return {tick,season:()=>SEAS[mix>.5?tgt:cur].n};
 }
