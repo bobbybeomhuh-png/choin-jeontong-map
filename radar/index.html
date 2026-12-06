@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>초인 시그널 레이더 · 작업용</title>
+<style>
+:root{
+  --bg:#f7f4ef; --card:#fffdfa; --ink:#211d18; --sub:#726a60; --line:#e4ddd1;
+  --accent:#a83a26; --accent2:#822c1c; --chip:#efe8dc; --gold:#8a6d3b;
+  --good:#2f6b3f; --warn:#b4541f; --danger:#a3281a;
+  --serif:'Nanum Myeongjo','Batang','AppleMyungjo',Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#15120e; --card:#1e1a15; --ink:#f0e9df; --sub:#a89e90; --line:#2e2820;
+         --accent:#e07152; --accent2:#c95c3f; --chip:#282219; --gold:#c8a978;
+         --good:#7fc08f; --warn:#e0975f; --danger:#e8806e; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px 80px}
+header.top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+  padding:20px 0 14px;border-bottom:1px solid var(--line)}
+.brand{font-family:var(--serif);font-size:20px;font-weight:800;letter-spacing:.01em}
+.brand b{color:var(--accent)}
+.sub{font-size:12px;color:var(--sub);letter-spacing:.04em}
+.counters{margin-left:auto;display:flex;gap:18px;font-size:12.5px;color:var(--sub)}
+.counters b{font-size:18px;color:var(--ink);font-weight:800;margin-right:4px}
+.counters .c-cut b{color:var(--accent)} .counters .c-soon b{color:var(--warn)}
+
+.controls{position:sticky;top:0;z-index:5;background:var(--bg);
+  padding:14px 0 12px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row + .row{margin-top:9px}
+input[type=search]{flex:1;min-width:220px;padding:9px 13px;border:1px solid var(--line);
+  border-radius:9px;background:var(--card);color:var(--ink);font-size:14px;font-family:inherit}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:transparent;color:var(--sub);padding:8px 13px;font-size:12.5px;
+  cursor:pointer;font-family:inherit;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--accent);color:#fff;font-weight:700}
+.lab{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-right:2px}
+.b.vert{background:var(--chip);color:var(--gold);font-weight:700}
+.vchips{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.vchip{border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:999px;
+  padding:6px 12px;font-size:12.5px;cursor:pointer;font-family:inherit;display:inline-flex;gap:6px;align-items:center}
+.vchip:hover{border-color:var(--gold);color:var(--ink)}
+.vchip.on{background:var(--gold);color:#fff;border-color:var(--gold);font-weight:700}
+.vchip .n{font-size:11px;opacity:.75;font-variant-numeric:tabular-nums}
+.vchip.on .n{opacity:.9}
+.count{font-size:12px;color:var(--sub);margin-left:auto}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 16px;
+  display:flex;flex-direction:column;gap:9px;position:relative}
+.item.hi{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.ihead{display:flex;align-items:flex-start;gap:10px}
+.score{flex:none;width:38px;height:38px;border-radius:9px;display:grid;place-items:center;
+  font-weight:800;font-size:15px;background:var(--chip);color:var(--sub)}
+.score.s9{background:var(--accent);color:#fff} .score.s7{background:var(--gold);color:#fff}
+.score.s6{background:#d8cdb8;color:#5a4e38} .score.s3{background:var(--chip);color:var(--sub)}
+.ttl{font-weight:700;font-size:14.5px;line-height:1.38}
+.ttl a{color:inherit;text-decoration:none} .ttl a:hover{color:var(--accent)}
+.badges{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.b{font-size:11px;padding:2.5px 8px;border-radius:999px;background:var(--chip);color:var(--sub);font-weight:600}
+.b.kind{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.b.dd{color:#fff;background:var(--sub)} .b.dd.soon{background:var(--warn)} .b.dd.today{background:var(--danger)}
+.b.dd.open{background:var(--good)}
+.b.wall{background:var(--danger);color:#fff}
+.b.pick{background:var(--accent2);color:#fff}
+.summary{font-size:12.5px;color:var(--sub);line-height:1.5}
+.meta{font-size:11.5px;color:var(--sub);display:flex;gap:10px;flex-wrap:wrap;margin-top:2px}
+.meta a{color:var(--accent);text-decoration:none}
+.empty{text-align:center;color:var(--sub);padding:60px 0;font-size:14px}
+/* 표 모드 */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);cursor:pointer;white-space:nowrap}
+tr:hover td{background:var(--card)}
+td a{color:var(--accent);text-decoration:none}
+.hidden{display:none}
+.foot{margin-top:28px;font-size:11.5px;color:var(--sub);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="brand">초인 <b>시그널 레이더</b></div>
+      <div class="sub">미디어아트 · 전통 · AI · 공모/지원사업/발주 — 작업용 (비공개)</div>
+    </div>
+    <div class="counters">
+      <div class="c-all"><b id="cAll">0</b>건 활성</div>
+      <div class="c-cut"><b id="cCut">0</b>7점+</div>
+      <div class="c-soon"><b id="cSoon">0</b>마감 7일내</div>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="row">
+      <input id="q" type="search" placeholder="제목 · 기관 · 태그 검색">
+      <div class="seg" id="segView">
+        <button data-v="card" class="on">카드</button>
+        <button data-v="table">표</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="lab">점수</span>
+      <div class="seg" id="segScore">
+        <button data-s="7" class="on">7점+</button>
+        <button data-s="6">6점+</button>
+        <button data-s="0">전체</button>
+      </div>
+      <span class="lab">종류</span>
+      <div class="seg" id="segKind">
+        <button data-k="" class="on">전체</button>
+        <button data-k="공모">공모</button>
+        <button data-k="지원사업">지원사업</button>
+        <button data-k="발주">발주</button>
+      </div>
+      <span class="lab">마감</span>
+      <div class="seg" id="segDead">
+        <button data-d="" class="on">전체</button>
+        <button data-d="soon">7일내</button>
+        <button data-d="open">열림</button>
+        <button data-d="none">마감없음</button>
+      </div>
+      <span class="lab">정렬</span>
+      <div class="seg" id="segSort">
+        <button data-o="dead" class="on">마감임박</button>
+        <button data-o="score">점수</button>
+        <button data-o="found">최신</button>
+      </div>
+      <span class="count" id="count">0건</span>
+    </div>
+    <div class="row"><span class="lab">분야</span><div class="vchips" id="vchips"></div></div>
+  </div>
+
+  <div id="cards" class="grid"></div>
+  <div id="tableWrap" class="hidden"></div>
+  <div id="empty" class="empty hidden">조건에 맞는 항목이 없습니다.</div>
+
+  <div class="foot" id="foot"></div>
+</div>
+
+<script src="data/radar.js"></script>
+<script>
+(function(){
+  var DATA = (window.RADAR || {meta:{},items:[]});
+  var ITEMS = DATA.items || [];
+  var M = DATA.meta || {};
+  var F = {q:"", score:7, kind:"", vert:"", dead:"", sort:"dead", view:"card"};
+
+  // 분야 칩 바 — meta.verts(많은 순) 기준, 없으면 아이템에서 집계. 클릭해서 분야 필터.
+  (function(){
+    var verts = M.verts;
+    if(!verts){ verts={}; ITEMS.forEach(function(it){ if(it.vert) verts[it.vert]=(verts[it.vert]||0)+1; }); }
+    var box = document.getElementById('vchips');
+    var total = Object.keys(verts).reduce(function(a,k){return a+verts[k];},0);
+    function chip(val, label, n){
+      var b = document.createElement('button');
+      b.className = 'vchip' + (val===F.vert?' on':'');
+      b.dataset.vert = val;
+      b.innerHTML = label + '<span class="n">'+n+'</span>';
+      b.addEventListener('click', function(){
+        F.vert = val;
+        box.querySelectorAll('.vchip').forEach(function(x){x.classList.toggle('on', x.dataset.vert===val);});
+        render();
+      });
+      return b;
+    }
+    box.appendChild(chip('', '전체', total));
+    Object.keys(verts).forEach(function(name){ box.appendChild(chip(name, name, verts[name])); });
+  })();
+
+  document.getElementById('cAll').textContent = M.total||ITEMS.length;
+  document.getElementById('cCut').textContent = M.cut||0;
+  document.getElementById('cSoon').textContent = M.soon||0;
+  document.getElementById('foot').textContent =
+    '생성 ' + (M.generated_at||'') + ' · 기준일 ' + (M.today||'') + ' · 전체 ' + (M.total||0) + '건';
+
+  function ddClass(d){ if(d===null||d===undefined) return ''; if(d<0) return ''; if(d===0) return 'today'; if(d<=7) return 'soon'; return 'open'; }
+  function ddText(d){ if(d===null||d===undefined) return '상시'; if(d<0) return '마감'; if(d===0) return 'D-DAY'; return 'D-'+d; }
+  function sClass(s){ if(s>=9) return 's9'; if(s>=7) return 's7'; if(s>=6) return 's6'; return 's3'; }
+  function esc(t){ return (t||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+
+  function filtered(){
+    var q = F.q.trim().toLowerCase();
+    var out = ITEMS.filter(function(it){
+      if(it.score < F.score) return false;
+      if(F.kind && it.kind !== F.kind) return false;
+      if(F.vert && it.vert !== F.vert) return false;
+      if(F.dead==='soon' && !(it.dday!==null && it.dday>=0 && it.dday<=7)) return false;
+      if(F.dead==='open' && !(it.dday!==null && it.dday>=0)) return false;
+      if(F.dead==='none' && it.dday!==null) return false;
+      if(q){
+        var hay = (it.title+' '+it.source+' '+(it.tags||[]).join(' ')+' '+it.category+' '+it.summary).toLowerCase();
+        if(hay.indexOf(q)<0) return false;
+      }
+      return true;
+    });
+    out.sort(function(a,b){
+      if(F.sort==='score') return b.score-a.score || dd(a)-dd(b);
+      if(F.sort==='found') return (b.found||'').localeCompare(a.found||'');
+      return dd(a)-dd(b) || b.score-a.score; // dead
+    });
+    return out;
+  }
+  function dd(it){ return (it.dday===null||it.dday===undefined)? 99999 : (it.dday<0? 88888+it.dday : it.dday); }
+
+  function card(it){
+    var walls = it.jikjaeng ? '<span class="b wall" title="물품 조달 추정 — 직접생산확인증명서 필요 가능">직생벽?</span>' : '';
+    var pick = it.pick ? '<span class="b pick">PICK</span>' : '';
+    var tags = (it.tags||[]).slice(0,4).map(function(t){return '<span class="b">#'+esc(t)+'</span>';}).join('');
+    var link = it.url ? '<a href="'+esc(it.url)+'" target="_blank" rel="noopener">원문 ↗</a>' : '';
+    return '<div class="item '+(it.score>=9?'hi':'')+'">'
+      + '<div class="ihead">'
+      +   '<div class="score '+sClass(it.score)+'">'+it.score+'</div>'
+      +   '<div class="ttl">'+(it.url?('<a href="'+esc(it.url)+'" target="_blank" rel="noopener">'+esc(it.title)+'</a>'):esc(it.title))+'</div>'
+      + '</div>'
+      + '<div class="badges">'
+      +   '<span class="b kind">'+esc(it.kind)+'</span>'
+      +   (it.vert?'<span class="b vert">'+esc(it.vert)+'</span>':'')
+      +   '<span class="b dd '+ddClass(it.dday)+'">'+ddText(it.dday)+(it.deadline?(' · '+it.deadline):'')+'</span>'
+      +   pick + walls
+      + '</div>'
+      + (it.summary?('<div class="summary">'+esc(it.summary)+'</div>'):'')
+      + (tags?('<div class="badges">'+tags+'</div>'):'')
+      + '<div class="meta"><span>'+esc(it.source)+'</span>'+(it.category?'<span>'+esc(it.category)+'</span>':'')+(it.prize?'<span>'+esc(it.prize)+'</span>':'')+link+'</div>'
+      + '</div>';
+  }
+
+  function tableRows(list){
+    var h = '<table><thead><tr><th>점수</th><th>제목</th><th>종류</th><th>마감</th><th>기관</th><th></th></tr></thead><tbody>';
+    h += list.map(function(it){
+      return '<tr>'
+        + '<td><b>'+it.score+'</b>'+(it.jikjaeng?' 🚧':'')+'</td>'
+        + '<td>'+esc(it.title)+'</td>'
+        + '<td>'+esc(it.kind)+'</td>'
+        + '<td>'+ddText(it.dday)+(it.deadline?('<br><span class="sub">'+it.deadline+'</span>'):'')+'</td>'
+        + '<td>'+esc(it.source)+'</td>'
+        + '<td>'+(it.url?('<a href="'+esc(it.url)+'" target="_blank" rel="noopener">↗</a>'):'')+'</td>'
+        + '</tr>';
+    }).join('');
+    return h + '</tbody></table>';
+  }
+
+  function render(){
+    var list = filtered();
+    document.getElementById('count').textContent = list.length + '건';
+    var cards = document.getElementById('cards'), tw = document.getElementById('tableWrap'), emp = document.getElementById('empty');
+    emp.classList.toggle('hidden', list.length>0);
+    if(F.view==='table'){
+      cards.classList.add('hidden'); tw.classList.remove('hidden');
+      tw.innerHTML = list.length? tableRows(list):'';
+    } else {
+      tw.classList.add('hidden'); cards.classList.remove('hidden');
+      cards.innerHTML = list.map(card).join('');
+    }
+  }
+
+  function wireSeg(id, key, cast){
+    document.getElementById(id).addEventListener('click', function(e){
+      var b = e.target.closest('button'); if(!b) return;
+      this.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      var v = b.dataset[Object.keys(b.dataset)[0]];
+      F[key] = cast? cast(v): v;
+      render();
+    });
+  }
+  wireSeg('segScore','score',Number);
+  wireSeg('segKind','kind');
+  wireSeg('segDead','dead');
+  wireSeg('segSort','sort');
+  wireSeg('segView','view');
+  document.getElementById('q').addEventListener('input', function(){ F.q=this.value; render(); });
+
+  render();
+})();
+</script>
+</body>
+</html>
