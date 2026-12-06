@@ -83,9 +83,33 @@ tr:hover td{background:var(--card)}
 td a{color:var(--accent);text-decoration:none}
 .hidden{display:none}
 .foot{margin-top:28px;font-size:11.5px;color:var(--sub);text-align:center}
+/* 비공개 게이트 — 밖에서는 흐림 티저, 비밀번호로 열람 */
+body.locked .wrap{filter:blur(8px);pointer-events:none;user-select:none}
+#gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
+  padding:20px;background:rgba(18,14,10,.5)}
+#gate.hidden{display:none}
+.gatecard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 30px 26px;
+  max-width:370px;width:100%;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.4)}
+.gatecard .g-brand{font-family:var(--serif);font-size:21px;font-weight:800;color:var(--ink);margin-bottom:8px}
+.gatecard .g-brand b{color:var(--accent)}
+.gatecard p{font-size:13px;color:var(--sub);margin:0 0 20px;line-height:1.55}
+.gatecard input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;
+  background:var(--bg);color:var(--ink);font-size:15px;font-family:inherit;text-align:center}
+.gatecard button{margin-top:12px;width:100%;padding:12px;border:0;border-radius:10px;
+  background:var(--accent);color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.gatecard .err{color:var(--danger);font-size:12px;margin-top:11px;min-height:15px}
 </style>
 </head>
-<body>
+<body class="locked">
+<div id="gate">
+  <div class="gatecard">
+    <div class="g-brand">초인 <b>공모·지원사업 보드</b></div>
+    <p>초인 스튜디오 내부 작업 공간입니다.<br>열람하려면 비밀번호를 입력하세요.</p>
+    <input id="gpw" type="password" placeholder="비밀번호" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button id="gbtn">들어가기</button>
+    <div class="err" id="gerr"></div>
+  </div>
+</div>
 <div class="wrap">
   <header class="top">
     <div>
@@ -280,6 +304,25 @@ td a{color:var(--accent);text-decoration:none}
   document.getElementById('q').addEventListener('input', function(){ F.q=this.value; render(); });
 
   render();
+})();
+</script>
+<script>
+// ── 비공개 게이트 ── 소프트 락(화면 가림용). 비밀번호는 아래 PW만 바꾸면 됨.
+//    주의: 진짜 보안 아님(소스에 노출). 완전 차단은 Cloudflare Access 필요.
+(function(){
+  var PW = "choin2026";               // ← 비밀번호. 바꾸려면 이 값만 수정.
+  var KEY = "choinboard_ok";
+  var gate = document.getElementById('gate');
+  function unlock(){ document.body.classList.remove('locked'); gate.classList.add('hidden'); }
+  if(localStorage.getItem(KEY)==='1'){ unlock(); return; }
+  var pw = document.getElementById('gpw'), btn = document.getElementById('gbtn'), err = document.getElementById('gerr');
+  setTimeout(function(){ pw.focus(); }, 60);
+  function tryPw(){
+    if(pw.value === PW){ localStorage.setItem(KEY,'1'); unlock(); }
+    else { err.textContent = '비밀번호가 맞지 않습니다.'; pw.select(); }
+  }
+  btn.addEventListener('click', tryPw);
+  pw.addEventListener('keydown', function(e){ if(e.key==='Enter') tryPw(); });
 })();
 </script>
 </body>
