@@ -433,7 +433,7 @@ function world3dCard(name){/* 12/7 오른쪽 칸: 이 고장을 무이 월드 3D
   var main=L&&L[0]?('heritage3d/?site='+L[0]+'&from=story'):('heritage3d/?site=worldmap&city='+encodeURIComponent(name)+'&from=story');
   var mad=(name==='청주')?'<a href="madang/cheongju.html" style="color:#8e2b20;font-weight:700;text-decoration:none;font-size:13px">'+(en?'Cheongju courtyard tour':'청주 마당 둘러보기')+' →</a>':'';
   var W3IMG={cheongju:1,hahoe:1,soswae:1,gongsan:1,namwon:1,hoeamsa:1,sungnyemun:1,suwon:1,buyeo:1,bulguk:1};var ph=L&&W3IMG[L[0]];
-  var top=ph?('<a href="'+main+'" style="display:block;position:relative;margin:12px 0 0;border-radius:14px 14px 0 0;overflow:hidden;box-shadow:inset 0 0 0 1.5px #e7cf9e"><img src="madang/img/w3/'+L[0]+'.jpg?v=8" alt="" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover"><span style="position:absolute;left:10px;top:10px;background:rgba(40,25,10,.72);color:#fff3d6;font-size:12px;font-weight:700;padding:4px 9px;border-radius:8px">'+(en?'Inside MUUI World 3D':'◈ 무이 월드 3D 속 '+esc(nameOf(name)))+'</span></a>'):'';
+  var top=ph?('<a href="'+main+'" style="display:block;position:relative;margin:12px 0 0;border-radius:14px 14px 0 0;overflow:hidden;box-shadow:inset 0 0 0 1.5px #e7cf9e"><img src="madang/img/w3/'+L[0]+'.jpg?v=9" alt="" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover"><span style="position:absolute;left:10px;top:10px;background:rgba(40,25,10,.72);color:#fff3d6;font-size:12px;font-weight:700;padding:4px 9px;border-radius:8px">'+(en?'Inside MUUI World 3D':'◈ 무이 월드 3D 속 '+esc(nameOf(name)))+'</span></a>'):'';
   return top+'<div style="display:flex;gap:12px;align-items:center;margin:'+(ph?'0':'12px')+' 0 6px;padding:12px 14px;border-radius:'+(ph?'0 0 14px 14px':'14px')+';background:linear-gradient(135deg,#fff6e6,#f6e8cc);box-shadow:inset 0 0 0 1.5px #e7cf9e">'
    +'<div style="flex:none;width:46px;height:69px;background:url(madang/img/walk_'+['carpenter','ceramic','painter','metal','science'][name.length%5]+'.png) 0 0/368px 69px no-repeat;animation:mwk .9s steps(8) infinite"></div>'
    +'<div style="flex:1;min-width:0"><div style="font-weight:800;font-size:15px;color:#3b2a18">'+(en?('Walk '+nameOf(name)+' in MUUI World 3D'):('무이 월드 3D에서 '+esc(nameOf(name))+' 걸어 보기'))+'</div>'
@@ -510,7 +510,7 @@ Promise.resolve(window.KOR_TOPO).then(topo=>{
     var M=S.map(function(r,i){return r.concat([b[i]])});for(var i=0;i<3;i++){var m=i;for(var r=i+1;r<3;r++)if(Math.abs(M[r][i])>Math.abs(M[m][i]))m=r;var t=M[i];M[i]=M[m];M[m]=t;for(var r2=0;r2<3;r2++){if(r2===i)continue;var f=M[r2][i]/M[i][i];for(var c2=i;c2<4;c2++)M[r2][c2]-=f*M[i][c2]}}return [M[0][3]/M[0][0],M[1][3]/M[1][1],M[2][3]/M[2][2]]}
    var fx=fit(2),fy=fit(3);CITIES.forEach(function(c){var q=P[c[0]];c._p=q?[q[0],q[1]]:[fx[0]*c._p[0]+fx[1]*c._p[1]+fx[2],fy[0]*c._p[0]+fy[1]*c._p[1]+fy[2]]})})();
 
-  gAll.append('image').attr('href','madang/img/map_main.jpg?v=8').attr('x',0).attr('y',0).attr('width',W).attr('height',MH).attr('preserveAspectRatio','none');
+  gAll.append('image').attr('href','madang/img/map_main.jpg?v=9').attr('x',0).attr('y',0).attr('width',W).attr('height',MH).attr('preserveAspectRatio','none');
   // 대표 마당: 발밑 불빛이 일렁임(누르면 오른쪽 이야기, 3D 들어가기는 이야기 칸에)
   var FEAT=['서울','양주','수원','청주','공주','부여','안동','경주','남원','담양'];
   gAll.append('g').style('pointer-events','none').selectAll('circle').data(CITIES.filter(c=>FEAT.indexOf(c[0])>=0)).join('circle')
