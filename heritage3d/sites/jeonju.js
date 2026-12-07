@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import {tex,mulb} from './sungnyemun.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {placeHanok,hanokWall} from './hanokkit.js';
+import {plantBroad} from './treekit.js';
 export function buildJeonju(opts={}){const mini=!!opts.mini;const G=new THREE.Group();const solids=[],cam=[],spots=[];const r=mulb(1410);const TOUCH=opts.touch!=null?!!opts.touch:matchMedia('(pointer:coarse)').matches;
  const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.92},o));
  /* 땅: 마을 흙길, 태조로 돌길 */{const GT=tex(256,256,(q,w,h)=>{q.fillStyle='#b8a888';q.fillRect(0,0,w,h);for(let i=0;i<3000;i++){const v=150+(r()*50|0);q.fillStyle=`rgba(${v},${v-12},${v-30},.5)`;q.fillRect(r()*w,r()*h,2,2)}},[40,40]);const gr=new THREE.Mesh(new THREE.PlaneGeometry(260,260),new THREE.MeshStandardMaterial({map:GT,roughness:1}));gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;G.add(gr);
@@ -13,6 +14,12 @@ export function buildJeonju(opts={}){const mini=!!opts.mini;const G=new THREE.Gr
   /* 경기전: 담장 두른 마당, 동쪽 홍살문 자리에 문, 안쪽 정전 */hanokWall(G,solids,-22,30,-22,8.5,{TOUCH,extB:0});hanokWall(G,solids,-22,-0.5,-22,-22,{TOUCH,extA:0});hanokWall(G,solids,-22,30,-66,30,{TOUCH});hanokWall(G,solids,-66,30,-66,-22,{TOUCH});hanokWall(G,solids,-66,-22,-22,-22,{TOUCH});
   placeHanok(G,solids,'gate',-22,4,Math.PI/2,{hole:true,TOUCH});placeHanok(G,solids,'hall',-50,4,Math.PI/2,{TOUCH,walls:true});
   /* 홍살문 */{const rd2=M(0xb83a2e,{roughness:.7});const hs=new THREE.Group();hs.position.set(-16,0,4);for(const s of[-3,3]){const p=new THREE.Mesh(new THREE.CylinderGeometry(.18,.2,7,10),rd2);p.position.set(0,3.5,s);hs.add(p);solids.push({cx:-16,cz:4+s,r:.3,y0:0,y1:7})}for(const y of[5.6,6.6]){const b=new THREE.Mesh(new THREE.BoxGeometry(.2,.2,6.4),rd2);b.position.y=y;hs.add(b)}for(let k=0;k<11;k++){const sp=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,1.6,5),rd2);sp.position.set(0,6.9,-2.6+k*.52);hs.add(sp)}G.add(hs)}
+  /* 12/08 실사 대조: 태조로 한 줄 뒤가 끝없는 빈 모래판 → 한옥마을처럼 뒤쪽에 0.8배 한옥 두세 겹(골목 4~6m), 전동성당·경기전 자리는 비움, 태조로 양옆 가로수 */
+  {const KK=['nongga','sarang','nongga','hall','sarang'];let n=0;const cath=(x,z)=>x>22&&x<72&&z>16&&z<44;
+   for(const x of[29,43,57])for(let z=62;z>=-70;z-=15.5){if(cath(x,z))continue;placeHanok(G,solids,KK[(n++)%KK.length],x+(r()-.5)*1.2,z,-Math.PI/2,{TOUCH,s:.8})}
+   for(const x of[-29,-43,-57])for(let z=62;z>=-70;z-=15.5){if(z>-30&&z<38)continue;placeHanok(G,solids,KK[(n++)%KK.length],x+(r()-.5)*1.2,z,Math.PI/2,{TOUCH,s:.8})}
+   for(const sx of[-1,1])for(let z=-70;z<=-60;z+=15.5)placeHanok(G,solids,KK[(n++)%KK.length],sx*14,z,-sx*Math.PI/2,{TOUCH,s:.9});
+   const TL=[];for(const sx of[-1,1])for(let z=64;z>=-70;z-=11){if(sx<0&&z>-2&&z<10)continue;TL.push([sx*6.2,0,z+(r()-.5)*1.5,r()*6,1.15+r()*.3,[0x4a6a2e,0x557634,0x4f6f30][(r()*3)|0]]);solids.push({cx:sx*6.2,cz:z,r:.35,y0:0,y1:6})}plantBroad(G,TL)}
   /* 대숲(경기전 뒤뜰) */{const bm=M(0x6a9a3a),lf=M(0x4a7a2a);for(let i=0;i<70;i++){const x=-60+r()*12,z=-18+r()*14;const h=7+r()*4;const c=new THREE.Mesh(new THREE.CylinderGeometry(.06,.07,h,5),bm);c.position.set(x,h/2,z);G.add(c);const l=new THREE.Mesh(new THREE.SphereGeometry(.9,6,5),lf);l.scale.y=.5;l.position.set(x,h-.4,z);G.add(l)}}
   /* 전동성당(간추림): 붉은 벽돌 몸채 + 가운데 높은 종탑 + 양옆 작은 탑, 비잔틴 둥근 지붕 */{const BT=tex(256,256,(q,w,h)=>{q.fillStyle='#8a3a2a';q.fillRect(0,0,w,h);for(let y=0;y<h;y+=8)for(let x=-(y/8%2)*8;x<w;x+=16){const v=120+(r()*50|0);q.fillStyle=`rgb(${v},${v*.42|0},${v*.32|0})`;q.fillRect(x+1,y+1,14,6)}},[4,4]);const brick=new THREE.MeshStandardMaterial({map:BT,roughness:.9}),stone=M(0xd8d0c0),dome=M(0x4a6a6a,{roughness:.5,metalness:.3});
    const C=new THREE.Group();C.position.set(36,0,30);C.rotation.y=-Math.PI/2;const nave=new THREE.Mesh(new THREE.BoxGeometry(14,13,36),brick);nave.position.set(0,6.5,-14);C.add(nave);const sh=new THREE.Shape();sh.moveTo(-7.6,0);sh.lineTo(7.6,0);sh.lineTo(0,4.2);sh.lineTo(-7.6,0);const rf=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:36.4,bevelEnabled:false}),M(0x4a3a30));rf.position.set(0,13,-32.2);C.add(rf);
