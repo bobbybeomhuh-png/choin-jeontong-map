@@ -61,6 +61,12 @@ header{display:flex;align-items:center;gap:12px;padding:13px 20px;border-bottom:
 .chtab#tab-suksu:hover{background:#8f6a2c;}
 .chtab#tab-3d:hover{background:#243a62;}
 .chtab{white-space:nowrap;flex-shrink:0}
+/* 12/7 위 탭 정리: 색 덩어리 여섯 개 → 같은 크림색 알약, 무이 월드 3D 하나만 강조 */
+.chtabs .chtab{background:#fffaf2!important;color:#3b3326!important;box-shadow:inset 0 0 0 1.5px #e2d2b0!important;}
+.chtabs .chtab:hover{background:#f3e6cc!important;transform:translateY(-1px)}
+.chtabs #tab-3d{background:#8e2b20!important;color:#fff!important;box-shadow:0 2px 8px rgba(142,43,32,.35)!important}
+.chtabs .chface{box-shadow:0 0 0 1.5px #e2d2b0}
+
 @media(max-width:1500px){.chtabs{gap:6px;margin-left:10px}.chtab{font-size:13px;padding:6px 11px}}
 @media(max-width:1450px){.chface{display:none}.chtab{padding:6px 9px;font-size:12.5px}.chtabs{gap:5px;margin-left:6px}}
 .walk3d{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.walk3d a{display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-size:13px;font-weight:700;color:#fff;background:#2f4a7a;border-radius:10px;padding:7px 11px}.walk3d a:hover{background:#243a62}.walk3d a i{font-style:normal;font-weight:400;opacity:.8;font-size:12px}
@@ -665,8 +671,7 @@ circle.city{cursor:pointer;}
    <a class="chtab" id="tab-muui" href="muui/index.html" rel="noopener"><img src="muui_avatar.png" class="chface" alt="무이"><span data-en="▶ MUUI Relic Squad">▶ 무이 유물단</span></a>
    <a class="chtab" id="tab-suksu" href="대령숙수.html" rel="noopener"><img src="suksu_avatar.png" class="chface" alt="대령숙수"><span data-en="▶ Royal Chef">▶ 대령숙수</span></a>
    <a class="chtab" id="tab-lab" href="lab/index.html" rel="noopener" style="background:#1E6B58" data-en="✎ Making Lab">✎ 제작 배움터</a>
-   <a class="chtab" id="tab-madang" href="madang/" style="background:#8e2b20" title="무이 월드 전국 마당 지도">◈ 마당 지도</a>
-   <a class="chtab" id="tab-3d" href="world3d/" style="background:#2f4a7a" title="무이 3D 월드: 걸어 다니는 전통 마당과 전국 유산 지도" data-en="◈ 3D World">◈ 3D 월드</a>
+   <a class="chtab" id="tab-3d" href="world3d/" style="background:#2f4a7a" title="무이 3D 월드: 걸어 다니는 전통 마당과 전국 유산 지도" data-en="◈ MUUI World 3D">◈ 무이 월드 3D</a>
  </nav>
  <div class="segtabs" role="tablist">
    <button class="seg on" id="m-story" onclick="mainMode('story')"><span class="ico">🗺</span><span class="tl"><b data-en="Heritage Stories">전통 이야기</b><i data-en="See heritage revived">되살린 전통을 본다</i></span></button>
@@ -737,7 +742,7 @@ circle.city{cursor:pointer;}
 <script src="en.js?v=1"></script>
 <script src="supa.js?v=15"></script>
 <script src="madang/map_pos.js?v=1"></script>
-<script src="app.js?v=54"></script>
+<script src="app.js?v=55"></script>
 <script>
 /* 서비스워커 완전 제거 + 캐시 정리 — 옛 캐시가 지도를 깨뜨리던 문제 근본해결.
    이미 SW가 박힌 브라우저도 이 스크립트가 자동으로 해제·정리·1회 새로고침해 스스로 복구. */

@@ -523,14 +523,38 @@ Promise.resolve(window.KOR_TOPO).then(topo=>{
   const gl = gAll.append('g');
   window._relabel = function(){
     gl.selectAll('text').data(CITIES).join('text').attr('class','clabel')
-      .attr('x',c=>c._p[0]+13/ZS()).attr('y',c=>c._p[1]+7/ZS()).attr('stroke','rgba(255,250,240,.92)').attr('stroke-width',5/ZS()).attr('paint-order','stroke').style('pointer-events','none')
-      .attr('font-weight',c=>c===CUR?'700':'600')
-      .attr('font-size',c=>((c===CUR?26:19)/ZS())+'px')
-      .attr('fill',c=>c===CUR?RC[c[1]]:'#3b3326')
+      .attr('x',c=>c._p[0]+13/ZS()).attr('y',c=>c._p[1]+7/ZS()).attr('stroke','rgba(255,250,240,.95)').attr('stroke-width',6.5/ZS()).attr('paint-order','stroke').style('pointer-events','none')
+      .attr('font-weight','700')
+      .attr('font-size',c=>((c===CUR?32:27)/ZS())+'px')
+      .attr('fill',c=>c===CUR?RC[c[1]]:'#2a2016')
       .text(function(c){ var v=(window._VOTES||{})[c[0]]; return nameOf(c[0]) + (v?(' 🗳'+v):''); });
   };
   window._relabel();
   window._resz=function(){gc.selectAll('circle').attr('r',d=>(d===CUR?15:9)/ZS()).attr('stroke-width',d=>(d===CUR?4:2.5)/ZS());window._relabel();};
+
+  // 12/7 지도 위에 사는 것들: 무이들이 마당 사이를 걷다 쉬고, 멀리 비행기가 비행운을 끌며 지나감
+  (function(){try{
+   var life=gAll.append('g').style('pointer-events','none');
+   var FW=65,FH=98,KS=['carpenter','ceramic','painter','metal','science'];
+   var FEATP=CITIES.filter(function(c){return FEAT.indexOf(c[0])>=0}).map(function(c){return c._p});
+   var ALLP=CITIES.map(function(c){return c._p}).filter(function(p){return p[0]>0&&p[0]<W&&p[1]>0&&p[1]<H});
+   var walkers=[];
+   for(var i=0;i<10;i++){var k=KS[i%5];var g=life.append('g');var sv=g.append('svg').attr('viewBox','0 0 '+FW+' '+FH).attr('overflow','hidden');
+     sv.append('image').attr('href','madang/img/walk_'+k+'.png').attr('width',FW*8).attr('height',FH);
+     var a=(i<6?FEATP:ALLP)[(Math.random()*(i<6?FEATP:ALLP).length)|0];walkers.push({g:g,sv:sv,x:a[0]+(Math.random()-.5)*40,y:a[1]+(Math.random()-.5)*30,t:null,f:Math.random()*8,sp:12+Math.random()*10,dir:1,pause:0});}
+   function pick(w){var pool=Math.random()<.6?FEATP:ALLP;var b=pool[(Math.random()*pool.length)|0];var dx=b[0]-w.x,dy=b[1]-w.y;if(Math.hypot(dx,dy)>220){b=[w.x+dx*.35,w.y+dy*.35]}w.t=[b[0]+(Math.random()-.5)*30,b[1]+(Math.random()-.5)*20];}
+   var plane=life.append('g').attr('opacity',0);
+   plane.append('path').attr('d','M-46,0 L-190,0').attr('stroke','rgba(255,255,255,.9)').attr('stroke-width',4).attr('stroke-dasharray','12 9').attr('stroke-linecap','round');
+   plane.append('path').attr('d','M0,0 L-22,-4 L-30,-17 L-35,-17 L-31,-3 L-45,-2 L-51,-10 L-55,-10 L-52,0 L-55,10 L-51,10 L-45,2 L-31,3 L-35,17 L-30,17 L-22,4 Z').attr('fill','#fff').attr('stroke','#7d8f9e').attr('stroke-width',1.4);
+   var pl={x:-300,y:220,wait:1.5},last=performance.now();
+   function tick(now){var dt=Math.min(.05,(now-last)/1000);last=now;var s=ZS();
+     walkers.forEach(function(w){if(!w.t)pick(w);var dx=w.t[0]-w.x,dy=w.t[1]-w.y,d=Math.hypot(dx,dy),moving=d>=2;
+       if(!moving){w.pause+=dt;if(w.pause>1.5+Math.random()*3){w.pause=0;pick(w)}}else{var v=w.sp*dt;w.x+=dx/d*Math.min(v,d);w.y+=dy/d*Math.min(v,d);w.f=(w.f+dt*9)%8;if(Math.abs(dx)>1)w.dir=dx<0?-1:1}
+       var hh=60/s,ww=hh*FW/FH;w.sv.attr('x',w.x-ww/2).attr('y',w.y-hh).attr('width',ww).attr('height',hh).attr('viewBox',((moving?(w.f|0):0)*FW)+' 0 '+FW+' '+FH);
+       w.g.attr('transform',w.dir<0?'translate('+(2*w.x)+',0) scale(-1,1)':null);});
+     if(pl.wait>0){pl.wait-=dt;plane.attr('opacity',0)}else{pl.x+=75*dt;if(pl.x>W+300){pl.x=-300;pl.y=60+Math.random()*(H*.55);pl.wait=10+Math.random()*12}plane.attr('opacity',.95).attr('transform','translate('+pl.x+','+pl.y+') scale('+(1.15/s)+')')}
+     requestAnimationFrame(tick)}
+   requestAnimationFrame(tick)}catch(e){console.warn('지도 무이',e)}})();
 
   function clampScale(b){ const dx=b[1][0]-b[0][0],dy=b[1][1]-b[0][1]; return Math.max(1.5,Math.min(7,.8/Math.max(dx/W,dy/H))); }
   function zoomToBounds(b){ const s=clampScale(b),x=(b[0][0]+b[1][0])/2,y=(b[0][1]+b[1][1])/2;
