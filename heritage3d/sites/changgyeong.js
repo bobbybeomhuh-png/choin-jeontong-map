@@ -74,4 +74,4 @@ export function buildChanggyeong(opts={}){const mini=!!opts.mini;const G=new THR
   npc:[['science',[[54,-6],[60,-6],[60,6],[54,6]]]],bounds:[-60,70,-60,50],level:()=>'서울 창경궁',camCap:()=>Infinity,
   tick:(P,dt)=>{try{nightTick(dt||.016);flagTick(performance.now()/1000)}catch(e){}},
   mini:{S:1.8,ox:-5,oz:-5,draw(g,X,Z,S){g.fillStyle='#86a04c';g.fillRect(0,0,300,300);g.fillStyle='#5a8a9a';g.fillRect(X(KX-2),0,4*S,300);g.fillStyle='#b89880';g.fillRect(X(-8),Z(-18),34*S,1*S);g.fillRect(X(-8),Z(18),34*S,1*S)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:62,z:0,yaw:Math.PI/2},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:62,z:0,yaw:-Math.PI/2},size:{}},meta)}
