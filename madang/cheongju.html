@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>청주 마당 | 무이 월드</title>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Do+Hyeon&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3a2a1a;--paper:#fffaf0;--gold:#e0a53a;--red:#8e2b20}
+html,body{margin:0;height:100%;background:#2d3b2a;overflow:hidden;font-family:'Gowun Dodum',sans-serif;color:var(--ink)}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:1920px;height:1080px;flex:none;background:url(img/cj_madang.jpg) center/cover}
+#stage:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(30,22,14,.25),transparent 25%,transparent 62%,rgba(30,22,14,.35));pointer-events:none}
+.h{position:absolute;transform:translate(-50%,-100%);cursor:pointer;z-index:5}
+.h .ring{position:absolute;left:50%;top:100%;width:70px;height:28px;margin:-14px 0 0 -35px;border-radius:50%;border:3px solid rgba(255,214,120,.9);animation:ring 2.4s ease-out infinite}
+.h .bd{display:flex;align-items:center;gap:8px;background:var(--paper);border:3px solid var(--gold);border-radius:16px;padding:5px 12px 5px 5px;box-shadow:0 6px 18px rgba(0,0,0,.35);font:20px 'Do Hyeon';white-space:nowrap;position:relative}
+.h .bd:after{content:'';position:absolute;left:50%;bottom:-10px;margin-left:-8px;border:8px solid transparent;border-top-color:var(--gold);border-bottom:0}
+.h .ic,.row .ic{width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font:18px 'Do Hyeon';flex:none}
+.h .st{width:18px;height:18px;border-radius:50%;border:2px dashed #c9a86a}
+.h.done .st{border:0;background:radial-gradient(circle,#c0392b 55%,#e06050);box-shadow:0 0 0 2px #f3d9a0}
+.h.gate .bd{background:#8e2b20;color:#fff;border-color:#f0c060}.h.gate .ic{background:#f0c060;color:#8e2b20}
+#back{position:absolute;left:36px;top:32px;background:rgba(255,250,240,.94);border-radius:14px;padding:10px 16px;font:18px 'Do Hyeon';box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:30}
+#title{position:absolute;left:36px;top:92px;z-index:30;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+#title h1{margin:0;font:54px 'Do Hyeon'}#title p{margin:2px 0 0;font-size:18px}
+#panel{position:absolute;right:28px;top:28px;bottom:28px;width:380px;background:rgba(255,250,240,.96);border-radius:22px;box-shadow:0 14px 40px rgba(0,0,0,.35);padding:22px;z-index:30;display:flex;flex-direction:column;gap:10px}
+#panel h2{margin:0;font:30px 'Do Hyeon';color:var(--red)}#panel .sub{font-size:14px;color:#7a6a50;margin-top:-6px}
+.row{display:flex;gap:12px;align-items:flex-start;padding:9px 12px;border-radius:14px;background:#f6ecd8}
+.row b{font:19px 'Do Hyeon'}.row div div{font-size:13.5px;line-height:1.4}
+.mid{font:16px 'Do Hyeon';color:#8e2b20;margin-top:6px}
+.ppl{display:flex;flex-wrap:wrap;gap:6px}.pp{display:flex;align-items:center;gap:5px;background:#fff;border-radius:20px;padding:2px 10px 2px 4px;font-size:13px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.mu{display:inline-block;width:22px;height:22px;border-radius:50% 50% 45% 45%;background:#fff;border:1.5px solid #cbbfa8;position:relative}
+.mu:before,.mu:after{content:'';position:absolute;top:8px;width:3px;height:3px;border-radius:50%;background:#333}.mu:before{left:5px}.mu:after{right:5px}
+.mu.s{width:18px;height:18px}.mu.s:before,.mu.s:after{top:6px}
+.news{display:flex;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:8px;box-shadow:0 1px 4px rgba(0,0,0,.12)}.news img{width:74px;height:68px;object-fit:cover;border-radius:8px}.news b{font:16px 'Do Hyeon'}.news span{font-size:12.5px;color:#7a6a50}
+.stamps{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:15px}
+.stamps i{width:26px;height:26px;border-radius:50%;border:2px dashed #c9a86a}.stamps i.ok{border:0;background:radial-gradient(circle,#c0392b 55%,#e06050)}
+.cta{display:block;text-align:center;background:var(--red);color:#fff;border-radius:14px;padding:12px;font:22px 'Do Hyeon'}
+.card{position:absolute;left:30px;top:200px;width:510px;background:var(--paper);border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.45);padding:18px 20px 18px;z-index:40;display:none}
+.card h3{margin:0;font:26px 'Do Hyeon';color:var(--red)}.card .sub{font-size:14px;color:#7a6a50;margin:2px 0 12px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.it img,.it .sh{width:100%;height:150px;object-fit:cover;border-radius:12px;display:block}
+.it .sh{background:radial-gradient(ellipse at 50% 60%,#2a2420 30%,#4a3e34 31%,#5a4c40);position:relative}.it .sh:after{content:'?';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#d9c39a;font:54px 'Do Hyeon'}
+.it b{display:block;font:17px 'Do Hyeon';margin-top:6px}.it span{font-size:12.5px;color:#6a5a44;line-height:1.4;display:block}.it .lab{display:inline-block;font:14px 'Do Hyeon';color:#fff;border-radius:8px;padding:1px 8px;margin-top:8px}
+.c-board{border-top:10px solid #c0392b}.bi{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px dashed #e0cfa8;font-size:14px}
+.bi .dd{flex:none;font:14px 'Do Hyeon';color:#fff;background:#c0392b;border-radius:6px;padding:1px 7px;min-width:34px;text-align:center}.bi .kd{flex:none;font:13px 'Do Hyeon';border:1.5px solid #8e2b20;color:#8e2b20;border-radius:6px;padding:0 6px}.bi .kd.bid{border-color:#5a7a3a;color:#5a7a3a}.bi b{font-weight:600;flex:1}.bi a{flex:none;font:14px 'Do Hyeon';color:#2f6ab0}
+.mk{margin-top:10px;padding:10px 12px;background:#f6ecd8;border-radius:12px;font-size:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.mk span{background:#fff;border:1.5px solid #e0a53a;border-radius:20px;padding:2px 10px;font:14px 'Do Hyeon'}
+.ft{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font:15px 'Do Hyeon';color:#8e2b20}.ft .btn{background:#8e2b20;color:#fff;border-radius:10px;padding:7px 14px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sp{background:#f6ecd8;border-radius:14px;padding:12px;position:relative}.sp .dr{height:84px;border-radius:10px;background:linear-gradient(#6b4a2e,#4a321e);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;box-shadow:inset 0 0 0 6px #8a6440}
+.sp .dr .mu{opacity:.35}.sp b{display:block;font:18px 'Do Hyeon';margin-top:8px}.sp span{font-size:13px;color:#6a5a44}.sp i{position:absolute;right:10px;top:10px;font:13px 'Do Hyeon';font-style:normal;background:#fffaf0;border:1.5px dashed #c9a86a;border-radius:8px;padding:1px 7px;color:#8e2b20}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.tv img{width:100%;height:120px;object-fit:cover;border-radius:10px;display:block}.tv b{display:block;font:14px 'Do Hyeon';margin-top:5px;text-align:center}
+.q{margin-top:12px;background:#f6ecd8;border-radius:12px;padding:10px 14px;font-size:15px}
+.big{width:100%;height:220px;object-fit:cover;border-radius:14px;display:block}
+body.s-case .c-case,body.s-board .c-board,body.s-shop .c-shop,body.s-tale .c-tale,body.s-gate .c-gate{display:block}
+body.s-case .r-case,body.s-board .r-board,body.s-shop .r-shop,body.s-tale .r-tale,body.s-gate .r-gate{background:#fff;box-shadow:0 0 0 3px var(--gold)}
+@keyframes ring{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
+</style></head><body class=""><div id="wrap"><div id="stage">
+<a id="back" href="index.html" style="text-decoration:none;color:inherit">← 전국 지도로</a>
+<div id="title"><h1>청주 마당</h1><p>직지의 고장, 무심천 남석교와 철당간</p></div>
+<div id="panel"><h2>청주 마당 둘러보기</h2><div class="sub">장소를 누르면 열려요. 다 돌면 청주 도장첩이 채워져요</div>
+<div class="row r-gate"><span class="ic">문</span><div><b>3D로 들어가기</b><div>청남문을 지나면 실제 크기 청주로 걸어 들어가요. 80m 남석교, 철당간, 흥덕사 공방</div></div></div><div class="row r-case"><span class="ic">장</span><div><b>유물 진열장</b><div>공개 유물은 돌려 보고, 작업 중인 유물은 진행 모습을, 아직 안 열린 유물은 그림자로</div></div></div><div class="row r-shop"><span class="ic">공</span><div><b>청주 장인 공방</b><div>청주에서 활동하는 전통 작업자들. 공방 무이를 누르면 소개와 연락처</div></div></div><div class="row r-board"><span class="ic">판</span><div><b>마을 게시판</b><div>충북 공모와 공고, 청주에서 열리는 일</div></div></div><div class="row r-tale"><span class="ic">담</span><div><b>이야기 나무</b><div>압각수 아래 이야기꾼 무이. 청주 쇼츠와 이야기</div></div></div>
+<div class="mid">청주 새 소식</div><div class="news" style="cursor:pointer" onclick="document.body.className='s-tale';stamp('tale')"><img src="img/pole.jpg"><div><b>사라진 쇠통 열 개를 다시 쌓아 봤어요</b><br><span>철당간 서른 단 쌓기, 쇼츠 17편</span></div></div>
+<div class="stamps" id="stamps"></div>
+<a class="cta" href="../heritage3d/?site=cheongju" style="text-decoration:none">청남문으로 3D 청주 걷기</a></div>
+<div class="h gate" style="left:1112px;top:411px"><div class="ring"></div><div class="bd"><span class="ic">문</span>3D로 들어가기<span class="st"></span></div></div><div class="h case" style="left:976px;top:783px"><div class="ring"></div><div class="bd"><span class="ic">장</span>유물 진열장<span class="st"></span></div></div><div class="h shop" style="left:636px;top:507px"><div class="ring"></div><div class="bd"><span class="ic">공</span>청주 장인 공방<span class="st"></span></div></div><div class="h board" style="left:916px;top:323px"><div class="ring"></div><div class="bd"><span class="ic">판</span>마을 게시판<span class="st"></span></div></div><div class="h tale" style="left:637px;top:640px"><div class="ring"></div><div class="bd"><span class="ic">담</span>이야기 나무<span class="st"></span></div></div>
+<div class="card c-case"><h3>유물 진열장</h3><div class="sub">인쇄 공방 안. 청주에서 나온 유물을 세 갈래로 모았어요</div><div class="g3">
+<div class="it"><img src="img/print2.jpg"><span class="lab" style="background:#2f7a4a">공개</span><b>직지 조판본 · 금속활자</b><span>실측 3D(한국문화정보원 CC BY). 돌려 보고 직접 찍어 봐요</span></div>
+<div class="it"><img src="img/dog.jpg"><span class="lab" style="background:#c08a20">작업 중</span><b>남석교 고려견</b><span>초인이 복원 중. 진행 모습을 보여 줘요, 곧 열림</span></div>
+<div class="it"><div class="sh"></div><span class="lab" style="background:#5a4c40">아직 공개 전</span><b>이름만 살짝</b><span>디지털 창고에서 기록 중인 유물. 열리는 날 알려 드려요</span></div></div></div><div class="card c-board"><h3>청주 마을 게시판</h3><div class="sub">충북 공모와 공고, 마감 가까운 순. 원문은 주최 기관 공식 사이트로 가요</div><div id="brd"></div><div class="mk">이 일에 맞는 청주 장인 <span>장인 공방이 열리면 여기 이어져요</span></div><div class="ft"><span id="brdn"></span><span>원문은 주최 기관 사이트로 가요</span></div></div><div class="card c-shop"><h3>청주 장인 공방</h3><div class="sub">읍성 마을 골목. 청주에서 전통을 잇는 사람들의 공방이 하나씩 열려요</div><div class="g2">
+<div class="sp"><div class="dr"><span class="mu"></span></div><b>금속활자 주조 공방</b><span>직지의 고장, 쇳물로 활자를 부어요</span><i>주인을 찾아요</i></div>
+<div class="sp"><div class="dr"><span class="mu"></span></div><b>한지 공방</b><span>닥나무 껍질을 두드려 종이를 떠요</span><i>주인을 찾아요</i></div>
+<div class="sp"><div class="dr"><span class="mu"></span></div><b>청주 공예 공방</b><span>청주공예비엔날레의 도시, 흙과 나무</span><i>주인을 찾아요</i></div>
+<div class="sp"><div class="dr"><span class="mu"></span></div><b>소리와 장단</b><span>국악, 풍물, 답교놀이를 잇는 사람들</span><i>주인을 찾아요</i></div></div>
+<div class="ft"><span>공방은 본인이 동의한 내용만 보여요</span><a class="btn" href="../index.html#meet" style="text-decoration:none">청주에서 전통 작업하세요? 공방 열기</a></div></div><div class="card c-tale"><h3>이야기 나무</h3><div class="sub">압각수 아래 이야기꾼 무이가 청주 이야기를 들려줘요</div><div class="g5">
+<div class="tv"><img src="img/bridge.jpg"><b>남석교 답교놀이</b></div><div class="tv"><img src="img/pole.jpg"><b>철당간 서른 단</b></div>
+<div class="tv"><img src="img/tree.jpg"><b>압각수 사계절</b></div><div class="tv"><img src="img/print2.jpg"><b>금속활자 찍기</b></div><div class="tv"><img src="img/dig.jpg"><b>흥덕사 금구 발굴</b></div></div>
+<div class="q">“고려 때 이색이 홍수를 피해 이 나무에 올랐대.” 이야기꾼 무이</div></div><div class="card c-gate"><h3>청남문 지나 3D 청주로</h3><div class="sub">컴퓨터에서 실제 크기 청주를 걸어 다녀요. 마우스와 키보드로 움직여요</div><img class="big" src="img/bridge.jpg">
+<div class="ft"><span>마우스로 둘러보고 키보드로 걸어요</span><a class="btn" href="../heritage3d/?site=cheongju" style="text-decoration:none">들어가기</a></div></div>
+</div></div>
+<script src="board.js"></script>
+<script>const st=location.hash.slice(1);if(st)document.body.className='s-'+st;
+const KEY='muui-madang-cheongju';let SD={};try{SD=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function stamp(k){SD[k]=1;try{localStorage.setItem(KEY,JSON.stringify(SD))}catch(e){}draw()}
+function draw(){const ks=['gate','case','shop','board','tale'];const n=ks.filter(k=>SD[k]).length;document.getElementById('stamps').innerHTML='청주 도장첩 '+ks.map(k=>'<i class="'+(SD[k]?'ok':'')+'"></i>').join('')+' '+n+' / 5';document.querySelectorAll('.h').forEach(h=>{const k=ks.find(x=>h.classList.contains(x));h.classList.toggle('done',!!SD[k])})}
+document.querySelectorAll('.h,.row').forEach(e=>e.onclick=()=>{const k=[...e.classList].map(c=>c.replace('r-','')).find(c=>['case','board','shop','tale','gate'].includes(c));if(k){document.body.className='s-'+k;stamp(k)}});
+const R=((window.BOARD&&window.BOARD.regions)||window.BOARD||{})['충북']||[];const es=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+document.getElementById('brd').innerHTML=R.slice(0,7).map(i=>'<div class="bi"><span class="dd">'+(i.dd!=null?'D-'+i.dd:'상시')+'</span><span class="kd'+(i.k==='발주'?' bid':'')+'">'+es(i.k)+'</span><b>'+es(i.t).slice(0,52)+'</b><a href="'+es(i.u)+'" target="_blank" rel="noopener">원문</a></div>').join('')||'<div class="bi">지금 열린 충북 공모가 없어요</div>';
+document.getElementById('brdn').textContent='충북 공모 '+R.length+'건';draw();
+const fit=()=>{const s=Math.min(innerWidth/1920,innerHeight/1080);document.getElementById('stage').style.transform='scale('+s+')'};addEventListener('resize',fit);fit();</script></body></html>
