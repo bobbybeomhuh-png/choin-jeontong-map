@@ -2,6 +2,7 @@
    낙안읍성(사적): 둘레 약 1,410m 돌로 쌓은 읍성, 동문 낙풍루·남문 쌍청루, 객사·동헌, 지금도 사람이 사는 초가 마을. 초가는 한국문화정보원 실측 초가(CC BY, hanokkit choga).
    성벽은 둘레를 실제에 가깝게(긴 변 380m·짧은 변 300m 네모, 둘레 1,360m), 높이 약 4m. 놀이: 초가지붕 이엉 잇기(짚더미에서 이엉을 날라 세 집 지붕을 새로), 발굴 탐지, 밤 장터 등불. */
 import * as THREE from 'three';
+import {plantBroadOld} from './treekit.js';
 import {tex,mulb} from './sungnyemun.js';
 import {buildHall} from './hallkit.js';
 import {placeHanok} from './hanokkit.js';
@@ -27,7 +28,7 @@ export function buildNaganeup(opts={}){const mini=!!opts.mini;const G=new THREE.
  /* 동문 밖 옹성(반원) */{const sm=SPM(1.8,1.25);for(let k=0;k<9;k++){const a=-Math.PI/2+k/8*Math.PI*.72+.25;const x=AX+Math.cos(a)*16,z=Math.sin(a)*16;if(Math.abs(z)<GW+1&&x>AX+10)continue;const b=new THREE.Mesh(new THREE.BoxGeometry(6,WH,WT),sm);b.position.set(x,WH/2,z);b.rotation.y=-a+Math.PI/2;G.add(b);solids.push({cx:x,cz:z,r:2.6,y0:0,y1:WH})}}
  /* 관아: 객사(낙안객사)·동헌(사무당) */
  if(!mini){const h1=buildHall({x:0,z:-70,ry:0,W:24,D:8,nx:7,nz:2,FY:.9,PH:3.6,roof:'hip',name:'樂安客舍',pillar:0x8a5a3a,bracket:'ik',front:'door',solids,light:false});G.add(h1.group);const h2=buildHall({x:-55,z:-40,ry:0,W:16,D:8,nx:5,nz:2,FY:.8,PH:3.4,roof:'hip',name:'使務堂',pillar:0x8a5a3a,bracket:'ik',front:'door',solids,light:false});G.add(h2.group)}
- /* 은행나무(400년) */{const t=new THREE.Mesh(new THREE.CylinderGeometry(.9,1.4,9,10),M(0x5a4430));t.position.set(18,4.5,-40);t.castShadow=true;G.add(t);const c=new THREE.Mesh(new THREE.IcosahedronGeometry(7,1),M(0xd8b830));c.position.set(18,12,-40);c.scale.y=.85;c.castShadow=true;G.add(c);solids.push({cx:18,cz:-40,r:1.4,y0:0,y1:10})}
+ /* 은행나무(400년) */{/* 12/08: 원기둥+노란 공(막대사탕) → 가지 뻗은 큰 나무에 노란 잎 뭉치 */plantBroadOld(G,[[18,0,-40,.6,2.3,0xe0b828],[18.5,0,-39.3,2.4,1.7,0xd8b020]]);solids.push({cx:18,cz:-40,r:1.4,y0:0,y1:10})}
  /* 초가 마을(실측 초가) */
  const HS=[];if(!mini){const ok=(x,z)=>Math.abs(z)>14&&Math.abs(x)>10&&!(Math.abs(x)<20&&z<-55)&&!(x<-35&&x>-75&&z<-25&&z>-55)&&Math.hypot(x-18,z+40)>14&&!(x>40&&x<130&&z>24&&z<62)&&Math.abs(Math.abs(x)-80)>6;
   for(let gx=-160;gx<=160;gx+=24)for(let gz=-125;gz<=125;gz+=22){const x=gx+(r()-.5)*4,z=gz+(r()-.5)*4;if(!ok(x,z))continue;if(r()<.35)continue;HS.push([x,z])}
@@ -47,7 +48,7 @@ export function buildNaganeup(opts={}){const mini=!!opts.mini;const G=new THREE.
  sp(AX-10,8,3,'동문 낙풍루','낙안읍성의 동쪽 문이에요. 문 밖을 반달처럼 감싼 옹성이 있어 적이 바로 문으로 들이닥치지 못하게 했어요.');
  sp(0,-60,3.4,'낙안객사','임금을 상징하는 전패를 모시고 손님을 묵게 하던 객사예요. 읍성 안에서 가장 크고 격식 있는 건물이에요.');
  sp(-55,-31,3,'동헌 사무당','고을 수령인 낙안 군수가 일을 보던 동헌이에요.');
- sp(18,-30,3,'은행나무','성 안 큰길가에 선 400살 넘은 은행나무예요. 가을이면 노랗게 물들어요.');
+ sp(24.5,-33,3,'은행나무','성 안 큰길가에 선 400살 넘은 은행나무예요. 가을이면 노랗게 물들어요.');
  sp(PX,PZ-4,2.6,'이엉 짚더미','가을걷이가 끝나면 새 볏짚으로 이엉을 엮어 초가지붕을 새로 덮어요. 이엉을 날라 지붕을 이어 봐요.');
  sp(-30,22,2.4,'발굴 탐지 자리','읍성 땅속에 옛 고을 사람들의 물건이 묻혀 있어요. 무이 탐지기로 찾아 봐요.');
  /* 이엉 잇기(11/21): 짚더미에서 이엉을 들고 집 사다리(고리)로 가면 지붕 띠가 아래부터 한 줄씩 새 짚으로. 세 집 × 네 띠, 150초 */
