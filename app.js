@@ -428,6 +428,15 @@ function renderLegend(){
     + '<span class="spacer" style="margin-left:auto;color:var(--t3)">'+CITIES.length+(LANG==='ko'?'개 도시 · ':' cities · ')+T[LANG].hint+'</span>';
 }
 
+function world3dCard(name){/* 12/7 오른쪽 칸: 이 고장을 무이 월드 3D로 걸어 보기 안내 */
+  var CT=window.CITY3D||{};var L=CT[name]||CT[name.replace(/\(.*\)/,'')];var en=LANG==='en';
+  var main=L&&L[0]?('heritage3d/?site='+L[0]+'&from=story'):('heritage3d/?site=worldmap&city='+encodeURIComponent(name)+'&from=story');
+  var mad=(name==='청주')?'<a href="madang/cheongju.html" style="color:#8e2b20;font-weight:700;text-decoration:none;font-size:13px">'+(en?'Cheongju courtyard tour':'청주 마당 둘러보기')+' →</a>':'';
+  return '<div style="display:flex;gap:12px;align-items:center;margin:12px 0 6px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#fff6e6,#f6e8cc);box-shadow:inset 0 0 0 1.5px #e7cf9e">'
+   +'<div style="flex:none;width:46px;height:69px;background:url(madang/img/walk_'+['carpenter','ceramic','painter','metal','science'][name.length%5]+'.png) 0 0/368px 69px no-repeat;animation:mwk .9s steps(8) infinite"></div>'
+   +'<div style="flex:1;min-width:0"><div style="font-weight:800;font-size:15px;color:#3b2a18">'+(en?('Walk '+nameOf(name)+' in MUUI World 3D'):('무이 월드 3D에서 '+esc(nameOf(name))+' 걸어 보기'))+'</div>'
+   +'<div style="font-size:12.5px;color:#7a6a50;margin:2px 0 6px">'+(en?'Real-size heritage you can walk through. Best on a computer.':(L&&L[0]?'실제 크기로 지은 유산 마당을 무이와 함께 걸어요. 컴퓨터에서 보기 좋아요':'무이 월드 전국 지도에서 '+esc(nameOf(name))+' 앞으로 데려다줘요'))+'</div>'
+   +'<a href="'+main+'" style="display:inline-block;background:#8e2b20;color:#fff;border-radius:10px;padding:6px 14px;font-weight:700;font-size:13.5px;text-decoration:none;margin-right:10px">'+(en?'Enter 3D':'3D로 들어가기')+' ◈</a>'+mad+'</div></div>';}
 function renderCity(c){
   CUR=c;
   const name=c[0], reg=c[1];
@@ -445,6 +454,7 @@ function renderCity(c){
       +' · <span class="rstat '+restoreStatus(name).c+'">'+restoreStatus(name).t+'</span>'
       +' <span style="color:var(--t3)">· 전국 복원 '+REST_DONE+'/87</span></div>'
     +'<div class="imgbox"'+(img?(' style="background-image:url(\''+img+'\')"'):'')+'>'+(img?'':T[LANG].img)+'</div>'
+    + world3dCard(name)
     + gongmoHtml(name)
     +(d.so?('<div class="lab">'+T[LANG].place+'</div><div class="val">'+esc(d.so)+'</div>'):'')
     +(d.pe?('<div class="lab">'+T[LANG].person+'</div><div class="val">'+esc(d.pe)+'</div>'):'')
@@ -465,7 +475,8 @@ function renderCity(c){
 const W=1920, H=1080;   // 12/7 무이 월드 전국 지도 그림(비스듬히 내려다본 3D)을 바탕으로
 const svg = d3.select('#map').append('svg').attr('viewBox','0 0 '+W+' '+H);
 const gAll = svg.append('g');
-const zoom = d3.zoom().scaleExtent([1,9]).translateExtent([[0,0],[W,H]]).on('zoom', e=>{gAll.attr('transform', e.transform);window._ZK=e.transform.k;if(window._resz)window._resz();});
+const MH=1460;   // 12/7 지도 그림은 아래로 제주까지 이어짐(끌어 내리면 보임)
+const zoom = d3.zoom().scaleExtent([1,9]).translateExtent([[0,0],[W,MH]]).on('zoom', e=>{gAll.attr('transform', e.transform);window._ZK=e.transform.k;if(window._resz)window._resz();});
 function ZS(){return Math.pow(window._ZK||1,.85);}   // 12/7 확대해도 점·글자가 화면에서 비슷한 크기로
 d3.select('#map').append('button')
   .style('position','absolute').style('top','10px').style('right','10px')
@@ -489,7 +500,7 @@ Promise.resolve(window.KOR_TOPO).then(topo=>{
     var M=S.map(function(r,i){return r.concat([b[i]])});for(var i=0;i<3;i++){var m=i;for(var r=i+1;r<3;r++)if(Math.abs(M[r][i])>Math.abs(M[m][i]))m=r;var t=M[i];M[i]=M[m];M[m]=t;for(var r2=0;r2<3;r2++){if(r2===i)continue;var f=M[r2][i]/M[i][i];for(var c2=i;c2<4;c2++)M[r2][c2]-=f*M[i][c2]}}return [M[0][3]/M[0][0],M[1][3]/M[1][1],M[2][3]/M[2][2]]}
    var fx=fit(2),fy=fit(3);CITIES.forEach(function(c){var q=P[c[0]];c._p=q?[q[0],q[1]]:[fx[0]*c._p[0]+fx[1]*c._p[1]+fx[2],fy[0]*c._p[0]+fy[1]*c._p[1]+fy[2]]})})();
 
-  gAll.append('image').attr('href','madang/img/map_main.jpg').attr('x',0).attr('y',0).attr('width',W).attr('height',H).attr('preserveAspectRatio','none');
+  gAll.append('image').attr('href','madang/img/map_main.jpg?v=3').attr('x',0).attr('y',0).attr('width',W).attr('height',MH).attr('preserveAspectRatio','none');
   // 대표 마당: 발밑 불빛이 일렁임(누르면 오른쪽 이야기, 3D 들어가기는 이야기 칸에)
   var FEAT=['서울','양주','수원','청주','공주','부여','안동','경주','남원','담양'];
   gAll.append('g').style('pointer-events','none').selectAll('circle').data(CITIES.filter(c=>FEAT.indexOf(c[0])>=0)).join('circle')
@@ -537,7 +548,7 @@ Promise.resolve(window.KOR_TOPO).then(topo=>{
    var life=gAll.append('g').style('pointer-events','none');
    var FW=65,FH=98,KS=['carpenter','ceramic','painter','metal','science'];
    var FEATP=CITIES.filter(function(c){return FEAT.indexOf(c[0])>=0}).map(function(c){return c._p});
-   var ALLP=CITIES.map(function(c){return c._p}).filter(function(p){return p[0]>0&&p[0]<W&&p[1]>0&&p[1]<H});
+   var ALLP=CITIES.map(function(c){return c._p}).filter(function(p){return p[0]>0&&p[0]<W&&p[1]>0&&p[1]<MH});
    var walkers=[];
    for(var i=0;i<10;i++){var k=KS[i%5];var g=life.append('g');var sv=g.append('svg').attr('viewBox','0 0 '+FW+' '+FH).attr('overflow','hidden');
      sv.append('image').attr('href','madang/img/walk_'+k+'.png').attr('width',FW*8).attr('height',FH);
