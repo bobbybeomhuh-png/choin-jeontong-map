@@ -462,10 +462,11 @@ function renderCity(c){
   if(window.loadVotes) loadVotes(name);   // 복원지 투표 수
 }
 
-const W=900, H=1180;
+const W=1920, H=1080;   // 12/7 무이 월드 전국 지도 그림(비스듬히 내려다본 3D)을 바탕으로
 const svg = d3.select('#map').append('svg').attr('viewBox','0 0 '+W+' '+H);
 const gAll = svg.append('g');
-const zoom = d3.zoom().scaleExtent([1,9]).translateExtent([[0,0],[W,H]]).on('zoom', e=>gAll.attr('transform', e.transform));
+const zoom = d3.zoom().scaleExtent([1,9]).translateExtent([[0,0],[W,H]]).on('zoom', e=>{gAll.attr('transform', e.transform);window._ZK=e.transform.k;if(window._resz)window._resz();});
+function ZS(){return Math.pow(window._ZK||1,.85);}   // 12/7 확대해도 점·글자가 화면에서 비슷한 크기로
 d3.select('#map').append('button')
   .style('position','absolute').style('top','10px').style('right','10px')
   .style('font-size','12px').style('padding','6px 11px').style('border','1px solid #d6c9b0')
@@ -482,44 +483,54 @@ Promise.resolve(window.KOR_TOPO).then(topo=>{
   const proj = d3.geoMercator().fitExtent([[24,24],[W-24,H-24]], fitObj);
   const path = d3.geoPath(proj);
   CITIES.forEach(c=>c._p=proj([c[2],c[3]]));
+  // 12/7 도시 자리를 무이 월드 지도 그림 위로: 그림에 있는 도시는 그 자리, 없는 도시는 맞는 도시들로 맞춘 1차식으로
+  (function(){var P=window.POS3D||{};var A=[];CITIES.forEach(function(c){var q=P[c[0]];if(q)A.push([c._p[0],c._p[1],q[0],q[1]])});
+   if(A.length<3)return;function fit(k){var S=[[0,0,0],[0,0,0],[0,0,0]],b=[0,0,0];A.forEach(function(a){var v=[a[0],a[1],1];for(var i=0;i<3;i++){for(var j=0;j<3;j++)S[i][j]+=v[i]*v[j];b[i]+=v[i]*a[k]}});
+    var M=S.map(function(r,i){return r.concat([b[i]])});for(var i=0;i<3;i++){var m=i;for(var r=i+1;r<3;r++)if(Math.abs(M[r][i])>Math.abs(M[m][i]))m=r;var t=M[i];M[i]=M[m];M[m]=t;for(var r2=0;r2<3;r2++){if(r2===i)continue;var f=M[r2][i]/M[i][i];for(var c2=i;c2<4;c2++)M[r2][c2]-=f*M[i][c2]}}return [M[0][3]/M[0][0],M[1][3]/M[1][1],M[2][3]/M[2][2]]}
+   var fx=fit(2),fy=fit(3);CITIES.forEach(function(c){var q=P[c[0]];c._p=q?[q[0],q[1]]:[fx[0]*c._p[0]+fx[1]*c._p[1]+fx[2],fy[0]*c._p[0]+fy[1]*c._p[1]+fy[2]]})})();
 
-  gAll.append('g').selectAll('path').data(feats.features).join('path')
-    .attr('d',path).attr('fill','#e6dac2').attr('stroke','#cbbd9f').attr('stroke-width',.6).style('cursor','pointer')
-    .on('click',(e,f)=>zoomToBounds(path.bounds(f)));
+  gAll.append('image').attr('href','madang/img/map_main.jpg').attr('x',0).attr('y',0).attr('width',W).attr('height',H).attr('preserveAspectRatio','none');
+  // 대표 마당: 발밑 불빛이 일렁임(누르면 오른쪽 이야기, 3D 들어가기는 이야기 칸에)
+  var FEAT=['서울','양주','수원','청주','공주','부여','안동','경주','남원','담양'];
+  gAll.append('g').style('pointer-events','none').selectAll('circle').data(CITIES.filter(c=>FEAT.indexOf(c[0])>=0)).join('circle')
+    .attr('cx',c=>c._p[0]).attr('cy',c=>c._p[1]).attr('r',26).attr('fill','rgba(255,196,90,.55)')
+    .each(function(c,i){var el=this;var a=document.createElementNS('http://www.w3.org/2000/svg','animate');a.setAttribute('attributeName','r');a.setAttribute('values','18;34;18');a.setAttribute('dur','2.6s');a.setAttribute('begin',(i*.37)+'s');a.setAttribute('repeatCount','indefinite');el.appendChild(a);
+      var b=document.createElementNS('http://www.w3.org/2000/svg','animate');b.setAttribute('attributeName','opacity');b.setAttribute('values','.5;1;.5');b.setAttribute('dur','2.6s');b.setAttribute('begin',(i*.37)+'s');b.setAttribute('repeatCount','indefinite');el.appendChild(b)});
 
-  const halo = gAll.append('circle').attr('r',13).attr('fill','none').attr('stroke-width',2.5).attr('opacity',0).style('pointer-events','none');
+  const halo = gAll.append('circle').attr('r',22).attr('fill','none').attr('stroke-width',4).attr('opacity',0).style('pointer-events','none');
   const gc = gAll.append('g');
   function select(c){
     if(window.logEvent) logEvent('region', c[0]);   // 어느 지역을 눌렀나
     renderCity(c);
     var _sd=$('side'); if(_sd) _sd.scrollTop=0;   // ★2026-09-04 지역 클릭 시 오른쪽 패널 맨 위로(지명부터 보이게)
     if(window._pushHash) window._pushHash(c[0]);   // ★해시에 지역명(뒤로가기·딥링크)
-    gc.selectAll('circle').attr('r',d=>d===c?9:5.5).attr('stroke',d=>d===c?'#fff':'#f3ece0').attr('stroke-width',d=>d===c?3:1.6);
-    halo.interrupt().attr('cx',c._p[0]).attr('cy',c._p[1]).attr('stroke',RC[c[1]]).attr('r',9).attr('opacity',.95)
-        .transition().duration(550).attr('r',24).attr('opacity',0);
+    gc.selectAll('circle').attr('r',d=>(d===c?15:9)/ZS()).attr('stroke',d=>d===c?'#fff':'#f3ece0').attr('stroke-width',d=>(d===c?4:2.5)/ZS());
+    halo.interrupt().attr('cx',c._p[0]).attr('cy',c._p[1]).attr('stroke',RC[c[1]]).attr('r',15/ZS()).attr('opacity',.95)
+        .transition().duration(550).attr('r',42/ZS()).attr('opacity',0);
     if(window._relabel) window._relabel();
     zoomToPoint(c._p);
     if(window.matchMedia('(max-width:780px)').matches) $('side').scrollIntoView({behavior:'smooth'});
   }
   window._select = select;
   gc.selectAll('circle').data(CITIES).join('circle').attr('class','city')
-    .attr('cx',c=>c._p[0]).attr('cy',c=>c._p[1]).attr('r',5.5)
-    .attr('fill',c=>RC[c[1]]).attr('stroke','#f3ece0').attr('stroke-width',1.6)
-    .on('mouseover',(e,c)=>d3.select(e.currentTarget).attr('r',d=>d===CUR?9:7))
-    .on('mouseout',(e,c)=>d3.select(e.currentTarget).attr('r',d=>d===CUR?9:5.5))
+    .attr('cx',c=>c._p[0]).attr('cy',c=>c._p[1]).attr('r',9)
+    .attr('fill',c=>RC[c[1]]).attr('stroke','#f3ece0').attr('stroke-width',2.5).style('cursor','pointer')
+    .on('mouseover',(e,c)=>d3.select(e.currentTarget).attr('r',d=>(d===CUR?15:12)/ZS()))
+    .on('mouseout',(e,c)=>d3.select(e.currentTarget).attr('r',d=>(d===CUR?15:9)/ZS()))
     .on('click',(e,c)=>select(c))
     .append('title').text(c=>c[0]);
 
   const gl = gAll.append('g');
   window._relabel = function(){
     gl.selectAll('text').data(CITIES).join('text').attr('class','clabel')
-      .attr('x',c=>c._p[0]+7).attr('y',c=>c._p[1]+3.5)
-      .attr('font-weight',c=>c===CUR?'700':'400')
-      .attr('font-size',c=>c===CUR?'13px':'10px')
+      .attr('x',c=>c._p[0]+13/ZS()).attr('y',c=>c._p[1]+7/ZS()).attr('stroke','rgba(255,250,240,.92)').attr('stroke-width',5/ZS()).attr('paint-order','stroke').style('pointer-events','none')
+      .attr('font-weight',c=>c===CUR?'700':'600')
+      .attr('font-size',c=>((c===CUR?26:19)/ZS())+'px')
       .attr('fill',c=>c===CUR?RC[c[1]]:'#3b3326')
       .text(function(c){ var v=(window._VOTES||{})[c[0]]; return nameOf(c[0]) + (v?(' 🗳'+v):''); });
   };
   window._relabel();
+  window._resz=function(){gc.selectAll('circle').attr('r',d=>(d===CUR?15:9)/ZS()).attr('stroke-width',d=>(d===CUR?4:2.5)/ZS());window._relabel();};
 
   function clampScale(b){ const dx=b[1][0]-b[0][0],dy=b[1][1]-b[0][1]; return Math.max(1.5,Math.min(7,.8/Math.max(dx/W,dy/H))); }
   function zoomToBounds(b){ const s=clampScale(b),x=(b[0][0]+b[1][0])/2,y=(b[0][1]+b[1][1])/2;
@@ -532,7 +543,7 @@ Promise.resolve(window.KOR_TOPO).then(topo=>{
     var xs=CITIES.map(function(c){return c._p[0];}), ys=CITIES.map(function(c){return c._p[1];});
     var cx=(Math.min.apply(null,xs)+Math.max.apply(null,xs))/2;
     var cy=(Math.min.apply(null,ys)+Math.max.apply(null,ys))/2;
-    var t=d3.zoomIdentity.translate(W*0.56,H/2).scale(1.62).translate(-cx,-cy);
+    var t=d3.zoomIdentity.translate(W*0.58,H*0.5).scale(1.3).translate(-1090,-560);   // 12/7 본토를 오른쪽으로(왼쪽 칸 피함) 조금 확대
     if(dur){ svg.transition().duration(dur).call(zoom.transform, t); } else { svg.call(zoom.transform, t); }
   };
   window.homeView();
