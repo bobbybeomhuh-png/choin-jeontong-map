@@ -6,7 +6,7 @@
 import * as THREE from 'three';
 import {mergeVertices as __mgV} from 'three/addons/utils/BufferGeometryUtils.js';/* 11/29: 다면체 돌이 비색인이라 면 각 음영 → 점 합침 */
 import {yardMat} from './yardkit.js';
-import {lumpyHill} from './treekit.js';
+import {lumpyHill,plantBroad} from './treekit.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
 import {tex,mulb} from './sungnyemun.js';
@@ -17,7 +17,12 @@ export function buildBulguk(opts={}){const mini=!!opts.mini;const G=new THREE.Gr
  const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.9},o));
  const sp=(x,z,rr,t,h,y=0)=>spots.push({x,y,z,r:rr,t,h});
  {const GT=tex(256,256,(q,w,h)=>{q.fillStyle='#fff';q.fillRect(0,0,w,h);for(let i=0;i<3000;i++){const v=200+(r()*55|0);q.fillStyle=`rgb(${v},${v},${v})`;q.fillRect(r()*w,r()*h,2,2)}},[60,60]);const gr=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({map:GT,color:0x86a04c,roughness:1}));gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;G.add(gr)}
- for(let i=0;i<6;i++){const c=lumpyHill((24+r()*10)*1.3,(28+r()*10)*.75,0x4a6a3a,((-80+i*32)*.13+57)|0);c.position.set(-80+i*32,-.5,-110-r()*10);G.add(c)}
+ /* 12/7 토함산 자락: 절 뒤(북)와 양옆을 숲 덮인 비탈이 감쌈(실제 불국사는 토함산 서쪽 기슭 비탈에 석축을 쌓아 앉음). 혹 모양 언덕 여섯을 대신함 */{const rr=mulb(7741);const HB=(x,z)=>{const back=Math.max(0,(-64-z))*.62;const side=Math.max(0,Math.abs(x)-60)*.55*Math.min(1,Math.max(0,(30-z)/30));const h=Math.max(back,side);const bump=4*Math.sin(x/21+1.3)+2.5*Math.sin(x/8.3+z/11);return h>0?Math.min(90,h+bump*Math.min(1,h/8)):0};
+  const rg=new THREE.PlaneGeometry(420,300,170,120);rg.rotateX(-Math.PI/2);{const pa=rg.attributes.position,cc=[];const lo=new THREE.Color(0x7a7a48),mid=new THREE.Color(0x4f5a30),hi=new THREE.Color(0x34421f),t=new THREE.Color();for(let i=0;i<pa.count;i++){const x=pa.getX(i),z=pa.getZ(i)-100;const y=HB(x,z);pa.setY(i,y-.08);const k=Math.min(1,y/30);t.copy(lo).lerp(mid,Math.min(1,k*2)).lerp(hi,Math.max(0,k*2-1));cc.push(t.r,t.g,t.b)}rg.setAttribute('color',new THREE.Float32BufferAttribute(cc,3));rg.computeVertexNormals()}
+  const HGT=tex(256,256,(q,w,h)=>{q.fillStyle='#888';q.fillRect(0,0,w,h);for(let i=0;i<4000;i++){const v=110+rr()*70|0;q.fillStyle=`rgb(${v},${v},${v})`;q.fillRect(rr()*w,rr()*h,2,2)}},[40,30]);const hill=new THREE.Mesh(rg,new THREE.MeshStandardMaterial({map:HGT,vertexColors:true,roughness:1}));hill.position.set(0,0,-100);hill.receiveShadow=true;G.add(hill);
+  /* 숲: 소나무 진초록 많고, 단풍나무 붉은 기와 갈참 갈색 조금(불국사 둘레 솔숲·단풍) */const TL=[];const GC=[0x3a5428,0x44602e,0x33502a,0x4a5e30,0x3e5a2c,0x7a5a34,0x8a3a26,0x6a5a32];for(let i=0;i<12000&&TL.length<1500;i++){const x=(rr()-.5)*400,z=30-rr()*300;const y=HB(x,z);if(y<1.8)continue;TL.push([x,y-.3,z,rr()*6,1.2+rr()*1.1,GC[(rr()*GC.length)|0]])}
+  /* 마당 둘레 솔숲 띠(경계 안쪽 길은 비움) */for(let i=0;i<4000&&TL.length<1800;i++){const x=(rr()-.5)*140,z=40-rr()*104;if(Math.abs(x)<52&&z>-58)continue;if(HB(x,z)>=1.8)continue;TL.push([x,0,z,rr()*6,1.0+rr()*.9,GC[(rr()*5)|0]])}
+  plantBroad(G,TL,{chunk:40})}
  /* 11/28: 청운교·백운교 돌=짙게 풍화된 화강암 사진 결(새하얀 새 돌 같던 것) */const _GT=new THREE.TextureLoader().load(new URL('../textures/photo/gidan.jpg',import.meta.url).href);_GT.colorSpace=THREE.SRGBColorSpace;_GT.wrapS=_GT.wrapT=THREE.RepeatWrapping;_GT.repeat.set(.5,.5);const ST=M(0xe8e4dc,{map:_GT}),ST2=M(0xd2cec6,{map:_GT}),WOOD=M(0x8a3a2a),WALLW=M(0xeee6d4),ROOF=M(0x4a4a50);
  const TY=4.6,TZ0=0,TZ1=-44,TX0=-30,TX1=30;
  /* 석축 + 위 마당(걸어 다니는 높은 바닥) */{/* 11/28 실제 대조: 아래는 큰 자연석 막쌓기(실사 막돌 사진), 위 틀은 다듬은 화강암(실사) */const w=new THREE.Mesh(worldUV(new THREE.BoxGeometry(TX1-TX0,TY,1),2.6),stoneMat());w.position.set(0,TY/2,TZ0-.5);G.add(w);for(const y of[1.7,TY-.1]){const b=new THREE.Mesh(new THREE.BoxGeometry(TX1-TX0,.34,.45),materials().granite);b.position.set(0,y,TZ0+.1);G.add(b)}for(let x=TX0;x<=TX1;x+=3.4){const p=new THREE.Mesh(new THREE.BoxGeometry(.38,TY-1.7,.45),materials().granite);p.position.y=1.7;p.position.set(x,1.7+(TY-1.7)/2,TZ0+.1);G.add(p)}
