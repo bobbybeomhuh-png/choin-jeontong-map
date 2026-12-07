@@ -41,7 +41,7 @@ export function buildBuyeo(opts={}){const mini=!!opts.mini;const MT=materials();
  /* ---------- 구름다리(물가 → 섬) ---------- */
  {const wood=M(0x8a5a34);const z0=PZ+PB+.5,z1=PZ+IR-.2,n=16;for(let i=0;i<n;i++){const t=(i+.5)/n,z=z0+(z1-z0)*t,y=.15+Math.sin(t*Math.PI)*1.1;const p=box(2.2,.12,(z0-z1)/n+.02,wood);p.position.set(PX,y,z);G.add(p);S(PX-1.1,PX+1.1,-1,y+.06,z-(z0-z1)/n/2,z+(z0-z1)/n/2)}
   const rm=M(0x8a3a2a);for(const sx of[-1,1]){for(let i=0;i<=8;i++){const t=i/8,z=z0+(z1-z0)*t,y=.15+Math.sin(t*Math.PI)*1.1;const p=box(.1,.9,.1,rm);p.position.set(PX+sx*1.05,y+.45,z);G.add(p)}S(PX+sx*1.05-.08,PX+sx*1.05+.08,-1,3,z1,z0)}
-  spots.push({x:PX,y:.2,z:PZ+PB+2,r:2.2,t:'궁남지 구름다리',h:'연못 가운데 섬으로 건너가는 나무다리예요. 궁남지는 백제 무왕(재위 600~641) 때 궁궐 남쪽에 판 연못으로, 우리나라에서 가장 오래된 인공 연못으로 알려져 있어요. 여기서는 줄여서 지었어요.'})}
+  spots.push({x:PX+3.4,y:0,z:PZ+PB+2.4,r:2.2,t:'궁남지 구름다리',h:'연못 가운데 섬으로 건너가는 나무다리예요. 궁남지는 백제 무왕(재위 600~641) 때 궁궐 남쪽에 판 연못으로, 우리나라에서 가장 오래된 인공 연못으로 알려져 있어요. 여기서는 줄여서 지었어요.'})}
  /* ---------- 포룡정(섬 가운데 육각 정자) ---------- */
  {const g=new THREE.Group();g.position.set(PX,.25,PZ);G.add(g);const pil=M(0x8a3a2a);const R6=2.1;const fl=new THREE.Mesh(new THREE.CylinderGeometry(R6+.4,R6+.5,.5,6),M(0xb3aa98));fl.position.y=.25;g.add(fl);S(PX-R6-.4,PX+R6+.4,0,.75,PZ-R6-.4,PZ+R6+.4);
   for(let i=0;i<6;i++){const a=i/6*Math.PI*2;const p=new THREE.Mesh(new THREE.CylinderGeometry(.14,.16,2.8,10),pil);p.position.set(Math.cos(a)*R6,.5+1.4,Math.sin(a)*R6);p.castShadow=true;g.add(p);solids.push({cx:PX+Math.cos(a)*R6,cz:PZ+Math.sin(a)*R6,r:.32,y0:0,y1:6})}
