@@ -5,13 +5,14 @@
    놀이: 백제 탑 비례 맞추기(층마다 지붕돌 너비를 넓히고 좁혀, 희미하게 보이는 탑 모양에 맞춰요. 탑마다 비례가 달라요. 모양 맞추기 새 방식), 발굴 탐지, 밤 등. */
 import * as THREE from 'three';
 import {curvedRoof} from './hallkit.js';
+import {placeHanok} from './hanokkit.js';
 import {yardMat} from './yardkit.js';
 import {tex,mulb} from './sungnyemun.js';
 export function buildJeongnim(opts={}){const mini=!!opts.mini;const G=new THREE.Group();const solids=[],cam=[],spots=[];const r=mulb(600);
  const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.9},o));
  const sp=(x,z,rr,t,h)=>spots.push({x,y:0,z,r:rr,t,h});
  {const GT=tex(256,256,(q,w,h)=>{q.fillStyle='#fff';q.fillRect(0,0,w,h);for(let i=0;i<3000;i++){const v=200+(r()*55|0);q.fillStyle=`rgb(${v},${v},${v})`;q.fillRect(r()*w,r()*h,2,2)}},[60,60]);const gr=new THREE.Mesh(new THREE.PlaneGeometry(220,220),new THREE.MeshStandardMaterial({map:GT,color:0x7c9a4a,roughness:1}));gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;G.add(gr);const yd=new THREE.Mesh(new THREE.PlaneGeometry(30,52),yardMat());yd.rotation.x=-Math.PI/2;yd.position.set(0,.02,0);G.add(yd)}
- /* 부소산(뒤) + 읍내 */for(let i=0;i<7;i++){const h=new THREE.Mesh(new THREE.SphereGeometry(18+r()*8,14,8,0,Math.PI*2,0,Math.PI/2),M(0x4a6a3a,{flatShading:true}));h.scale.y=.5;h.position.set(-60+i*20,0,-70-r()*8);G.add(h)}for(let i=0;i<12;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(6+r()*5,4+r()*6,6),M(0xc8c0b0));b.position.set((i<6?-1:1)*(40+r()*12),2.5,-30+(i%6)*14);G.add(b)}
+ /* 부소산(뒤) + 읍내 */for(let i=0;i<7;i++){const h=new THREE.Mesh(new THREE.SphereGeometry(18+r()*8,14,8,0,Math.PI*2,0,Math.PI/2),M(0x4a6a3a,{flatShading:true}));h.scale.y=.5;h.position.set(-60+i*20,0,-70-r()*8);G.add(h)}/* 12/08: 베이지 민 상자 12개 → 실측 한옥·초가 마을(작게) */if(!mini){const TOUCH=matchMedia('(pointer:coarse)').matches;const KK=['sarang','choga1','choga2','nongga','sarang','choga1'];for(let i=0;i<12;i++){const sd=i<6?-1:1;r();r();r();placeHanok(G,solids,KK[(i*5)%6],sd*(44+(i%3)*5),-30+(i%6)*14,sd*Math.PI/2,{TOUCH,s:.62})}}
  const ST=M(0xb0aa9c),ST2=M(0x9a9486),WALLW=M(0xeee6d4),WOOD=M(0x8a7458),ROOF=M(0x4a4a50);
  /* 회랑 터(낮은 돌 줄) */for(const[w,d,x,z]of[[32,.6,0,-26],[32,.6,0,26],[.6,52,-16,0],[.6,52,16,0]]){const l=new THREE.Mesh(new THREE.BoxGeometry(w,.3,d),ST2);l.position.set(x,.15,z);G.add(l)}
  sp(-12,22,2.4,'회랑 터','절 마당을 네모나게 둘러쌌던 지붕 있는 복도 자리예요. 지금은 낮은 돌로 자리만 보여 줘요.');
