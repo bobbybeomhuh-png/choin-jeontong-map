@@ -448,26 +448,34 @@ function renderCity(c){
   const cname   = nameOf(name);
   const col=RC[reg]||'#5b6b7a';
   const soon = '<div class="val soon">'+T[LANG].soon+'</div>';
+  // 12/7 휴대폰: 지도·이름·사진·소개·명소까지만, 나머지는 '컴퓨터에서 더 볼 수 있어요'로 무엇이 있는지만(dOnly/mOnly)
+  const W3=world3dCard(name), GM=gongmoHtml(name), FL=flagshipHtml(name, concept), WK=walk3dHtml(name), VD=videosHtml(name), EX=exHtml(name);
+  const nG=(GM.match(/·\s*(\d+)/)||[])[1], nV=(VD.match(/·\s*(\d+)/)||[])[1];
+  const en2=LANG==='en';
+  const chips=['◈ '+(en2?'Walk in 3D':'3D로 걷기')].concat(nG?[(en2?'Open calls ':'이 지역 공모 ')+nG+(en2?'':'건')]:[]).concat(nV?[(en2?'Videos ':'영상 ')+nV+(en2?'':'편')]:[]).concat(EX?[en2?'Before · after':'복원 전후 비교']:[]).concat([en2?'Wall · votes':'동네 자랑·투표']);
+  const MSUM='<div class="mOnly mSum"><div class="mh">'+(en2?'More on a computer':'컴퓨터에서 더 볼 수 있어요')+'</div><div class="mchips">'+chips.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>'
+    +'<a class="mPf" href="초인_포트폴리오.html">'+(en2?'See CHOIN portfolio':'초인 포트폴리오 보기')+' →</a></div>';
   $('side').innerHTML =
     '<h2 class="cName">'+esc(cname)+'</h2>'
     +'<div class="cRegion"><i class="dot" style="background:'+col+';margin-right:6px;vertical-align:1px"></i>'+RNAME[LANG][reg]
       +' · <span class="rstat '+restoreStatus(name).c+'">'+restoreStatus(name).t+'</span>'
       +' <span style="color:var(--t3)">· 전국 복원 '+REST_DONE+'/87</span></div>'
     +'<div class="imgbox"'+(img?(' style="background-image:url(\''+img+'\')"'):'')+'>'+(img?'':T[LANG].img)+'</div>'
-    + world3dCard(name)
-    + gongmoHtml(name)
+    + MSUM
+    +'<div class="dOnly">'+ W3 + GM +'</div>'
     +(d.so?('<div class="lab">'+T[LANG].place+'</div><div class="val">'+esc(d.so)+'</div>'):'')
     +(d.pe?('<div class="lab">'+T[LANG].person+'</div><div class="val">'+esc(d.pe)+'</div>'):'')
-    + flagshipHtml(name, concept)
-    + walk3dHtml(name)
-    + videosHtml(name)
+    + FL
+    +'<div class="dOnly">'
+    + WK + VD
     +'<div class="lab">'+T[LANG].media+'</div>'+(media?'<div class="val">'+esc(media)+'</div>':soon)
     +'<div class="lab">'+T[LANG].imagine+'</div>'+(imagine?'<div class="val">'+esc(imagine)+'</div>':soon)
-    + exHtml(name)
+    + EX
     + communityHtml(name)
     + ((typeof voteHtml!=='undefined')?voteHtml(name):'')
     + pitchHtml(name)
-    + ((typeof subscribeHtml!=='undefined')?subscribeHtml(name):'');
+    + ((typeof subscribeHtml!=='undefined')?subscribeHtml(name):'')
+    +'</div>';
   if(window.loadWall) loadWall(name);     // 포스트잇 벽
   if(window.loadVotes) loadVotes(name);   // 복원지 투표 수
 }
