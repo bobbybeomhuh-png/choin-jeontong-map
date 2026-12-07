@@ -11,7 +11,7 @@ export function buildNamwon(opts={}){const mini=!!opts.mini;const MT=materials()
  const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.92},o));
  const box=(w,h,d,m)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.castShadow=!TOUCH;b.receiveShadow=true;return b};
  /* 연못: 가로로 긴 타원(은하수), 가운데 x=PX z=PZ */
- const PX=0,PZ=-4,PA=20,PB=7.5;const ISL=[[-12,-5.2,2.4],[-1,-6.4,2.2],[10,-5,2.6]];/* 삼신산 섬 */
+ const PX=0,PZ=-9.5,PA=34,PB=12.5;const ISL=[[-21,-11,3.4],[-3,-13.5,3],[18,-9.5,3.6]];/* 12/08 실제 광한루원처럼 연못이 누각보다 훨씬 넓게(40×15m → 68×25m, 남쪽 물가는 누각 앞 그대로) *//* 삼신산 섬 */
  const BX=4.6;/* 오작교: x=BX 에서 연못을 남북으로 건넘 */const onBridge=(x,z)=>Math.abs(x-BX)<1.5&&Math.abs(z-PZ)<PB+.6;
  const inPond=(x,z)=>((x-PX)/PA)**2+((z-PZ)/PB)**2<1&&!ISL.some(([a,b,rr])=>Math.hypot(x-a,z-b)<rr)&&!onBridge(x,z);
  /* ---------- 땅·연못 ---------- */
