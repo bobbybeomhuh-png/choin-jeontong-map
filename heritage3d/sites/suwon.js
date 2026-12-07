@@ -9,6 +9,7 @@ import {tex,noise,mulb,materials,hipRoof,ageMat} from './sungnyemun.js';
 import {tamePineRoots} from './treekit.js';
 import {JG_COL} from './suwon_col.js';
 import {ringHills} from './ridgekit.js';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 const MURL=k=>new URL('../models/suwon/'+k+'.glb',import.meta.url).href;
 const TURL=k=>new URL('../textures/suwon/'+k+'.jpg',import.meta.url).href;
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
@@ -110,5 +111,24 @@ const meta={quest:{t:'화성 축성 순례',d:'정조와 정약용이 쌓은 화
   camCap:P=>P.z<1&&P.z>-14&&Math.abs(P.x-GX)<3?3:Math.abs(P.x-PX)<PW/2&&Math.abs(P.z-PZ)<PD/2?3.2:Infinity,
   tick(P,dt){try{bsTick(dt||0)}catch(e){}const u=G.userData;u.t=(u.t||0)+(dt||0);if(u.hang)u.hang.position.y=1.4+Math.sin(u.t*.6)*.9},
   mini:{S:2.4,ox:0,oz:4,draw(g,X,Z,S){g.fillStyle='#7a9a4c';g.fillRect(0,0,300,300);g.fillStyle='#c8b48c';g.fillRect(X(-40),Z(1),76*S,50*S);g.fillStyle='#8f877a';g.fillRect(X(-80),Z(-16),160*S,5*S);g.beginPath();g.arc(X(GX),Z(-22),12*S,Math.PI,0,false);g.lineWidth=2.5*S;g.strokeStyle='#8f877a';g.stroke();g.fillStyle='#6b4a2e';g.fillRect(X(PX-PW/2),Z(PZ-PD/2),PW*S,PD*S);g.fillStyle='#9a8a70';g.fillRect(X(BX-5),Z(BZ-1),10*S,2*S)}}};
- /* 12/07 지역 품질: 끝없는 민 잔디밭 → 둘레 숲 구릉, 서남쪽(성 안 쪽 +z, 서쪽 -x)에 팔달산이 솟음 */if(!mini&&!opts.noRing)ringHills(G,{cx:0,cz:6,ax:150,az:118,rise:.3,hmax:30,dir:{x:-.4,z:1},dirAmp:1.5,peaks:[[-190,250,62,85],[230,-260,40,90]],seed:31,trees:3800,block:true,solids});
+ /* 12/07 지역 품질: 끝없는 민 잔디밭 → 둘레 숲 구릉, 서남쪽(성 안 쪽 +z, 서쪽 -x)에 팔달산이 솟음.
+    디테일 2: 실측 성벽이 x=±80에서 네모로 끊기던 것 → 같은 회색 화강암 막돌 결로 이어, 동쪽은 북동적대 지나 화홍문 쪽으로 꺾여 내려가고
+    서쪽은 북서적대·화서문 지나 팔달산 마루로 오름(실제 화성 성곽 길을 줄여 본뜸) */
+ if(!mini&&!opts.noRing){const WP={e:[[78,-16],[104,-21],[128,-12],[150,8],[176,40],[206,84]],w:[[-78,-16],[-104,-21],[-132,-6],[-158,30],[-178,80],[-192,140],[-196,205],[-190,250]]};
+  const segD=(x,z,a,b)=>{const vx=b[0]-a[0],vz=b[1]-a[1],L=vx*vx+vz*vz;let t=((x-a[0])*vx+(z-a[1])*vz)/L;t=Math.max(0,Math.min(1,t));return Math.hypot(x-a[0]-vx*t,z-a[1]-vz*t)};
+  const nearW=(x,z,d)=>Object.values(WP).some(P=>P.some((a,i)=>i<P.length-1&&segD(x,z,a,P[i+1])<d));
+  const RH=ringHills(G,{cx:0,cz:6,ax:150,az:118,rise:.3,hmax:30,dir:{x:-.4,z:1},dirAmp:1.5,peaks:[[-190,250,62,85],[230,-260,40,90]],seed:31,trees:3800,block:true,solids,skip:(x,z)=>nearW(x,z,9)});
+  const TL2=new THREE.TextureLoader();const WT=TL2.load(new URL('../textures/photo/wall.jpg',import.meta.url).href),WN=TL2.load(new URL('../textures/photo/wall_n.jpg',import.meta.url).href);for(const t of[WT,WN]){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/3.4,1/3.4);t.anisotropy=8}WT.colorSpace=THREE.SRGBColorSpace;
+  const WM=new THREE.MeshStandardMaterial({map:WT,normalMap:WN,normalScale:new THREE.Vector2(.9,.9),roughness:.95,color:0xd9d6cf});WM.userData.fin=null;
+  /* 여장: 회색 전돌을 쌓고 위에 지붕돌(화성 여장은 벽돌) */const YT=tex(256,128,(q,w,h)=>{q.fillStyle='#6f6c66';q.fillRect(0,0,w,h);for(let y=0;y<h;y+=16)for(let x=-(y/16%2)*16;x<w;x+=32){const g=120+(Math.random()*26|0);q.fillStyle=`rgb(${g},${g-2},${g-6})`;q.fillRect(x+1,y+1,30,14)}noise(q,w,h,1500,['rgba(0,0,0,.08)','rgba(255,255,255,.06)'],2)});YT.repeat.set(1/2,1/1);
+  const YM=new THREE.MeshStandardMaterial({map:YT,roughness:.9});YM.userData.fin=null;const CAP=new THREE.MeshStandardMaterial({color:0x8c8a84,roughness:.9});CAP.userData.fin=null;
+  const gw=[],gy=[],gc=[];const uvBox=(a,b,c)=>{const g=new THREE.BoxGeometry(a,b,c);const uv=g.attributes.uv,dims=[[c,b],[c,b],[a,c],[a,c],[a,b],[a,b]];for(let f=0;f<6;f++)for(let v=0;v<4;v++){const i=f*4+v;uv.setXY(i,uv.getX(i)*dims[f][0],uv.getY(i)*dims[f][1])}return g};
+  for(const[side,P]of Object.entries(WP)){for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(L/3)),ang=Math.atan2(b[0]-a[0],b[1]-a[1]);
+    /* 바깥쪽(성 밖) 법선: 가운데(0,30)에서 먼 쪽 */let nx=Math.cos(ang),nz=-Math.sin(ang);{const mx=(a[0]+b[0])/2,mz=(a[1]+b[1])/2;if(nx*(mx-0)+nz*(mz-30)<0){nx=-nx;nz=-nz}}
+    for(let k=0;k<n;k++){const t0=k/n,t1=(k+1)/n,x0=a[0]+(b[0]-a[0])*t0,z0=a[1]+(b[1]-a[1])*t0,x1=a[0]+(b[0]-a[0])*t1,z1=a[1]+(b[1]-a[1])*t1,xm=(x0+x1)/2,zm=(z0+z1)/2;
+     const g0=Math.min(RH(x0,z0),RH(x1,z1),RH(xm,zm)),g1=Math.max(RH(x0,z0),RH(x1,z1),RH(xm,zm));const top=g1+5.6,sl=L/n+.06;
+     const g=uvBox(sl,top-g0+1.5,5.4);g.rotateY(ang+Math.PI/2);g.translate(xm,(top+g0-1.5)/2,zm);gw.push(g);
+     /* 여장(바깥 가장자리)과 총안 사이 틈 */const yg=uvBox(sl-.5,1.35,.55);yg.rotateY(ang+Math.PI/2);yg.translate(xm+nx*2.45,top+.67,zm+nz*2.45);gy.push(yg);const cg=new THREE.BoxGeometry(sl-.35,.14,.8);cg.rotateY(ang+Math.PI/2);cg.translate(xm+nx*2.45,top+1.41,zm+nz*2.45);gc.push(cg);
+     if(g1<1)solids.push({x0:Math.min(x0,x1)-2,x1:Math.max(x0,x1)+2,y0:0,y1:top,z0:Math.min(z0,z1)-2,z1:Math.max(z0,z1)+2})}}}
+  const put=(arr,m)=>{const mm=new THREE.Mesh(mergeGeometries(arr),m);mm.castShadow=mm.receiveShadow=true;mm.userData.noPhoto=true;G.add(mm)};put(gw,WM);put(gy,YM);put(gc,CAP)}
  return Object.assign({group:G,solids,cam,spots,spawn:{x:GX,z:40,yaw:Math.PI},size:{}},meta)}
