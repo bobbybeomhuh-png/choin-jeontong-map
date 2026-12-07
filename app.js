@@ -566,6 +566,28 @@ Promise.resolve(window.KOR_TOPO).then(topo=>{
      g.append('title').text(r[0]+' · '+r[1]+' · '+r[2]);});
    function restLay(){var s=ZS();rest.selectAll('g.rest').each(function(d){var g=d3.select(this),w=150/s,h=46/s;g.attr('transform','translate('+(d.p[0]-w/2)+','+(d.p[1]-h-30/s)+')');
      g.select('rect').attr('width',w).attr('height',h).attr('stroke-width',2/s);g.select('.rt1').attr('x',8/s).attr('y',18/s).attr('font-size',(15/s)+'px');g.select('.rt2').attr('x',8/s).attr('y',37/s).attr('font-size',(14/s)+'px')})}
+   /* 12/7 공모 보기: 권역마다 지금 열린 공모 수 쪽지, 누르면 제목·마감·종류·원문 링크 */
+   var gmG=gAll.append('g').style('display','none'),gmOn=false,GMN=[];
+   (function(){if(typeof GONGMO==='undefined')return;var today=new Date();today.setHours(0,0,0,0);var td=today.toISOString().slice(0,10);
+     var grp={};CITIES.forEach(function(c){var L=RNAME.ko[c[1]]||c[1];(grp[L]=grp[L]||{keys:{},pts:[]});grp[L].keys[c[1]]=1;grp[L].keys[c[0]]=1;if(c._p[0]>0&&c._p[1]>0)grp[L].pts.push(c._p)});
+     Object.keys(grp).forEach(function(L){var g=grp[L],seen={},list=[];Object.keys(g.keys).forEach(function(k){(GONGMO[k]||[]).forEach(function(x){if(seen[x.t]||(x.d&&x.d<td))return;seen[x.t]=1;list.push(x)})});
+       if(!list.length||!g.pts.length)return;list.sort(function(a,b){return (a.d===''?1:0)-(b.d===''?1:0)||(a.d<b.d?-1:a.d>b.d?1:0)});
+       var cx=0,cy=0;g.pts.forEach(function(q){cx+=q[0];cy+=q[1]});GMN.push({L:L,n:list.length,list:list,p:[cx/g.pts.length,cy/g.pts.length]})});
+     GMN.forEach(function(d,i){var g=gmG.append('g').datum(d).style('cursor','pointer');
+       g.append('rect').attr('class','gs').attr('fill','rgba(0,0,0,.18)');g.append('rect').attr('class','gb').attr('fill','#fff3a8').attr('stroke','#d8b84a');
+       g.append('text').attr('class','g1').attr('fill','#6a4a10').attr('font-weight',800).text('📌 '+d.L+' 공모');g.append('text').attr('class','g2').attr('fill','#b5476f').attr('font-weight',900).text(d.n+'건');
+       g.on('click',function(e){e.stopPropagation();gmPop(d,e)})})})();
+   function gmLay(){var s=ZS();gmG.selectAll('g').each(function(d,i){var g=d3.select(this),w=118/s,h=62/s,rot=(i%2?-3:3);
+     g.attr('transform','translate('+(d.p[0]-w/2)+','+(d.p[1]-h/2)+') rotate('+rot+','+w/2+','+h/2+')');
+     g.select('.gs').attr('x',3/s).attr('y',4/s).attr('width',w).attr('height',h);g.select('.gb').attr('width',w).attr('height',h).attr('stroke-width',1.5/s);
+     g.select('.g1').attr('x',10/s).attr('y',23/s).attr('font-size',(14/s)+'px');g.select('.g2').attr('x',10/s).attr('y',49/s).attr('font-size',(22/s)+'px')})}
+   var pop=d3.select('#map').append('div').attr('id','gmpop').style('display','none');
+   function gmPop(d,e){var esc2=function(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+     var h='<div class="gph"><b>📌 '+d.L+' 지금 열린 공모 '+d.n+'건</b><span onclick="this.parentNode.parentNode.style.display=\'none\'">✕</span></div>';
+     d.list.slice(0,8).forEach(function(x){h+='<a href="'+esc2(x.u)+'" target="_blank" rel="noopener"><i>'+dday(x.d)+'</i><em>'+esc2(x.k||'공모')+'</em>'+esc2(x.t)+'</a>'});
+     if(d.n>8)h+='<div class="gpm" onclick="document.getElementById(\'gmpop\').style.display=\'none\';if(window.boardView)boardView(\'grid\')">나머지 '+(d.n-8)+'건은 전체보기에서 →</div>';
+     var r=document.getElementById('map').getBoundingClientRect();pop.html(h).style('display','block').style('left',Math.min(r.width-400,Math.max(10,e.clientX-r.left+14))+'px').style('top',Math.min(r.height-330,Math.max(50,e.clientY-r.top-40))+'px')}
+   var gmBtn=d3.select('#map').append('button').attr('id','gmbtn').attr('class','dOnly').text('📌 공모 보기').on('click',function(){gmOn=!gmOn;gmG.style('display',gmOn?null:'none');rest.style('display',gmOn?'none':null);gmBtn.classed('on',gmOn).text(gmOn?'📌 공모 숨기기':'📌 공모 보기');if(!gmOn)pop.style('display','none');gmLay()});
    /* 대표 마당 3D 말풍선 */
    var bub=gAll.append('g').style('display','none').style('cursor','pointer');bub.append('rect').attr('rx',12).attr('fill','#8e2b20');bub.append('text').attr('fill','#fff').attr('font-weight',800).text('◈ 3D로 들어가기');
    var bubCity=null,bubT=null;
@@ -604,7 +626,7 @@ Promise.resolve(window.KOR_TOPO).then(topo=>{
      if(fl.wait>0){fl.wait-=dt;flock.attr('opacity',0)}else{fl.x+=38*dt;fl.y+=38*dt*Math.tan(fl.ang);if(fl.x>W+300){fl.x=-300;fl.y=380+Math.random()*380;fl.ang=-.14+Math.random()*.18;fl.wait=14+Math.random()*14}
        flock.attr('opacity',.95).attr('transform','translate('+fl.x+','+fl.y+') rotate('+(fl.ang*57)+') scale('+(1.2/s)+')');cranes.forEach(function(c){c.wg.attr('transform','scale(1,'+(.45+.55*Math.abs(Math.sin(T*1.6+c.ph)))+')')})}
      requestAnimationFrame(tick)}
-   var _rz=window._resz;window._resz=function(){_rz();restLay();bubLay()};restLay();
+   var _rz=window._resz;window._resz=function(){_rz();restLay();bubLay();gmLay()};restLay();
    requestAnimationFrame(tick)}catch(e){console.warn('지도 무이',e)}})();
 
 
