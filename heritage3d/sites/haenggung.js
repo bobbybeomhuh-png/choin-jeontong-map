@@ -24,10 +24,10 @@ export function buildHaenggung(opts={}){const mini=!!opts.mini;const G=new THREE
   for(const[n,x,z,ry]of B)gl.load(new URL('../models/haenggung/'+n+'.glb',import.meta.url).href,g=>{const o=g.scene;o.position.set(x,0,z);o.rotation.y=ry;o.userData.noBatch=true;o.traverse(e=>{if(e.isMesh){e.castShadow=e.receiveShadow=true;if(e.material){e.material.roughness=.85;e.material.metalness=0;e.material.envMapIntensity=.6}cam.push(e)}});G.add(o)},undefined,()=>{});
   fetch(new URL('../models/haenggung/floors.json',import.meta.url).href).then(r=>r.json()).then(F=>{for(const[n,ox,oz,ry]of B){const L=F[n];if(!L)continue;const c=Math.cos(ry),s=Math.sin(ry);for(const[x0,x1,z0,z1,h]of L){const a=[ox+x0*c+z0*s,oz-x0*s+z0*c],b=[ox+x1*c+z1*s,oz-x1*s+z1*c];S(a[0],b[0],-1,h,a[1],b[1])}}}).catch(()=>{})}
  const SRC='(3D: 한국문화정보원 KCISA, Sketchfab kcisameta, CC BY 4.0)';/* 꽃나무는 벚꽃 빛 */
- spots.push({x:0,y:0,z:54,r:3.4,t:'신풍루',h:'화성행궁의 정문이에요. 정조가 새로운 고향이라는 뜻으로 신풍루라 이름 붙였어요. 2층 누문이에요. '+SRC});
- spots.push({x:0,y:0,z:33,r:2.6,t:'좌익문',h:'신풍루 다음의 중간 문이에요. '+SRC});
- spots.push({x:0,y:0,z:16,r:2.6,t:'중양문',h:'봉수당 앞마당으로 들어가는 안쪽 문이에요. '+SRC});
- spots.push({x:0,y:0,z:5,r:3.4,t:'봉수당',h:'행궁의 으뜸 건물이에요. 1795년 정조가 어머니 혜경궁 홍씨의 회갑 잔치를 여기서 열었어요. 오래 사시라는 뜻의 이름이에요. '+SRC});
+ spots.push({x:4.4,y:0,z:54,r:3.4,t:'신풍루',h:'화성행궁의 정문이에요. 정조가 새로운 고향이라는 뜻으로 신풍루라 이름 붙였어요. 2층 누문이에요. '+SRC});
+ spots.push({x:-3.8,y:0,z:33,r:2.6,t:'좌익문',h:'신풍루 다음의 중간 문이에요. '+SRC});
+ spots.push({x:3.8,y:0,z:16,r:2.6,t:'중양문',h:'봉수당 앞마당으로 들어가는 안쪽 문이에요. '+SRC});
+ spots.push({x:-4.4,y:0,z:5,r:3.4,t:'봉수당',h:'행궁의 으뜸 건물이에요. 1795년 정조가 어머니 혜경궁 홍씨의 회갑 잔치를 여기서 열었어요. 오래 사시라는 뜻의 이름이에요. '+SRC});
  spots.push({x:22,y:0,z:-26,r:3,t:'복내당',h:'행궁의 안채예요. 왕이 머무는 동안 살림을 하던 곳이에요. '+SRC});
  spots.push({x:-44,y:0,z:-8,r:3.4,t:'득중정',h:'정조가 활을 쏘던 활터 정자예요. 활을 쏘아 과녁을 맞히면 마음을 얻는다는 뜻이에요. 정조는 활을 아주 잘 쐈대요. '+SRC});
  spots.push({x:-40,y:0,z:-24,r:3.4,t:'낙남헌',h:'정조가 혜경궁 회갑 때 군사들에게 상을 내리고 과거 시험을 치른 큰 건물이에요. 일제 강점기에도 헐리지 않고 남은 행궁 건물이에요. '+SRC});

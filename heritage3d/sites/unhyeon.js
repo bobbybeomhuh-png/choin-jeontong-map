@@ -18,7 +18,7 @@ export function buildUnhyeon(opts={}){const mini=!!opts.mini;const G=new THREE.G
  /* 11/23 품질: 상자+원뿔 지붕 → hallkit 한옥(민가 지붕·띠살문·주춧돌) */const wing=(x,z,W,D,H,base=.7,name)=>{const h=buildHall({x,z,W,D,nx:Math.max(1,Math.round(W/2.6)),nz:1,FY:base,PH:H,roof:'hip',name,pillar:0x6b4a2e,bracket:'ik',front:'door',back:'wall',left:'wall',right:'wall',stairs:'front',mini,solids,light:false,plain:true,bare:true,roofScale:.75});G.add(h.group);return h.top};
  /* 담장 + 정문 */for(const[w,d,x,z]of[[18,.5,-12,26],[18,.5,12,26],[.5,52,-21,0],[.5,52,21,0],[42,.5,0,-26]]){const m=new THREE.Mesh(new THREE.BoxGeometry(w,2,d),M(0xc8b898));m.position.set(x,1,z);G.add(m);solids.push({x0:x-w/2,x1:x+w/2,y0:0,y1:2,z0:z-d/2,z1:z+d/2})}
  {const h=buildHall({x:0,z:26,W:3.2,D:1.8,nx:1,nz:1,FY:.3,PH:2.9,roof:'gable',pillar:0x6b4a2e,bracket:'ik',front:'open',back:'open',left:'wall',right:'wall',stairs:'none',mini,solids,light:false,plain:true,bare:true,roofScale:.6});G.add(h.group)}
- sp(0,29.5,3,'운현궁 정문','흥선대원군의 집 운현궁이에요. 아들 고종이 열두 살에 왕이 되면서 "궁"이라 불렸어요.');
+ sp(3.8,29.5,3,'운현궁 정문','흥선대원군의 집 운현궁이에요. 아들 고종이 열두 살에 왕이 되면서 "궁"이라 불렸어요.');
  /* 수직사 */{wing(12,20,12,3,2.2,.7,'舍直守')}
  sp(12,23.6,3,'수직사','운현궁을 지키던 사람들이 머물던 행랑채예요.');
  /* 노안당(사랑채) */{wing(-8,8,12,4.2,2.8,.7,'堂安老')}

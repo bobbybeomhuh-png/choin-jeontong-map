@@ -18,7 +18,7 @@ export function buildDeoksu(opts={}){const mini=!!opts.mini;const G=new THREE.Gr
  const plaque=(x,y,z,txt,w=2)=>{const LT=tex(256,96,(q,ww,h)=>{q.fillStyle='#2a2a30';q.fillRect(0,0,ww,h);q.fillStyle='#e8d890';q.font='bold 52px serif';q.textAlign='center';q.fillText(txt,ww/2,66)});const bd=new THREE.Mesh(new THREE.PlaneGeometry(w,w*.36),new THREE.MeshBasicMaterial({map:LT}));bd.position.set(x,y,z);G.add(bd);return bd};
  const hipRoof=(x,z,W,D,y,H)=>{curvedRoof(G,x,(y+H/2-.15)-(H)/2,z,((W+2.4)*.72)/.72,((D+2.4)*.72)/.72,(H)*1.05)};
  const gate=(z,W,txt)=>{for(const s of[-1,1]){const w=new THREE.Mesh(new THREE.BoxGeometry(W/3,3.2,3),WALLW);w.position.set(s*W/3,1.6,z);G.add(w);solids.push({x0:s*W/3-W/6,x1:s*W/3+W/6,y0:0,y1:3.2,z0:z-1.6,z1:z+1.6})}for(let i=0;i<=3;i++)for(const j of[-1,1]){const c=new THREE.Mesh(new THREE.CylinderGeometry(.22,.24,3.2,10),DAN);c.position.set(-W/2+i*W/3,1.6,z+j*1.5);G.add(c)}hipRoof(0,z,W,3,3.2,1.6);plaque(0,2.8,z+1.55,txt,1.6)};
- /* 대한문 */gate(46,9,'門漢大');sp(0,50,3,'대한문','덕수궁의 정문이에요. 문 앞에서 수문장 교대식이 열려요.');
+ /* 대한문 */gate(46,9,'門漢大');sp(4.2,50,3,'대한문','덕수궁의 정문이에요. 문 앞에서 수문장 교대식이 열려요.');
  /* 금천교 */{const ch=new THREE.Mesh(new THREE.PlaneGeometry(30,2.4),M(0x5a8aa8,{roughness:.3}));ch.rotation.x=-Math.PI/2;ch.position.set(0,.05,38);G.add(ch);const br=new THREE.Mesh(new THREE.BoxGeometry(5,.35,3.4),ST);br.position.set(0,.18,38);G.add(br)}
  sp(4,40.5,2.2,'금천교','궁궐 들머리 물길 위 돌다리예요.');
  /* 광명문 + 자격루(실측) */const GZ=28;gate(GZ,8,'門明光');

@@ -23,7 +23,7 @@ export function buildSangdang(opts={}){const mini=!!opts.mini;const G=new THREE.
 
  /* 공남문(남문: 홍예 + 문루) */gate(Math.PI/2,'門南控',11.5,0);
 
- sp(0,RW*.9+5,3,'공남문','남쪽 정문이에요. 돌로 무지개처럼 둥글게 쌓은 홍예문 위에 문루를 얹었어요. 숙종 때(1716) 성을 크게 고쳐 쌓았어요.');
+ sp(4.2,RW*.9+5,3,'공남문','남쪽 정문이에요. 돌로 무지개처럼 둥글게 쌓은 홍예문 위에 문루를 얹었어요. 숙종 때(1716) 성을 크게 고쳐 쌓았어요.');
  /* 동문 진동문 · 서문 미호문 */gate(0,'門東鎭',10,Math.PI/2);gate(Math.PI,'門湖弭',10,-Math.PI/2);
  sp(RW-6,0,2.6,'진동문','동쪽 문이에요.');sp(-RW+6,0,2.6,'미호문','서쪽 문이에요. 문 밖으로 청주 시내가 내려다보여요.');
  /* 암문: 문루 없는 작은 홍예 */{const a=-Math.PI*.3;archGate(G,solids,Math.cos(a)*RW,Math.sin(a)*RW*.9,Math.atan2(-.9*Math.cos(a),-Math.sin(a)),{W:6,H:WH,T:4,aw:1.6,ah:2.2})}
