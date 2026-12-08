@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import {tex,mulb} from './sungnyemun.js';
 import {buildHall} from './hallkit.js';
+import {ringHills} from './ridgekit.js';
 export function buildYangjusandae(opts={}){const mini=!!opts.mini;const G=new THREE.Group();const solids=[],cam=[],spots=[];const r=mulb(1785);
  const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.9},o));
  {const GT=tex(256,256,(q,w,h)=>{q.fillStyle='#fff';q.fillRect(0,0,w,h);for(let i=0;i<3000;i++){const v=200+(r()*55|0);q.fillStyle=`rgb(${v},${v},${v})`;q.fillRect(r()*w,r()*h,2,2)}},[60,60]);const gr=new THREE.Mesh(new THREE.PlaneGeometry(220,200),new THREE.MeshStandardMaterial({map:GT,color:0x84a04c,roughness:1}));gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;G.add(gr)}
@@ -80,4 +81,5 @@ export function buildYangjusandae(opts={}){const mini=!!opts.mini;const G=new TH
   npc:[['science',[[-12,6],[-4,6],[-4,18],[-12,18]]]],bounds:[-90,80,-70,60],level:()=>'양주',camCap:()=>Infinity,fillAvoid:(x,z)=>Math.hypot(x-PX,z-PZ)<19||(Math.abs(x-14)<12&&Math.abs(z+44)<8),
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.2,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#84a04c';g.fillRect(0,0,300,300);g.fillStyle='#c8b088';g.beginPath();g.arc(X(PX),Z(PZ),10*S,0,7);g.fill();g.fillStyle='#d8c8a8';g.fillRect(X(WX-3),Z(WZ-2.6),6*S,1*S);g.strokeStyle='#a8a296';g.lineWidth=3*S;g.beginPath();g.arc(X(PX),Z(PZ),15*S,0,7);g.stroke();g.fillStyle='#8a3a26';g.fillRect(X(6),Z(-48),16*S,8*S)}}};
+ /* 12/08 실제 대조: 놀이마당 둘레가 끝없는 평지+네모 나무 띠 → 실제처럼 뒤(북서)에 불곡산 솔숲이 솟고 앞(남)은 낮게 트임 */ringHills(G,{cx:-6,cz:-6,ax:100,az:84,rise:.5,hmax:46,dir:{x:-.4,z:-1},dirAmp:2.2,seed:1964,trees:4200,treeCols:[0x34502a,0x3c5a2e,0x456232],lo:0x6a7a3c,block:true,solids});
  return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:22,yaw:Math.PI},size:{}},meta)}
