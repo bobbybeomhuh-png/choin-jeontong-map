@@ -64,4 +64,4 @@ export function buildSeongsan(opts={}){const mini=!!opts.mini;const G=new THREE.
   npc:[['science',[[-56,46],[-48,46],[-48,54],[-56,54]]]],bounds:[-90,90,-100,90],level:()=>'제주',camCap:()=>Infinity,baseAt:(x,z)=>H(x,z),
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.1,ox:0,oz:-10,draw(g,X,Z,S){g.fillStyle='#8a9a4a';g.fillRect(0,0,300,300);g.fillStyle='#2f6a86';g.beginPath();g.arc(X(SX),Z(SZ-20),120*S,Math.PI,0);g.fill();g.fillStyle='#6a9a3a';g.beginPath();g.arc(X(SX),Z(SZ),44*S,0,7);g.fill();g.fillStyle='#7aa040';g.beginPath();g.arc(X(SX),Z(SZ),13*S,0,7);g.fill();g.fillStyle='#3a3430';g.fillRect(X(TX0),Z(TZ-TR),(TX1-TX0)*S,TR*2*S)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:-50,z:50,yaw:-Math.PI/2},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:-50,z:50,yaw:2.55},size:{}},meta)}
