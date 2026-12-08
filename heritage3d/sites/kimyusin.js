@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
 import {tex,mulb} from './sungnyemun.js';
+import {ringHills} from './ridgekit.js';
 export function buildKimyusin(opts={}){const mini=!!opts.mini;const G=new THREE.Group();const solids=[],cam=[],spots=[];const r=mulb(595);
  const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.92},o));
  const RM=15,RH=15.35,RL=18;/* 봉분 반지름, 호석 반지름, 난간 반지름 */
@@ -49,4 +50,5 @@ export function buildKimyusin(opts={}){const mini=!!opts.mini;const G=new THREE.
   ibl:true,env:{plaza:null,beds:false,trees:false,treeAvoid:()=>true,sign:{x:-6,z:RL+16,lines:['경주 김유신 장군묘','신라 장군 김유신(595~673)','십이지 호석 · 비석 · 상석','실측 3D · 실제 크기']}},
   npc:[['science',[[-5,RL+14],[5,RL+14],[5,RL+20],[-5,RL+20]]]],bounds:[-90,90,-90,90],level:()=>'김유신 장군묘',camCap:()=>Infinity,baseAt:()=>0,tick:()=>{},
   mini:{S:2,ox:0,oz:4,draw(g,X,Z,S){g.fillStyle='#6f9248';g.fillRect(0,0,300,300);g.fillStyle='#7a9a4a';g.beginPath();g.arc(X(0),Z(0),15*S,0,7);g.fill();g.strokeStyle='#b0a898';g.lineWidth=2;g.beginPath();g.arc(X(0),Z(0),18*S,0,7);g.stroke()}}};
+ /* 12/08 실제 대조: 송화산 기슭 솔숲 속 무덤인데 평지+나무 띠 → 뒤(북서)로 솔숲 산이 감쌈 */ringHills(G,{cx:0,cz:10,ax:74,az:78,rise:.5,hmax:44,dir:{x:-.5,z:-1},dirAmp:2,seed:673,trees:4200,treeCols:[0x34502a,0x3c5a2e,0x456232],lo:0x6a7a3c,block:true,solids});
  return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:RL+20,yaw:Math.PI},size:{}},meta)}

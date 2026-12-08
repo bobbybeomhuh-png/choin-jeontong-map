@@ -10,6 +10,7 @@ import {buildHall} from './hallkit.js';
 import {plantBroad} from './treekit.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
+import {ringHills} from './ridgekit.js';
 export function buildMyeongok(opts={}){const mini=!!opts.mini;const G=new THREE.Group();const solids=[],cam=[],spots=[];const r=mulb(1625);
  const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.9},o));
  const sp=(x,z,rr,t,h)=>spots.push({x,y:0,z,r:rr,t,h});
@@ -82,4 +83,5 @@ export function buildMyeongok(opts={}){const mini=!!opts.mini;const G=new THREE.
   npc:[['science',[[-6,32],[6,32],[6,38],[-6,38]]]],bounds:[-36,36,-30,44],level:()=>'담양 명옥헌 원림',camCap:()=>Infinity,
   tick:(P2,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:2.4,ox:0,oz:4,draw(g,X,Z,S){g.fillStyle='#6e9a48';g.fillRect(0,0,300,300)}}};
+ /* 12/08 실제 대조: 시골 원림인데 평지 → 뒤에 낮은 솔숲 산, 앞은 트임 */ringHills(G,{cx:0,cz:6,ax:58,az:56,rise:.45,hmax:30,dir:{x:0,z:-1},dirAmp:1.8,seed:1625,trees:3200,treeCols:[0x34502a,0x3c5a2e,0x456232],lo:0x6a7a3c,block:true,solids});
  return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:36,yaw:Math.PI},size:{}},meta)}

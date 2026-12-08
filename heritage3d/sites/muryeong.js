@@ -8,6 +8,7 @@ import {buildHall} from './hallkit.js';
 import {stonePagoda} from './stonekit.js';
 import {tamePineRoots} from './treekit.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {ringHills} from './ridgekit.js';
 export function buildMuryeong(opts={}){const mini=!!opts.mini;const G=new THREE.Group();const solids=[],cam=[],spots=[];const r=mulb(1971);
  const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.92},o));
  const ss=t=>t<=0?0:t>=1?1:t*t*(3-2*t);const H=(x,z)=>7*ss((-14-z)/34)*ss((30-x)/20);
@@ -64,4 +65,5 @@ export function buildMuryeong(opts={}){const mini=!!opts.mini;const G=new THREE.
   npc:[['science',[[4,20],[12,20],[12,28],[4,28]]]],bounds:[-90,90,-90,90],level:()=>'공주',camCap:()=>Infinity,fillAvoid:(x,z)=>MOUNDS.some(([mx,mz,R])=>Math.hypot(x-mx,z-mz)<R+5)||(x>-34&&x<-14&&z>-14&&z<2),baseAt:(x,z)=>Math.abs(x-KX)<1.4&&z>KZ-2.2&&z<KZ+4.8?0:H(x,z),
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.2,ox:0,oz:-10,draw(g,X,Z,S){g.fillStyle='#7a9a4a';g.fillRect(0,0,300,300);g.fillStyle='#6a9a3a';for(const[x,z,R]of MOUNDS){g.beginPath();g.arc(X(x),Z(z),R*S,0,7);g.fill()}g.fillStyle='#8a7a68';g.fillRect(X(KX-1.5),Z(KZ-2.2),3*S,7*S);g.fillStyle='#5a8a8a';g.fillRect(X(MX-15),0,6*S,300)}}};
+ /* 12/08 실제 대조: 송산 기슭 왕릉인데 평지+나무 띠 → 뒤에 송산 솔숲이 감쌈 */ringHills(G,{cx:0,cz:4,ax:94,az:90,rise:.5,hmax:44,dir:{x:0,z:-1},dirAmp:2,seed:523,trees:4200,treeCols:[0x34502a,0x3c5a2e,0x456232],lo:0x6a7a3c,block:true,solids});
  return Object.assign({group:G,solids,cam,spots,spawn:{x:8,z:26,yaw:Math.PI},size:{}},meta)}
