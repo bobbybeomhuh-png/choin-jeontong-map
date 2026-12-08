@@ -72,14 +72,14 @@ export function buildNungsan(opts={}){const mini=!!opts.mini;const G=new THREE.G
  if(!mini){const BL=[];for(const[x,z]of[[-34,66],[44,66],[-70,62],[74,40]]/* 12/08 들 안 나무는 걷어 냄(실제 트인 잔디밭) */){BL.push([x,H(x,z),z,1.2,2.6,[0x6e8a3a,0x7a9440,0x5e7a34][BL.length%3]])}try{plantBroad(G,BL,{solids})}catch(e){}}
  ringHills(G,{cx:0,cz:-14,ax:132,az:120,rise:.5,hmax:44,dir:{x:0,z:-1},dirAmp:1.3,seed:567,trees:2600,treeCols:[0x3a5428,0x435c2c,0x4d6232],lo:0x6a7a3c,block:true,solids});
  /* 안내 */const sp=(x,z,rr,t,h)=>spots.push({x,y:H(x,z),z,r:rr,t,h});
- sp(13.6,52,3.2,'부여 왕릉원','사비 도읍(538~660) 때 백제 왕들의 무덤이에요(사적, 옛 이름 능산리 고분군). 2015년 유네스코 세계유산 백제역사유적지구가 됐어요. 간추려 지었어요.');
- sp(DX,DZ+5,2.6,'동하총','돌방 벽에 사신도가 그려진 무덤이에요. 동쪽 벽엔 청룡, 서쪽 백호, 남쪽 주작, 북쪽 현무, 천장엔 연꽃과 구름! 네 신령 동물을 제자리에 놓아 봐요.');
- sp(31,-31.4,2.4,'중하총','돌을 둥근 굴처럼 짜 맞춘 천장의 돌방무덤이에요. 앞줄 세 기를 하총, 뒷줄 세 기를 상총이라 불러요.');
- sp(TX+4,33.6,3,'능산리 절터','왕릉원 옆, 백제 왕실이 돌아가신 왕을 위해 세운 절(능사) 자리예요. 중문·목탑·금당·강당이 한 줄로 서 있었어요.');
- sp(TX+7,7,2.6,'목탑 터','이곳 목탑 터에서 「백제 창왕 13년(567)에 공주가 사리를 공양했다」고 새긴 돌 사리감이 나왔어요. 금빛 선은 사라진 오층 목탑을 그려 본 모습이에요.');
- sp(PX+3.4,PZ+3.6,2.6,'공방터 물웅덩이','1993년 이 공방터 물웅덩이 진흙 속에서 백제 금동대향로가 1,400년 만에 나왔어요(국보, 높이 61.8cm). 진흙 덕분에 녹슬지 않았대요.');
- sp(NAX(40)+7,40,2.8,'부여 나성','사비 도성 동쪽을 두른 바깥 성이에요. 흙을 다져 둑을 쌓고 바깥쪽에 돌을 댔어요. 왕릉원과 절은 성 바로 바깥에 있어요.');
- sp(-4,66,2.4,'발굴 탐지 자리','절터 둘레 흙 속에 백제 물건이 묻혀 있어요. 무이 탐지기로 찾아 봐요.');
+ sp(13.6,52,3.2,'부여 왕릉원','사비 때 백제 왕들의 무덤이에요. 세계유산이에요.');
+ sp(DX,DZ+5,2.6,'동하총','벽에 사신도가 그려진 무덤이에요. 네 동물을 제자리에 놓아 봐요!');
+ sp(31,-31.4,2.4,'중하총','돌을 굴처럼 둥글게 짜 맞춘 무덤이에요.');
+ sp(TX+4,33.6,3,'능산리 절터','왕을 기리던 백제 절 자리예요.');
+ sp(TX+7,7,2.6,'목탑 터','금빛 선은 사라진 오층 목탑이에요.');
+ sp(PX+3.4,PZ+3.6,2.6,'공방터 물웅덩이','여기서 금동대향로가 1,400년 만에 나왔어요.');
+ sp(NAX(40)+7,40,2.8,'부여 나성','사비 도성을 두른 흙 성이에요.');
+ sp(-4,66,2.4,'발굴 탐지 자리','흙 속 백제 물건을 찾아 봐요.');
  /* 사신도 제자리 놓기(12/08): 돌방을 위에서 본 그림. 나침반이 판마다 돌아감. 네 신령 동물(셋째 판엔 천장 연꽃까지)을 알맞은 벽에 놓기 */
  window.__NSSASIN=()=>{if(document.getElementById('nsP'))return;const ctx=window.__H3.ctx();
   const SA=[{k:'청룡',e:'🐉',d:'동'},{k:'백호',e:'🐅',d:'서'},{k:'주작',e:'🐦',d:'남'},{k:'현무',e:'🐢',d:'북'}];const DIRS=['북','동','남','서'];const ROT=[0,1,3];
@@ -89,7 +89,7 @@ export function buildNungsan(opts={}){const mini=!!opts.mini;const G=new THREE.G
   const dirAt=p=>DIRS[(p-ROT[round]+4)%4];/* p: 0위 1오른쪽 2아래 3왼쪽 */
   const cards=()=>round===2?SA.concat([{k:'연꽃·구름',e:'🪷',d:'천장'}]):SA;
   const draw=()=>{const rot=ROT[round];const S=260;const posOf=p=>[[S/2,14],[S-14,S/2],[S/2,S-14],[14,S/2]][p];const south=[0,1,2,3].find(p=>dirAt(p)==='남');
-   let h=`<b style="font:17px 'Do Hyeon',sans-serif;color:#f0d890">🧭 사신도 제자리 놓기 · ${round+1}/3판</b><div style="font-size:12px;margin:4px 0 8px">동하총 돌방을 위에서 본 그림이에요. 나침반 바늘(북)을 보고, 동물을 누른 뒤 알맞은 벽을 눌러요.${round===2?' 이번엔 천장 그림도!':''}</div>`;
+   let h=`<b style="font:17px 'Do Hyeon',sans-serif;color:#f0d890">🧭 사신도 제자리 놓기 · ${round+1}/3판</b><div style="font-size:12px;margin:4px 0 8px">나침반을 보고 동물을 알맞은 벽에 놓아요.${round===2?' 이번엔 천장 그림도!':''}</div>`;
    h+=`<div style="position:relative;width:${S}px;height:${S}px;margin:0 auto;background:#3a3026;border-radius:10px">`;
    h+=`<div style="position:absolute;left:34px;top:34px;width:${S-68}px;height:${S-68}px;background:#5a4a38;border:2px solid #8a7a60"></div>`;
    for(let p=0;p<4;p++){const[x,y]=posOf(p);const vert=p%2===1;const isS=p===south;const dd=dirAt(p);const got=Object.keys(placed).find(k=>placed[k]===dd);
@@ -113,8 +113,8 @@ export function buildNungsan(opts={}){const mini=!!opts.mini;const G=new THREE.G
   {n:'숫돌',h:'쇠 연장과 금속 장식을 갈던 공방의 숫돌이에요.',mk:mk(g=>{g.add(new THREE.Mesh(new THREE.BoxGeometry(.18,.05,.06),M(0x6a6658)))})}];
  window.__NSDIG=()=>{window.__DETECT&&window.__DETECT({key:'nungsan_dig',title:'능산리 발굴 탐지',emoji:'⛏️',bg:'#221d18',count:4,TL:150,cand:[[-4,64],[6,58],[-16,46],[-30,44],[-58,42],[-76,24],[-8,24],[-8,-10]],items:ITEMS,intro:'능산리 절터 둘레 흙 속에 백제 공방의 물건이 묻혀 있대요. 탐지기로 네 가지를 찾아 봐요!',okText:'능산리 절터 공방에서 백제 장인들이 금동대향로 같은 보물을 만들었어요.'})};
  let tt=0;const tick=(P,dt)=>{tt+=dt||.016;if(GH)GH.children.forEach(o=>o.material.opacity=.34+.12*Math.sin(tt*1.4))};
- const meta={quest:{t:'능산리 한 바퀴',d:'나성 둑을 보고, 능산리 절터에 들어가 공방터 물웅덩이와 목탑 터를 지나, 왕릉원 동하총 앞까지 가 보세요.',steps:[['부여 나성','부여 나성'],['능산리 절터','능산리 절터'],['공방터 물웅덩이','공방터 물웅덩이'],['목탑 터','목탑 터'],['동하총','동하총']]},
-  title:'부여 왕릉원·능산리 절터',hint:'부여 왕릉원과 능산리 절터를 공개 사진·발굴 수치로 간추려 지었어요. 동하총 앞에서 사신도를 제자리에 놓아 봐요.',
+ const meta={quest:{t:'능산리 한 바퀴',d:'나성에서 절터를 지나 동하총까지.',steps:[['부여 나성','부여 나성'],['능산리 절터','능산리 절터'],['공방터 물웅덩이','공방터 물웅덩이'],['목탑 터','목탑 터'],['동하총','동하총']]},
+  title:'부여 왕릉원·능산리 절터',hint:'동하총 앞에서 사신도를 제자리에 놓아 봐요.',
   ibl:true,env:{plaza:null,beds:false,trees:false,treeAvoid:()=>true,noHills:true,groundY:-3,sign:{x:16.6,z:60,lines:['부여 왕릉원 · 능산리 절터','사적 · 세계유산 백제역사유적지구','왕릉 일곱 기 · 능사 · 나성','간추려 지음']}},
   npc:[['science',[[4,60],[8,60],[8,64],[4,64]]]],bounds:[-100,92,-100,74],level:P=>P.x<-80?'부여 나성':P.x<-12&&P.z>-44?'능산리 절터':P.z<-28?'부여 왕릉원':'능산리',camCap:()=>Infinity,
   baseAt:(x,z)=>{for(const[x0,x1,z0,z1,y]of PLATS)if(x>x0&&x<x1&&z>z0&&z<z1)return y;return H(x,z)},fillAvoid:(x,z)=>z>-78/* 12/08 실제 왕릉원·절터는 트인 잔디밭, 나무는 뒤 능산 솔숲만 */||MOUNDS.some(([mx,mz,R])=>Math.hypot(x-mx,z-mz)<R+5)||Math.abs(x-NAX(z))<9,tick,
