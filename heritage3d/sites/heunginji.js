@@ -39,12 +39,12 @@ export function buildHeunginji(opts={}){const mini=!!opts.mini;const G=new THREE
  if(!mini){try{plantBroad(G,[[-20,0,-20,1.2,2.6,0x6e9a44],[-34,0,24,1.2,2.6,0xc8843a],[20,H(20,30),30,1.1,2.4,0x7a9a44]],{solids})}catch(e){}}
  ringHills(G,{cx:10,cz:0,ax:132,az:104,rise:.45,hmax:44,dir:{x:1,z:0},dirAmp:1.2,seed:1396,trees:2400,treeCols:[0x3a5428,0x435c2c,0x4d6232],lo:0x6a7a3c,block:true,solids});
  const sp=(x,z,rr,t,h)=>spots.push({x,y:H(x,z),z,r:rr,t,h});
- sp(-4,40,3.2,'흥인지문','한양도성의 동쪽 큰 문, 동대문이에요(보물). 홍예 석축 위에 2층 문루가 앉아 있어요. 간추려 지었어요.');
- sp(16,20,2.6,'옹성','문 바깥을 반달처럼 감싼 성벽이에요. 도성 문 가운데 흥인지문에만 있어요. 동쪽은 땅이 낮아 적이 곧장 문에 닿지 못하게 둘렀대요.');
- sp(5.4,-10,2.6,'도성 안','문을 지나면 한양 도성 안이에요. 밤이 되면 종을 쳐 문을 닫고, 새벽에 다시 열었어요.');
- sp(22,ZL(22)-6.5,2.6,'낙산 성곽길','성벽이 낙산 비탈을 타고 올라가요. 성벽 안쪽 길을 걸으며 글자 새긴 성돌(각자성석)을 찾아봐요!');
- sp(SX+8,-8,2.6,'오간수문','청계천 물이 도성 밖으로 빠져나가던 다섯 칸 물길 문이에요. 쇠살을 달아 사람이 몰래 드나들지 못하게 했어요.');
- sp(30,34,2.4,'발굴 탐지 자리','성 밖 흙 속에 옛 물건이 묻혀 있어요. 무이 탐지기로 찾아 봐요.');
+ sp(-4,40,3.2,'흥인지문','한양도성의 동쪽 큰 문, 동대문이에요.');
+ sp(16,20,2.6,'옹성','문 바깥을 반달처럼 감싼 성벽이에요.');
+ sp(5.4,-10,2.6,'도성 안','문을 지나면 한양 도성 안이에요.');
+ sp(22,ZL(22)-6.5,2.6,'낙산 성곽길','성벽이 낙산 비탈을 타고 올라가요.');
+ sp(SX+8,-8,2.6,'오간수문','청계천 물이 도성 밖으로 빠져나가던 다섯 칸 물길 문이에요.');
+ sp(30,34,2.4,'발굴 탐지 자리','성 밖 흙 속에 옛 물건이 묻혀 있어요.');
  /* 각자성석 찾기(12/08): 놀이를 켜면 성돌이 살짝 빛나고, 가까이(2.6m) 가면 찾음. 다섯 개, 4분 */let GK=null;
  window.__HJGAK=()=>{const ctx=window.__H3.ctx();GAK.forEach(o=>{o.got=false;o.mt.emissiveIntensity=.35});GK={t0:performance.now()/1000,n:0,ctx,done:false};let d=document.getElementById('hjP');if(!d){d=document.createElement('div');d.id='hjP';d.style.cssText="position:fixed;right:12px;top:90px;z-index:60;background:#24262a;border:3px solid #b8b4a8;border-radius:16px;padding:10px 14px;text-align:center;font:14px 'Gowun Dodum',sans-serif;color:#eeece6;width:210px;user-select:none";document.body.appendChild(d)}d.innerHTML=`<b style="font:16px 'Do Hyeon',sans-serif;color:#e8dcb8">🪨 각자성석 찾기</b><div id="hjS" style="font:18px 'Do Hyeon',sans-serif;margin:4px 0">0 / 5개</div><div style="font-size:12px">성벽 안쪽 밑돌에 글자를 새긴 돌이 다섯 개 숨어 있어요. 가까이 가면 찾아요. 하나는 문 서쪽에 있어요</div>`;try{ctx.say('성벽 안쪽을 따라 글자 새긴 돌을 찾아요!',2.4)}catch(e){}};
  const gakTick=P=>{if(!GK||GK.done||!P)return;const d=document.getElementById('hjP');if(!d){GK=null;GAK.forEach(o=>o.mt.emissiveIntensity=0);return}const el=performance.now()/1000-GK.t0;for(const o of GAK){o.mt.emissiveIntensity=o.got?0:.25+.2*Math.sin(el*4);if(!o.got&&Math.hypot(P.x-o.x,P.z-o.z)<2.6){o.got=true;GK.n++;try{GK.ctx.say(`「${o.a} ${o.b}」 찾았어요!`,1.6)}catch(e){}}}const sEl=d.querySelector('#hjS');if(sEl)sEl.textContent=`${GK.n} / 5개 · ${Math.max(0,Math.ceil(240-el))}초`;
@@ -60,8 +60,8 @@ export function buildHeunginji(opts={}){const mini=!!opts.mini;const G=new THREE
  window.__HJDIG=()=>{window.__DETECT&&window.__DETECT({key:'heunginji_dig',title:'흥인지문 발굴 탐지',emoji:'⛏️',bg:'#24262a',count:4,TL:150,cand:[[30,34],[40,26],[-20,30],[-30,40],[20,48],[-10,56],[44,40],[-40,20]],items:ITEMS,intro:'성 밖 흙 속에 옛 물건이 묻혀 있대요. 탐지기로 네 가지를 찾아 봐요!',okText:'흥인지문은 조선 고종 때(1869) 다시 지은 모습이 지금까지 남아 있어요.'})};
  const NL=[];if(!mini){for(const[x,y,z]of[[0,9,6],[40,H(40,-8)+3,-8],[90,H(90,-10)+3,-10]]){const L=new THREE.PointLight(0xffc080,0,26,1.5);L.position.set(x,y,z);G.add(L);NL.push(L)}}
  let nk=0;const tick=(P,dt)=>{const n=!!(window.__WX&&window.__WX.night);nk+=((n?1:0)-nk)*Math.min(1,(dt||.016)*2);for(const L of NL)L.intensity=nk*8;for(const l of LAMP)l.material.emissiveIntensity=.15+nk*1.6;gakTick(P)};
- const meta={quest:{t:'흥인지문과 낙산 성곽',d:'옹성 트인 곳으로 들어가 흥인지문을 지나 도성 안으로, 성곽길을 따라 낙산을 오르고 청계천 오간수문도 찾아보세요.',steps:[['흥인지문','흥인지문'],['옹성','옹성'],['도성 안','도성 안'],['낙산 성곽길','낙산 성곽길'],['오간수문','오간수문']]},
-  title:'서울 흥인지문·낙산 성곽',hint:'흥인지문과 한양도성 낙산 구간을 공개 사진·수치로 간추려 지었어요. 성곽길에서 각자성석 찾기를 해 봐요.',
+ const meta={quest:{t:'흥인지문과 낙산 성곽',d:'흥인지문을 지나 낙산 성곽길까지.',steps:[['흥인지문','흥인지문'],['옹성','옹성'],['도성 안','도성 안'],['낙산 성곽길','낙산 성곽길'],['오간수문','오간수문']]},
+  title:'서울 흥인지문·낙산 성곽',hint:'성곽길에서 각자성석을 찾아 봐요.',
   ibl:true,env:{plaza:null,beds:false,trees:false,treeAvoid:()=>true,noHills:true,groundY:-3,sign:{x:-8.4,z:44,lines:['서울 흥인지문','한양도성 동대문 · 옹성','낙산 성곽길 · 오간수문','간추려 지음']}},
   npc:[['carpenter',[[-6,46],[-3,46],[-3,50],[-6,50]]]],bounds:[-100,130,-90,80],level:P=>P.z>2?'도성 밖':'도성 안',camCap:()=>Infinity,baseAt:(x,z)=>H(x,z),fillAvoid:(x,z)=>Math.abs(z-ZL(x))<14||Math.hypot(x,z-4)<30||Math.abs(x-SX)<10,tick,
   mini:{S:1.1,ox:10,oz:0,draw(g,X,Z,S){g.fillStyle='#7c9248';g.fillRect(0,0,300,300);g.fillStyle='#4a7480';g.fillRect(X(SX-5),Z(-100),10*S,200*S);g.strokeStyle='#8a8478';g.lineWidth=WT*S;g.beginPath();g.moveTo(X(-90),Z(0));g.lineTo(X(8),Z(0));for(let x=8;x<=132;x+=8)g.lineTo(X(x),Z(ZL(x)));g.stroke();g.beginPath();g.arc(X(0),Z(4.6),14*S,.66,Math.PI);g.stroke();g.fillStyle='#8a3a26';g.fillRect(X(-7.3),Z(-3.6),14.6*S,7.2*S);g.fillStyle='#b4a688';g.fillRect(X(-2.5),Z(8),5*S,36*S)}}};

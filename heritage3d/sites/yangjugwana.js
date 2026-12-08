@@ -33,12 +33,12 @@ export function buildYangjugwana(opts={}){const mini=!!opts.mini;const G=new THR
  if(!mini){try{plantBroad(G,[[12,0,36,1.5,3.6,0x6e8a3a],[-27,0,30,1.1,2.4,0xc8842a],[27,0,-10,1.1,2.4,0x7a9a44]],{solids})}catch(e){}}
  ringHills(G,{cx:0,cz:-6,ax:120,az:112,rise:.45,hmax:42,dir:{x:0,z:-1},dirAmp:1.4,seed:1506,trees:2400,treeCols:[0x3a5428,0x435c2c,0x4d6232],lo:0x6a7a3c,block:true,solids});
  const sp=(x,z,rr,t,h)=>spots.push({x,y:0,z,r:rr,t,h});
- sp(3.4,44,3.2,'양주 관아지','조선 때 오랫동안 양주목 고을 관아가 있던 자리예요(경기도 기념물). 별산대 놀이마당과 같은 유양동에 있어요. 간추려 지었어요.');
+ sp(3.4,44,3.2,'양주 관아지','조선 때 양주 고을 관아가 있던 자리예요.');
  sp(-9.8,36,2.4,'선정비','고을을 잘 다스린 원님을 기려 백성들이 세운 비석들이에요.');
- sp(3.6,29,2.4,'외삼문','관아로 들어가는 바깥 대문이에요. 가운데 칸은 원님이, 양쪽 칸은 아전과 백성이 드나들었다고 해요.');
- sp(3.4,DZ+9.6,2.8,'매학당','고을 원님이 일을 보고 백성의 다툼(송사)을 듣던 동헌이에요. 원님이 되어 슬기로운 판결을 내려 봐요!');
+ sp(3.6,29,2.4,'외삼문','관아로 들어가는 바깥 대문이에요.');
+ sp(3.4,DZ+9.6,2.8,'매학당','고을 원님이 일을 보고 백성의 다툼(송사)을 듣던 동헌이에요.');
  sp(9.8,-25,2.2,'내아','원님 가족이 살던 안채예요.');
- sp(-6,52,2.4,'발굴 탐지 자리','관아 앞 흙 속에 옛 물건이 묻혀 있어요. 무이 탐지기로 찾아 봐요.');
+ sp(-6,52,2.4,'발굴 탐지 자리','관아 앞 흙 속에 옛 물건이 묻혀 있어요.');
  /* 원님 송사 판결(12/08): 옛이야기 갈래의 다툼 셋. 고를 거리 셋 중 슬기로운 판결 하나 */
  const CASES=[
   {t:'엽전 꾸러미',s:'기름 장수와 떡 장수가 엽전 한 꾸러미를 두고 서로 제 돈이라고 우겨요.',o:['반씩 나눠 준다','엽전을 물그릇에 담가 본다','먼저 온 사람에게 준다'],a:1,w:'물 위에 기름이 동동 떴어요. 기름 묻은 손으로 늘 만지던 기름 장수의 돈이에요.'},
@@ -61,8 +61,8 @@ export function buildYangjugwana(opts={}){const mini=!!opts.mini;const G=new THR
  window.__YJDIG=()=>{window.__DETECT&&window.__DETECT({key:'yangjugwana_dig',title:'양주 관아지 발굴 탐지',emoji:'⛏️',bg:'#2a2218',count:4,TL:150,cand:[[-6,52],[8,52],[-24,40],[24,40],[-30,10],[30,10],[-16,60],[16,60]],items:ITEMS,intro:'관아 앞 흙 속에 옛 물건이 묻혀 있대요. 탐지기로 네 가지를 찾아 봐요!',okText:'양주목은 지금의 서울 북쪽과 의정부·동두천 일대까지 아우르던 큰 고을이었어요.'})};
  const NL=[];if(!mini){for(const[x,y,z]of[[0,3,DZ+5],[0,2.8,ZF+2]]){const L=new THREE.PointLight(0xffc080,0,18,1.5);L.position.set(x,y,z);G.add(L);NL.push(L)}}
  let nk=0;const tick=(P,dt)=>{const n=!!(window.__WX&&window.__WX.night);nk+=((n?1:0)-nk)*Math.min(1,(dt||.016)*2);for(const L of NL)L.intensity=nk*7};
- const meta={quest:{t:'양주 관아 둘러보기',d:'선정비를 지나 외삼문으로 들어가, 동헌 매학당 앞에서 원님이 되어 송사를 판결해 보세요.',steps:[['양주 관아지','양주 관아지'],['선정비','선정비'],['외삼문','외삼문'],['매학당','매학당'],['내아','내아']]},
-  title:'양주 관아지',hint:'조선 양주목 관아를 공개 사진으로 간추려 지었어요. 매학당 앞에서 원님 송사 판결을 해 봐요.',
+ const meta={quest:{t:'양주 관아 둘러보기',d:'외삼문을 지나 매학당까지.',steps:[['양주 관아지','양주 관아지'],['선정비','선정비'],['외삼문','외삼문'],['매학당','매학당'],['내아','내아']]},
+  title:'양주 관아지',hint:'매학당 앞에서 원님 판결을 해 봐요.',
   ibl:true,env:{plaza:null,beds:false,trees:false,treeAvoid:()=>true,noHills:true,sign:{x:-4.4,z:46,lines:['양주 관아지','조선 양주목 고을 관아','동헌 매학당 · 내아 · 삼문','간추려 지음']}},
   npc:[['science',[[-3,48],[-1,48],[-1,52],[-3,52]]]],bounds:[-100,100,-90,70],level:P=>P.z>ZF?'관아 문 밖':'양주 관아',camCap:()=>Infinity,fillAvoid:(x,z)=>x>X0-8&&x<X1+8&&z>ZB-8&&z<ZF+30,tick,
   mini:{S:1.4,ox:0,oz:4,draw(g,X,Z,S){g.fillStyle='#86a050';g.fillRect(0,0,300,300);g.fillStyle='#c8b896';g.fillRect(X(X0),Z(ZB),44*S,56*S);g.fillStyle='#b8a888';g.fillRect(X(-2.5),Z(ZF),5*S,30*S);g.fillStyle='#5a5650';g.fillRect(X(X0),Z(ZF)-1,44*S,2);g.fillRect(X(X0),Z(ZI)-1,44*S,2);g.fillRect(X(X0)-1,Z(ZB),2,56*S);g.fillRect(X(X1)-1,Z(ZB),2,56*S);g.fillRect(X(X0),Z(ZB)-1,44*S,2);g.fillStyle='#7a4a2a';for(const[x,z,w,d]of[[0,DZ,16,8.4],[13,-25,5.4,10],[-14,-6,4.6,12],[0,ZF,9.2,3.6],[0,ZI,7.2,3]])g.fillRect(X(x-w/2),Z(z-d/2),w*S,d*S)}}};

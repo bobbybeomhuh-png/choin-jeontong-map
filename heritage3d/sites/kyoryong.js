@@ -51,13 +51,13 @@ export function buildKyoryong(opts={}){const mini=!!opts.mini;const G=new THREE.
  if(!mini){const BL=[];for(const[x,z]of[[-15,30],[15,28],[-16,-4],[17,2],[-20,-48],[21,-30],[-14,48],[14,56]]){BL.push([x,H(x,z),z,1.1,2.4,[0xc8642a,0xd89a3a,0x6e8a3a][BL.length%3]])}try{plantBroad(G,BL,{solids})}catch(e){}}
  ringHills(G,{cx:0,cz:-10,ax:124,az:114,rise:.5,hmax:48,dir:{x:0,z:-1},dirAmp:1.3,seed:1593,trees:2600,treeCols:[0x3a5428,0x435c2c,0x4d6232],lo:0x6a7a3c,block:true,solids});
  /* 안내 */const sp=(x,z,rr,t,h)=>spots.push({x,y:H(x,z),z,r:rr,t,h});
- sp(-3.4,50,3.2,'교룡산성','남원 교룡산을 두른 돌 산성이에요(사적). 둘레가 3km쯤이고, 백제 때 처음 쌓았다고 전해요. 임진왜란 때 승병장 처영이 고쳐 쌓았대요. 간추려 지었어요.');
- sp(3.2,WZ+5,2.6,'홍예문','무지개처럼 둥글게 돌을 짜 맞춘 성문이에요. 위의 문루는 없어지고 홍예만 남았어요. 성돌을 직접 쌓아 봐요!');
+ sp(-3.4,50,3.2,'교룡산성','남원 교룡산을 두른 돌 산성이에요.');
+ sp(3.2,WZ+5,2.6,'홍예문','무지개처럼 둥글게 돌을 짜 맞춘 성문이에요.');
  sp(6.4,40,2.4,'동학농민군 주둔지','1894년 동학농민군 김개남 장군이 군사를 이끌고 이 산성에 머물렀어요.');
- sp(-9,8.6,2.2,'우물','성 안에 우물이 아흔아홉 개나 있었다는 이야기가 전해요. 오래 버티는 산성엔 물이 가장 중요했어요.');
- sp(3.4,-17,2.6,'선국사','산성 안에 있어 「산성절」이라고도 불러요. 신라 때 처음 세웠다고 전해요. 전쟁 때는 스님들이 성을 지켰어요.');
- sp(3.6,-36.4,2.4,'대웅전','선국사 대웅전이에요. 성을 지키던 승병들이 이곳에 머물렀다고 해요.');
- sp(-6,62,2.4,'발굴 탐지 자리','성문 밖 길가 흙 속에 옛 병사와 스님들의 물건이 묻혀 있어요. 무이 탐지기로 찾아 봐요.');
+ sp(-9,8.6,2.2,'우물','성 안에 우물이 아흔아홉 개나 있었다는 이야기가 전해요.');
+ sp(3.4,-17,2.6,'선국사','산성 안에 있어 「산성절」이라고도 불러요.');
+ sp(3.6,-36.4,2.4,'대웅전','선국사 대웅전이에요.');
+ sp(-6,62,2.4,'발굴 탐지 자리','성문 밖 길가 흙 속에 옛 병사와 스님들의 물건이 묻혀 있어요.');
  /* 성돌 쌓기(12/08): 좌우로 오가는 성돌을 눌러 떨어뜨림. 아래 돌과 겹치는 만큼만 남고 삐져나온 쪽은 잘려 떨어짐. 열 켜를 쌓으면 끝. 딱 맞추면 소리 */
  window.__KRSTACK=()=>{if(document.getElementById('krP'))return;const ctx=window.__H3.ctx();
   const cv=document.createElement('canvas');cv.id='krC';cv.style.cssText='position:fixed;inset:0;z-index:55;width:100%;height:100%;touch-action:none';document.body.appendChild(cv);const q=cv.getContext('2d');cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;
@@ -91,8 +91,8 @@ export function buildKyoryong(opts={}){const mini=!!opts.mini;const G=new THREE.
  window.__KRDIG=()=>{window.__DETECT&&window.__DETECT({key:'kyoryong_dig',title:'교룡산성 발굴 탐지',emoji:'⛏️',bg:'#26241e',count:4,TL:150,cand:[[-6,62],[6,58],[-8,44],[8,30],[-6,4],[6,-8],[-8,-14],[8,8]],items:ITEMS,intro:'교룡산성 길가 흙 속에 옛 병사와 스님들의 물건이 묻혀 있대요. 탐지기로 네 가지를 찾아 봐요!',okText:'교룡산성은 임진왜란과 동학농민운동 때 사람들이 기대어 싸운 산성이에요.'})};
  /* 밤: 대웅전·보제루 불빛 */const NL=[];if(!mini){for(const[x,y,z]of[[0,TY+3,-37.5],[0,TY+2.6,-25],[0,3,WZ+3]]){const L=new THREE.PointLight(0xffc080,0,18,1.5);L.position.set(x,y,z);G.add(L);NL.push(L)}}
  let nk=0;const tick=(P,dt)=>{const n=!!(window.__WX&&window.__WX.night);nk+=((n?1:0)-nk)*Math.min(1,(dt||.016)*2);for(const L of NL)L.intensity=nk*7};
- const meta={quest:{t:'교룡산성 오르기',d:'돌길을 따라 홍예문을 지나 성 안 우물을 보고, 선국사 보제루 아래로 올라 대웅전까지 가 보세요.',steps:[['교룡산성','교룡산성'],['홍예문','홍예문'],['우물','우물'],['선국사','선국사'],['대웅전','대웅전']]},
-  title:'남원 교룡산성',hint:'교룡산성을 공개 사진·수치로 간추려 지었어요. 홍예문 앞에서 성돌 쌓기를 해 봐요.',
+ const meta={quest:{t:'교룡산성 오르기',d:'홍예문을 지나 대웅전까지.',steps:[['교룡산성','교룡산성'],['홍예문','홍예문'],['우물','우물'],['선국사','선국사'],['대웅전','대웅전']]},
+  title:'남원 교룡산성',hint:'홍예문 앞에서 성돌 쌓기를 해 봐요.',
   ibl:true,env:{plaza:null,beds:false,trees:false,treeAvoid:()=>true,noHills:true,groundY:-3,sign:{x:-4.6,z:58,lines:['남원 교룡산성','사적 · 교룡산 돌 산성','홍예문 · 선국사 · 우물','간추려 지음']}},
   npc:[['carpenter',[[-3,56],[-1,56],[-1,60],[-3,60]]]],bounds:[-110,110,-95,72],level:P=>P.z>WZ?'교룡산성 문 밖':P.z<-20?'선국사':'교룡산성 안',camCap:()=>Infinity,
   baseAt:(x,z)=>{if(Math.abs(x)<2&&z<-19&&z>-22.4)return TY*Math.min(1,(-19-z)/3.2);return H(x,z)},fillAvoid:(x,z)=>Math.abs(x)<26&&z>-58&&z<74,tick,
