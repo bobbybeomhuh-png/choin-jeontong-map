@@ -59,7 +59,7 @@ export function buildDonghae(opts={}){const mini=!!opts.mini;const G=new THREE.G
  window.__DHDIG=()=>{window.__DETECT&&window.__DETECT({key:'donghae_dig',title:'동해 발굴 탐지',emoji:'⛏️',bg:'#2a1e1a',count:4,TL:150,cand:[[-60,40],[-20,30],[0,50],[10,20],[-70,-40],[-10,-20],[-30,50],[5,-55]],items:ITEMS,intro:'땅속에 옛 흔적이 묻혀 있대요. 탐지기로 네 가지를 찾아 봐요!',okText:'동해는 바다 일출과 계곡의 고장이에요.'})};
  const meta={quest:{t:'동해 둘러보기',d:'촛대바위와 해암정, 무릉계곡을 둘러보세요.',steps:[['촛대바위','추암 촛대바위'],['해암정','해암정'],['무릉반석','무릉계곡 무릉반석']]},
   title:'동해 추암 촛대바위·무릉계곡',hint:'촛대바위·해암정·무릉계곡·삼화사를 공개 사진으로 간추려 지었어요. 바닷가를 옮겨 다니며 해가 바위 끝에 걸릴 때 찍어 봐요.',
-  ibl:true,env:{plaza:null,beds:false,trees:false,treeAvoid:()=>true,noHills:true,sign:{x:-4,z:16,lines:['동해','추암 촛대바위 일출','무릉계곡 · 삼화사','간추려 지음']}},
+  ibl:true,env:{noRidge:true/* 12/08 열린 바다 수평선(바다 위 먼 산 끔) */,plaza:null,beds:false,trees:false,treeAvoid:()=>true,noHills:true,sign:{x:-4,z:16,lines:['동해','추암 촛대바위 일출','무릉계곡 · 삼화사','간추려 지음']}},
   npc:[['science',[[-8,12],[4,12],[4,22],[-8,22]]]],bounds:[-90,29,-90,90],level:()=>'동해',camCap:()=>Infinity,
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.2,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#8a9a5a';g.fillRect(0,0,300,300);g.fillStyle='#e8dcc0';g.fillRect(X(20),0,10*S,300);g.fillStyle='#2a6a9a';g.fillRect(X(30),0,300,300);g.fillStyle='#d8d0c0';g.beginPath();g.ellipse(X(MX),Z(MZ),14*S,8.4*S,0,0,7);g.fill();g.fillStyle='#9a3a26';g.fillRect(X(HX-2.3),Z(HZ-3),4.6*S,6*S)}}};

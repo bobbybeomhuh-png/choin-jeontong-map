@@ -68,7 +68,7 @@ export function buildNaksan(opts={}){const mini=!!opts.mini;const G=new THREE.Gr
  window.__NSDIG=()=>{window.__DETECT&&window.__DETECT({key:'naksan_dig',title:'낙산사 발굴 탐지',emoji:'⛏️',bg:'#1e2428',count:4,TL:150,cand:[[-60,30],[-70,-10],[-20,30],[-20,-40],[-64,-36],[-80,20],[-16,44],[-36,-44]],items:ITEMS,intro:'낙산사 땅속에 옛 절의 흔적이 묻혀 있대요. 탐지기로 네 가지를 찾아 봐요!',okText:'낙산사는 신라부터 이어 온 절이라 여러 시대 유물이 함께 나와요.'})};
  const meta={quest:{t:'낙산사 둘러보기',d:'동해 바닷가 절을 둘러보세요.',steps:[['낙산사','낙산사'],['의상대','의상대'],['홍련암','홍련암'],['석탑','칠층석탑']]},
   title:'양양 낙산사',hint:'동해 바닷가 벼랑 위 낙산사를 공개 수치로 간추려 지었어요. 의상대에서 해돋이를 찍고, 바위 턱의 홍련암도 보러 가요.',
-  ibl:true,env:{plaza:null,beds:false,trees:false,treeAvoid:()=>true,noHills:true,sign:{x:-30,z:18,lines:['양양 낙산사','의상대 · 홍련암','칠층석탑 · 원통보전','간추려 지음']}},
+  ibl:true,env:{noRidge:true/* 12/08 열린 바다 수평선(바다 위 먼 산 끔) */,plaza:null,beds:false,trees:false,treeAvoid:()=>true,noHills:true,sign:{x:-30,z:18,lines:['양양 낙산사','의상대 · 홍련암','칠층석탑 · 원통보전','간추려 지음']}},
   npc:[['science',[[-36,12],[-28,12],[-28,22],[-36,22]]]],bounds:[-120,2,-100,100],level:()=>'낙산사',camCap:()=>Infinity,baseAt:(x,z)=>H(x,z),
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.2,ox:-40,oz:0,draw(g,X,Z,S){g.fillStyle='#5f8a3a';g.fillRect(0,0,300,300);g.fillStyle='#2f6a8a';g.fillRect(X(3),0,300,300);g.fillStyle='#7a7468';g.fillRect(X(-4),0,7*S,300);g.fillStyle='#9a3a26';g.fillRect(X(-49),Z(7.5),10*S,15*S);g.beginPath();g.arc(X(UX),Z(UZ),3*S,0,7);g.fill();g.fillRect(X(HX-2.6),Z(HZ+3.3),5.2*S,6.6*S)}}};
