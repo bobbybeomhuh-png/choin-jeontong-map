@@ -7,12 +7,20 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
 import {tex,mulb} from './sungnyemun.js';
 import {buildHall} from './hallkit.js';
+import {fastGround} from './ridgekit.js';
 export function buildMalisan(opts={}){const mini=!!opts.mini;const G=new THREE.Group();const solids=[],cam=[],spots=[];const r=mulb(2023);
  const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.92},o));
- /* 땅: 남북(z)으로 뻗은 능선(x≈0), 높이 8m */const ss=t=>t<=0?0:t>=1?1:t*t*(3-2*t);const H=(x,z)=>8*ss(1-Math.abs(x)/26)*ss((90-Math.abs(z))/30);
+ /* 땅(12/08 고침): 남북(z)으로 뻗은 능선(x≈0), 꼭대기 너비 약 20m·높이 8m. 봉분은 땅 높이에 녹여 실제처럼 지름 14~22m·높이 3~5m 둥근 무덤이 능선 위에 줄지어 있음(옛 판은 땅과 같은 초록 반구라 안 보였음) */
+ const ss=t=>t<=0?0:t>=1?1:t*t*(3-2*t);const base=(x,z)=>8*ss((30-Math.abs(x))/20)*ss((90-Math.abs(z))/30);
+ const MOUNDS=[];for(let k=0;k<8;k++){const z=-63+k*18+(r()-.5)*3,x=-3+(r()-.5)*3;const R=7+r()*4,h=3+r()*2;MOUNDS.push([x,z,R,h])}
+ const bump=(x,z)=>{let b=0;for(const[mx,mz,R,h]of MOUNDS){const d2=((x-mx)**2+(z-mz)**2)/(R*R);if(d2<1)b=Math.max(b,h*Math.pow(1-d2,.75))}return b};
+ const H=(x,z)=>base(x,z)+bump(x,z);const PX=9;
  {const GT=tex(256,256,(q,w,h)=>{q.fillStyle='#fff';q.fillRect(0,0,w,h);for(let i=0;i<3000;i++){const v=200+(r()*55|0);q.fillStyle=`rgb(${v},${v},${v})`;q.fillRect(r()*w,r()*h,2,2)}},[60,60]);
-  const g=new THREE.PlaneGeometry(220,220,110,110);g.rotateX(-Math.PI/2);const p=g.attributes.position;for(let k=0;k<p.count;k++)p.setY(k,H(p.getX(k),p.getZ(k)));g.computeVertexNormals();const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:GT,color:0x7aa04a,roughness:1}));m.receiveShadow=true;G.add(m)}
- /* 능선 위 큰 봉분 줄 */const MOUNDS=[];{const gm=M(0x6a9a3a,{roughness:1});for(let k=0;k<9;k++){const z=-64+k*16+(r()-.5)*3,x=(r()-.5)*3;const R=4.5+r()*3.5,h=(1.6+r()*1.4);const mo=new THREE.Mesh(new THREE.SphereGeometry(R,24,10,0,Math.PI*2,0,Math.PI/2),gm);mo.scale.y=h/R*1.6;mo.position.set(x,H(x,z)-.2,z);mo.receiveShadow=true;G.add(mo);MOUNDS.push([x,z,R]);solids.push({cx:x,cz:z,r:R*.85,y0:-2,y1:H(x,z)+h*1.6})}}
+  const g=new THREE.PlaneGeometry(220,220,200,200);g.rotateX(-Math.PI/2);const p=g.attributes.position;const col=[],c=new THREE.Color();
+  for(let k=0;k<p.count;k++){const x=p.getX(k),z=p.getZ(k);const bb=bump(x,z);p.setY(k,base(x,z)+bb);const pw=Math.abs(x-PX-Math.sin(z*.05)*1.2);
+   if(bb>.04)c.set('#6b7640').offsetHSL(0,0,(r()-.5)*.02);else if(pw<1.3&&Math.abs(z)<84)c.set('#b49a6e');else if(pw<2)c.set('#8a8a52');else c.set('#61793a').offsetHSL(0,0,(r()-.5)*.03);col.push(c.r,c.g,c.b)}
+  g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.computeVertexNormals();const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:GT,vertexColors:true,roughness:1}));m.receiveShadow=true;G.add(m);if(!mini)fastGround(m,H,[110,110])}
+ /* 봉분 둘레 막기(무덤 위는 못 올라감) */for(const[x,z,R,h]of MOUNDS)solids.push({cx:x,cz:z,r:R*.8,y0:-2,y1:H(x,z)+1});
  /* 13호분 앞 덮개돌(별자리 홈) 전시 */const CX=12,CZ=-4;const capY=H(CX,CZ);{const cs=new THREE.Mesh(new THREE.BoxGeometry(3.4,.5,2),M(0x8a8070,{flatShading:true}));cs.position.set(CX,capY+.5,CZ);G.add(cs);const dots=new THREE.InstancedMesh(new THREE.CylinderGeometry(.04,.04,.02,8),M(0x2a2620),60);const o=new THREE.Object3D();for(let k=0;k<60;k++){o.position.set(CX+(r()-.5)*3,capY+.76,CZ+(r()-.5)*1.7);o.updateMatrix();dots.setMatrixAt(k,o.matrix)}G.add(dots);solids.push({x0:CX-1.8,x1:CX+1.8,y0:0,y1:capY+1,z0:CZ-1.1,z1:CZ+1.1})}
  /* 말갖춤 전시대(말머리가리개 실측) */const EX=-14,EZ=10;const ey=H(EX,EZ);{const ped=new THREE.Mesh(new THREE.BoxGeometry(1.4,1,1.2),M(0xe8e0d0));ped.position.set(EX,ey+.5,EZ);G.add(ped);const glass=new THREE.Mesh(new THREE.BoxGeometry(1.3,.9,1.1),new THREE.MeshStandardMaterial({color:0xd8f0f8,transparent:true,opacity:.18,roughness:.05}));glass.position.set(EX,ey+1.45,EZ);G.add(glass);solids.push({x0:EX-.8,x1:EX+.8,y0:0,y1:ey+2,z0:EZ-.7,z1:EZ+.7});
   if(!mini){const L=new GLTFLoader();const dr=new DRACOLoader();dr.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/');L.setDRACOLoader(dr);L.load(new URL('../models/malisan/headgear.glb',import.meta.url).href,m=>{const o=m.scene;o.traverse(e=>{if(e.isMesh){e.castShadow=true;if(e.material){e.material.transparent=false;e.material.alphaTest=0}}});const b=new THREE.Box3().setFromObject(o);const c=b.getCenter(new THREE.Vector3());const w=new THREE.Group();o.position.set(-c.x,-b.min.y,-c.z);w.add(o);w.position.set(EX,ey+1.02,EZ);w.rotation.y=Math.PI/2;w.userData.noBatch=true;G.add(w)},undefined,()=>{})}}
@@ -62,8 +70,8 @@ export function buildMalisan(opts={}){const mini=!!opts.mini;const G=new THREE.G
  window.__MLDIG=()=>{window.__DETECT&&window.__DETECT({key:'malisan_dig',title:'아라가야 발굴 탐지',emoji:'⛏️',bg:'#1a1e2a',count:4,TL:150,cand:[[30,40],[40,0],[-40,20],[30,-40],[-40,-50],[44,30],[-46,40],[24,60]],items:ITEMS,intro:'함안 땅속에 아라가야 사람들의 흔적이 묻혀 있대요. 탐지기로 네 가지를 찾아 봐요!',okText:'아라가야는 쇠와 말을 잘 다룬 강한 가야 나라였어요.'})};
  const meta={quest:{t:'말이산 둘러보기',d:'능선의 고분과 덮개돌, 말갖춤을 둘러보세요.',steps:[['고분군','말이산 고분군'],['덮개돌','13호분 덮개돌'],['말갖춤','말머리가리개'],['왕궁','아라가야 왕궁 터']]},
   title:'함안 말이산 고분군',hint:'세계유산 가야고분군 말이산을 간추려 지었고, 말머리가리개는 공개 실측(CC BY)이에요. 덮개돌 홈을 이어 별자리를 찾아 봐요. 밤엔 별이 떠요.',
-  ibl:true,env:{plaza:null,beds:false,trees:false,treeAvoid:()=>true,noHills:false,sign:{x:24,z:34,lines:['함안 말이산 고분군','세계유산 가야고분군','덮개돌 별자리 · 말갑옷','간추려 지음 · 실측 1점']}},
-  npc:[['science',[[20,30],[28,30],[28,38],[20,38]]]],bounds:[-90,90,-90,90],level:()=>'함안',camCap:()=>Infinity,baseAt:(x,z)=>H(x,z),
+  ibl:true,env:{plaza:null,beds:false,trees:false,treeAvoid:()=>true,noHills:false,sign:{x:PX+4.5,z:67,lines:['함안 말이산 고분군','세계유산 가야고분군','덮개돌 별자리 · 말갑옷','간추려 지음 · 실측 1점']}},
+  npc:[['science',[[PX+2,62],[PX+5,62],[PX+5,70],[PX+2,70]]]],bounds:[-90,90,-90,90],level:()=>'함안',camCap:()=>Infinity,baseAt:(x,z)=>H(x,z),fillAvoid:(x,z)=>Math.abs(x)<22&&Math.abs(z)<86,
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
-  mini:{S:1.3,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#7aa04a';g.fillRect(0,0,300,300);g.fillStyle='#5a8a30';g.fillRect(X(-14),0,28*S,300);g.fillStyle='#4a7a2a';for(const[x,z,R]of MOUNDS){g.beginPath();g.arc(X(x),Z(z),R*S,0,7);g.fill()}g.fillStyle='#8a8070';g.fillRect(X(CX-1.7),Z(CZ-1),3.4*S,2*S)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:26,z:36,yaw:Math.PI*1.2},size:{}},meta)}
+  mini:{S:1.3,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#7aa04a';g.fillRect(0,0,300,300);g.fillStyle='#5a8a30';g.fillRect(X(-14),0,28*S,300);g.fillStyle='#b49a6e';g.fillRect(X(PX-1),0,2*S,300);g.fillStyle='#4a7a2a';for(const[x,z,R]of MOUNDS){g.beginPath();g.arc(X(x),Z(z),R*S,0,7);g.fill()}g.fillStyle='#8a8070';g.fillRect(X(CX-1.7),Z(CZ-1),3.4*S,2*S)}}};
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:PX,z:71,yaw:Math.PI},size:{}},meta)}
