@@ -4,6 +4,7 @@
    놀이: 그랭이질(울퉁불퉁한 덤벙 주춧돌 위에 기둥을 세우려 기둥 밑을 쪽쪽 깎아 틈 없이 앉히기. 닿아 있는 쪽을 깎아야 기둥이 내려앉음, 크게 보기 놀이판, 새 방식), 발굴 탐지, 밤 등. */
 import * as THREE from 'three';
 import {lumpyHill} from './treekit.js';
+import {ringHills} from './ridgekit.js';
 import {curvedRoof,buildHall} from './hallkit.js';
 import {tex,mulb,materials} from './sungnyemun.js';
 export function buildByeongsan(opts={}){const mini=!!opts.mini;const G=new THREE.Group();const solids=[],cam=[],spots=[];const r=mulb(1572);
@@ -74,4 +75,5 @@ export function buildByeongsan(opts={}){const mini=!!opts.mini;const G=new THREE
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:2.2,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#86a04c';g.fillRect(0,0,300,300);g.fillStyle='#4a7a8a';g.fillRect(0,Z(47),300,300);g.fillStyle='#b8a080';g.fillRect(X(-24),Z(20),48*S,1.5*S);g.fillStyle='#8a6a4a';g.fillRect(X(-10.5),Z(6),21*S,6*S)}}};
  /* 11/29 실제 대조: 서원은 단청 없는 백골집 — 만대루 등 처마 밑 단청 서까래(초록·파랑)를 맨 나무로 */{const MT=materials();const T=tex(128,128,(q,w,h)=>{q.fillStyle='#6a5038';q.fillRect(0,0,w,h);for(let x=0;x<w;x+=16){q.fillStyle='#8a6a48';q.fillRect(x,0,10,h);q.fillStyle='rgba(40,28,18,.35)';q.fillRect(x+9,0,2,h);q.fillStyle='#9a7a55';q.fillRect(x,h-18,10,10)}});const rp=new THREE.MeshStandardMaterial({map:T,roughness:.85,side:THREE.DoubleSide,emissive:0x5a4030,emissiveMap:T,emissiveIntensity:.25});const wd=new THREE.MeshStandardMaterial({color:0x7a5638,roughness:.8});G.traverse(e=>{if(!e.isMesh)return;if(e.material===MT.raft)e.material=rp;else if(e.material===MT.dan2||e.material===MT.dan||e.material===MT.bracket)e.material=wd})}
+ /* 12/08 실제 대조: 서원 뒤가 끝없는 평지+네모 나무 띠 → 실제처럼 뒤(북)에 솔숲 화산이 감싸고 좌우로 낮게 흘러내림(강 쪽은 비움) */ringHills(G,{cx:0,cz:-4,ax:112,az:84,rise:.5,hmax:42,dir:{x:0,z:-1},dirAmp:2.2,seed:1572,trees:4200,treeCols:[0x34502a,0x3c5a2e,0x456232],lo:0x6a7a3c,block:true,solids});
  return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:36,yaw:Math.PI},size:{}},meta)}
