@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import {tex,mulb} from './sungnyemun.js';
 import {placeHanok} from './hanokkit.js';
 import {plantBroad} from './treekit.js';
+import {ringHills} from './ridgekit.js';
 export function buildYangdong(opts={}){const mini=!!opts.mini;const G=new THREE.Group();const solids=[],cam=[],spots=[];const r=mulb(2010);
  const TOUCH=opts.touch!=null?!!opts.touch:matchMedia('(pointer:coarse)').matches;
  const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.92},o));
@@ -61,4 +62,5 @@ export function buildYangdong(opts={}){const mini=!!opts.mini;const G=new THREE.
   npc:[['science',[[16,22],[24,22],[24,30],[16,30]]]],bounds:[-90,90,-80,90],level:()=>'경주',camCap:()=>Infinity,baseAt:(x,z)=>H(x,z),
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.2,ox:0,oz:-10,draw(g,X,Z,S){g.fillStyle='#8a9a4a';g.fillRect(0,0,300,300);g.strokeStyle='#5f8a3a';g.lineWidth=14*S;for(const[x0,z0,x1,z1]of RID){g.beginPath();g.moveTo(X(x0),Z(z0));g.lineTo(X(x1),Z(z1));g.stroke()}g.fillStyle='#6a4a3a';for(const[k,x,z]of HOUSES)g.fillRect(X(x)-3,Z(z)-3,6,6);g.fillStyle='#a8b050';g.fillRect(0,Z(28),300,300)}}};
+ /* 12/08 실제 대조: 능선 사이 마을인데 끝없는 평지 → 뒤(북)에 설창산 솔숲이 감싸고 앞 논은 트임 */ringHills(G,{cx:0,cz:-6,ax:104,az:92,rise:.5,hmax:44,dir:{x:0,z:-1},dirAmp:2,seed:1457,trees:4200,treeCols:[0x34502a,0x3c5a2e,0x456232],lo:0x6a7a3c,block:true,solids});
  return Object.assign({group:G,solids,cam,spots,spawn:{x:20,z:30,yaw:Math.PI},size:{}},meta)}
