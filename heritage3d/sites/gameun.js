@@ -67,7 +67,7 @@ export function buildGameun(opts={}){const mini=!!opts.mini;const G=new THREE.Gr
  window.__GEDIG=()=>{window.__DETECT&&window.__DETECT({key:'gameun_dig',title:'감은사지 발굴 탐지',emoji:'⛏️',bg:'#1e2a30',count:4,TL:150,cand:[[-6,40],[6,36],[-12,30],[12,46],[-4,54],[8,60]],items:ITEMS,intro:'흙 속 옛 물건 네 가지를 찾아 봐요!',okText:'감은사는 바다의 용이 된 문무왕을 기린 절이에요.'})};
  const meta={quest:{t:'감은사지 둘러보기',d:'만파식적 자리에서 금당 터까지.',steps:[['만파식적','만파식적'],['감은사지 삼층석탑','감은사지 삼층석탑'],['금당 터','금당 터']]},
   title:'경주 감은사지',hint:'만파식적 자리에서 가락을 따라 불어 봐요.',
-  ibl:true,env:{plaza:null,beds:false,trees:false,treeAvoid:()=>true,noHills:true,groundY:-3,sign:{x:4.6,z:66,lines:['경주 감은사지','쌍둥이 삼층석탑 · 국보']}},
+  ibl:true,env:{plaza:null,beds:false,trees:false,treeAvoid:()=>true,noHills:true,noRidge:true/* 12/08 바다 위 먼 산 → 열린 동해 */,groundY:-3,sign:{x:4.6,z:66,lines:['경주 감은사지','쌍둥이 삼층석탑 · 국보']}},
   npc:[['science',[[-3,62],[-1,62],[-1,66],[-3,66]]]],bounds:[-90,90,-80,100],level:()=>'감은사지',camCap:()=>Infinity,
   baseAt:(x,z)=>{for(const[x0,x1,z0,z1,y]of PLATS)if(x>x0&&x<x1&&z>z0&&z<z1)return y;if(Math.abs(x)<2.2&&z>11.4&&z<17.4)return TY*Math.min(1,(17.4-z)/5);return H(x,z)},fillAvoid:(x,z)=>z>-48,
   mini:{S:1.3,ox:0,oz:4,draw(g,X,Z,S){g.fillStyle='#7a944a';g.fillRect(0,0,300,300);g.fillStyle='#86a04e';g.fillRect(X(-32),Z(-46),64*S,58*S);g.fillStyle='#bcab8a';g.fillRect(X(-1.6),Z(10),3.2*S,60*S);g.fillStyle='#a8a294';for(const[x,z,w,d]of[[0,6,12,6],[0,-21,22,14],[0,-38,30,12]])g.fillRect(X(x-w/2),Z(z-d/2),w*S,d*S);g.fillStyle='#6a6660';for(const[x,z]of PG){g.beginPath();g.arc(X(x),Z(z),3*S,0,7);g.fill()}}}};
