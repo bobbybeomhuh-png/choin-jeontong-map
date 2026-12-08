@@ -85,4 +85,4 @@ export function buildTaean(opts={}){const mini=!!opts.mini;const G=new THREE.Gro
   npc:[['science',[[-10,6],[-4,6],[-4,14],[-10,14]]]],bounds:[-100,BX+7,-100,100],level:()=>'태안',camCap:()=>Infinity,baseAt:(x,z)=>Math.max(barAt(x,z),x<SHORE+1.5?0:-10),
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.3,ox:-5,oz:0,draw(g,X,Z,S){g.fillStyle='#7a9a4a';g.fillRect(0,0,300,300);g.fillStyle='#e0d0a8';g.fillRect(X(-14),0,14*S,300);g.fillStyle='#3a7a8a';g.fillRect(X(SHORE),0,300,300);g.fillStyle='#8a6a48';g.fillRect(X(SHORE),Z(BZ)-2,(BX-6)*S,4);g.fillStyle='#6a6e74';g.fillRect(X(BX-7),Z(BZ-4.5),14*S,9*S);g.fillStyle='#b8b0a0';g.fillRect(X(EX-7),Z(EZ-3.5),14*S,7*S)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:-8,z:10,yaw:-Math.PI/2},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:-8,z:10,yaw:1.74},size:{}},meta)}

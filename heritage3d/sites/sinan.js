@@ -69,4 +69,4 @@ export function buildSinan(opts={}){const mini=!!opts.mini;const G=new THREE.Gro
   npc:[['science',[[-8,12],[4,12],[4,22],[-8,22]]]],bounds:[-75,90,-90,90],level:()=>'신안',camCap:()=>Infinity,
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.2,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#9aa060';g.fillRect(0,0,300,300);g.fillStyle='#6a5a48';g.fillRect(0,0,X(-60),300);g.fillStyle='#3a7a9a';g.fillRect(0,0,X(-100),300);g.fillStyle='#4a8ab0';pondPos.forEach(([x,z])=>g.fillRect(X(x-PW/2),Z(z-PD/2),PW*S,PD*S));g.fillStyle='#3a322a';g.fillRect(X(WX-9),Z(-33.5),18*S,23*S);g.fillStyle='#6a4a30';g.fillRect(X(SX-17),Z(SZ-3),34*S,6*S)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:20,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:20,yaw:0},size:{}},meta)}
