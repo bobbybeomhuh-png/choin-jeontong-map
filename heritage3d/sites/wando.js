@@ -63,4 +63,4 @@ export function buildWando(opts={}){const mini=!!opts.mini;const G=new THREE.Gro
   npc:[['science',[[-34,8],[-26,8],[-26,16],[-34,16]]]],bounds:[-100,IX+IR,-90,90],level:()=>'완도',camCap:()=>Infinity,baseAt:(x,z)=>Math.max(0,H(x,z)),
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.1,ox:-10,oz:0,draw(g,X,Z,S){g.fillStyle='#3a7a8a';g.fillRect(0,0,300,300);g.fillStyle='#6a9a3a';g.fillRect(0,0,X(-20),300);g.beginPath();g.arc(X(IX),Z(IZ),IR*S,0,7);g.fill();g.fillStyle='#8a7a5a';g.fillRect(X(-20),Z(-3),(IX-IR+20)*S,6*S)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:-30,z:14,yaw:-Math.PI/2},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:-30,z:14,yaw:1.75},size:{}},meta)}

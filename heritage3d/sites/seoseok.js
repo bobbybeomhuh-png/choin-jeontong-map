@@ -5,7 +5,7 @@ const SRC='(3D: lacomi1975, Sketchfab, CC BY 4.0)';
 export function buildSeoseok(opts={}){const R=photoSite('seoseok',opts,{h0:1,groundY:-.5,groundColor:0x3a5a58,
  title:'영양 서석지',hint:'사진 측량한 서석지 정원을 실제 크기로 놓았어요. 연못 둘레를 돌며 이름 붙은 돌을 찾아 봐요. '+SRC,
  quest:{t:'서석지 둘러보기',d:'조선 선비의 연못 정원을 실측 그대로 둘러보세요.',steps:[['서석지','서석지'],['경정','경정']]},
- spawn:{x:-20,z:-20,yaw:Math.PI},bounds:[-27,27,-29,29],level:'서석지',env:{fog:[80,360],sign:{x:-22,z:-16,y:0,lines:['영양 서석지','국가민속문화유산','조선 선비 정원(1613)','실측 3D · 실제 크기']}},
+ spawn:{x:-20,z:-20,yaw:.56},bounds:[-27,27,-29,29],level:'서석지',env:{fog:[80,360],sign:{x:-22,z:-16,y:0,lines:['영양 서석지','국가민속문화유산','조선 선비 정원(1613)','실측 3D · 실제 크기']}},
  npc:[['carpenter',[[-24,-22],[-16,-22],[-16,-18],[-24,-18]]]],
  build({G,spots,hAt,THREE}){
   spots.push({x:-6,y:0,z:6,r:6,t:'서석지',h:'경북 영양의 조선 선비 정원이에요. 정영방이 연못을 파니 땅속에서 상서로운 돌(서석)이 많이 나와, 돌마다 선유석·옥성대·통진교 같은 이름을 붙였어요. 실측 그대로 실제 크기예요. '+SRC});
