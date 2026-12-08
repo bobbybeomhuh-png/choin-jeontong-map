@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import {curvedRoof,buildHall} from './hallkit.js';
 import {yardMat} from './yardkit.js';
 import {tex,mulb} from './sungnyemun.js';
+import {ringHills} from './ridgekit.js';
 export function buildMuryang(opts={}){const mini=!!opts.mini;const G=new THREE.Group();const solids=[],cam=[],spots=[];const r=mulb(1493);
  const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.9},o));
  const sp=(x,z,rr,t,h)=>spots.push({x,y:0,z,r:rr,t,h});
@@ -78,4 +79,5 @@ export function buildMuryang(opts={}){const mini=!!opts.mini;const G=new THREE.G
   npc:[['science',[[-6,50],[6,50],[6,56],[-6,56]]]],bounds:[-44,44,-34,60],level:()=>'부여 무량사',camCap:()=>Infinity,
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:2.4,ox:0,oz:10,draw(g,X,Z,S){g.fillStyle='#7c984a';g.fillRect(0,0,300,300)}}};
+ /* 12/08 실제 대조: 만수산 골짜기 절인데 끝없는 평지 → 세 면을 솔숲 산이 감싸고 앞(남)만 낮게 트임 */ringHills(G,{cx:0,cz:6,ax:76,az:78,rise:.55,hmax:52,dir:{x:0,z:-1},dirAmp:1.8,seed:1606,trees:4200,treeCols:[0x34502a,0x3c5a2e,0x456232],lo:0x6a7a3c,block:true,solids});
  return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:54,yaw:Math.PI},size:{}},meta)}
