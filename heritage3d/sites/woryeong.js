@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import {tex,mulb} from './sungnyemun.js';
 import {buildHall} from './hallkit.js';
 import {plantBroad,tamePineRoots} from './treekit.js';
-import {ringHills} from './ridgekit.js';
+import {ringHills,fastGround} from './ridgekit.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 export function buildWoryeong(opts={}){const mini=!!opts.mini;const G=new THREE.Group();const solids=[],cam=[],spots=[];const r=mulb(1737);
  const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.9},o));
@@ -18,7 +18,7 @@ export function buildWoryeong(opts={}){const mini=!!opts.mini;const G=new THREE.
  {const GT=tex(256,256,(q,w,h)=>{q.fillStyle='#fff';q.fillRect(0,0,w,h);for(let i=0;i<3000;i++){const v=200+(r()*55|0);q.fillStyle=`rgb(${v},${v},${v})`;q.fillRect(r()*w,r()*h,2,2)}},[70,60]);
   const g=new THREE.PlaneGeometry(360,300,240,120);g.rotateX(-Math.PI/2);const p=g.attributes.position;const col=[];const c=new THREE.Color();
   for(let k=0;k<p.count;k++){const x=p.getX(k),z=p.getZ(k);const h=H(x,z);p.setY(k,h);const a=Math.abs(x);c.set(a<59?'#6a6248':a<63.5?'#b4a47e':(Math.abs(z)<3&&a<80)?'#a8987a':'#6e8a3e');col.push(c.r,c.g,c.b)}
-  g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.computeVertexNormals();const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:GT,vertexColors:true,roughness:1}));m.receiveShadow=true;G.add(m)}
+  g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.computeVertexNormals();const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:GT,vertexColors:true,roughness:1}));m.receiveShadow=true;fastGround(m,H,[180,150]);G.add(m)}
  /* 낙동강 물 */{const WT=tex(256,256,(q,w,h)=>{q.fillStyle='#3e6a70';q.fillRect(0,0,w,h);for(let i=0;i<220;i++){q.strokeStyle=`rgba(220,240,240,${.03+r()*.07})`;q.lineWidth=1+r();const x=r()*w,y=r()*h;q.beginPath();q.moveTo(x,y);q.lineTo(x,y+12+r()*16);q.stroke()}},[6,16]);
   const wv=new THREE.Mesh(new THREE.PlaneGeometry(122,300),new THREE.MeshStandardMaterial({map:WT,roughness:.08,metalness:.3,color:0x9ab8b8}));wv.rotation.x=-Math.PI/2;wv.position.set(0,.2,0);G.add(wv);
   /* 물 막이(다리·정자 마루 빼고) */const Y0=-3,Y1=7;solids.push({x0:-58.5,x1:-5.2,y0:Y0,y1:Y1,z0:BW/2+.05,z1:150},{x0:5.2,x1:58.5,y0:Y0,y1:Y1,z0:BW/2+.05,z1:150},{x0:-5.2,x1:5.2,y0:Y0,y1:Y1,z0:4.45,z1:150},{x0:-58.5,x1:-5.2,y0:Y0,y1:Y1,z0:-150,z1:-BW/2-.05},{x0:5.2,x1:58.5,y0:Y0,y1:Y1,z0:-150,z1:-BW/2-.05},{x0:-5.2,x1:5.2,y0:Y0,y1:Y1,z0:-150,z1:-4.45})}

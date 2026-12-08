@@ -7,7 +7,7 @@ import * as THREE from 'three';
 import {tex,mulb} from './sungnyemun.js';
 import {buildHall} from './hallkit.js';
 import {plantBroad,tamePineRoots} from './treekit.js';
-import {ringHills} from './ridgekit.js';
+import {ringHills,fastGround} from './ridgekit.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 export function buildNakhwa(opts={}){const mini=!!opts.mini;const G=new THREE.Group();const solids=[],cam=[],spots=[];const r=mulb(660);
  const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.92},o));
@@ -19,9 +19,9 @@ export function buildNakhwa(opts={}){const mini=!!opts.mini;const G=new THREE.Gr
  const TW=14;/* 토성 z */const H=(x,z)=>{let h=.6+(TOP-.6+.7*Math.sin(x*.09)*Math.cos(z*.07))*lf(x,z);if(z>40)h=.6+(h-.6)*(1-ss((z-40)/34));if(z<-38)h=.6-2.6*ss((-38-z)/4);/* 토성: 등성이를 가로지르는 흙 둑(길 자리는 끊김) */const dz=Math.abs(z-TW);if(dz<4&&Math.abs(x-PATH(z))>3.2)h+=2.2*(1-ss(dz/4));return h};
  const PATH=z=>-3+Math.sin(z*.06)*4;const RAMP=(x,z)=>Math.abs(x-RX)<2.2&&z<-12&&z>-37;
  {const GT=tex(256,256,(q,w,h)=>{q.fillStyle='#fff';q.fillRect(0,0,w,h);for(let i=0;i<3000;i++){const v=200+(r()*55|0);q.fillStyle=`rgb(${v},${v},${v})`;q.fillRect(r()*w,r()*h,2,2)}},[60,60]);
-  const g=new THREE.PlaneGeometry(280,240,280,240);g.rotateX(-Math.PI/2);g.translate(0,0,0);const p=g.attributes.position;const col=[];const c=new THREE.Color();
+  const g=new THREE.PlaneGeometry(280,240,140,120);g.rotateX(-Math.PI/2);g.translate(0,0,0);const p=g.attributes.position;const col=[];const c=new THREE.Color();
   for(let k=0;k<p.count;k++){const x=p.getX(k),z=p.getZ(k);const h=H(x,z);p.setY(k,h);const onP=(z>-22&&z<70&&Math.abs(x-PATH(z))<1.5)||(z>-16&&z<-8&&x>PATH(z)&&x<RX)||RAMP(x,z);const cliff=z>-32&&z<-24&&!(Math.abs(x-RX)<5);c.set(onP?'#9e8862':cliff?'#7a6a58':(z<-31&&z>-39)?'#a4987a':h>TOP-2?'#5f7a36':'#6e8a3e');col.push(c.r,c.g,c.b)}
-  g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.computeVertexNormals();const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:GT,vertexColors:true,roughness:1}));m.receiveShadow=true;m.userData.noPhoto=true;G.add(m)}
+  g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.computeVertexNormals();const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:GT,vertexColors:true,roughness:1}));m.receiveShadow=true;m.userData.noPhoto=true;fastGround(m,H,[140,120]);G.add(m)}
  /* 백마강 */{const WT=tex(256,256,(q,w,h)=>{q.fillStyle='#4c7276';q.fillRect(0,0,w,h);for(let i=0;i<200;i++){q.strokeStyle=`rgba(220,240,240,${.03+r()*.07})`;q.lineWidth=1+r();const x=r()*w,y=r()*h;q.beginPath();q.moveTo(x,y);q.lineTo(x+12+r()*16,y);q.stroke()}},[16,6]);WT.wrapS=WT.wrapT=THREE.RepeatWrapping;
   const wv=new THREE.Mesh(new THREE.PlaneGeometry(420,170),new THREE.MeshStandardMaterial({map:WT,roughness:.1,metalness:.25,color:0x9ab4b4}));wv.rotation.x=-Math.PI/2;wv.position.set(0,.2,-38.5-85);G.add(wv);
   /* 강 건너 낮은 들 */const far=new THREE.Mesh(new THREE.PlaneGeometry(420,60),M(0x8a9a52,{roughness:1}));far.rotation.x=-Math.PI/2;far.position.set(0,.3,-150);G.add(far);
