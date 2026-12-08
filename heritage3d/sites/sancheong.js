@@ -77,4 +77,4 @@ export function buildSancheong(opts={}){const mini=!!opts.mini;const G=new THREE
   npc:[['science',[[-6,6],[6,6],[6,16],[-6,16]]]],bounds:[-100,RX+1,-100,100],level:()=>'산청·하동',camCap:()=>Infinity,baseAt:(x,z)=>Math.max(0,H(x,z)),
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.2,ox:-5,oz:0,draw(g,X,Z,S){g.fillStyle='#8a9a4a';g.fillRect(0,0,300,300);g.fillStyle='#2f6a2a';g.fillRect(X(30),Z(-40),46*S,80*S);g.fillStyle='#4a7a80';g.fillRect(X(RX),0,300,300);g.fillStyle='#b0a898';g.beginPath();g.arc(X(AX),Z(AZ),4,0,7);g.fill();g.fillStyle='#8a5a3a';g.fillRect(X(-2),Z(24),30*S,4*S)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:-4,z:12,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:-4,z:12,yaw:-2.01},size:{}},meta)}

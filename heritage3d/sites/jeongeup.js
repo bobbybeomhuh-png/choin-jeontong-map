@@ -74,4 +74,4 @@ export function buildJeongeup(opts={}){const mini=!!opts.mini;const G=new THREE.
   npc:[['science',[[-14,6],[-4,6],[-4,14],[-14,14]]]],bounds:[-100,100,-100,100],level:()=>'정읍',camCap:()=>Infinity,baseAt:(x,z)=>H(x,z),
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.1,ox:-5,oz:0,draw(g,X,Z,S){g.fillStyle='#8a9a4a';g.fillRect(0,0,300,300);g.fillStyle='#b86a2a';g.fillRect(X(34),0,300,300);g.fillStyle='#3a6a70';g.beginPath();g.arc(X(PX),Z(PZ),11*S,0,7);g.fill();g.fillStyle='#8a6a48';g.fillRect(X(SX-12),Z(SZ-20),24*S,35*S);g.fillStyle='#7a9a4a';g.beginPath();g.arc(X(MX),Z(MZ),9*S,0,7);g.fill()}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:-8,z:12,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:-8,z:12,yaw:-1.55},size:{}},meta)}

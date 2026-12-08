@@ -62,4 +62,4 @@ export function buildPungnam(opts={}){const mini=!!opts.mini;const G=new THREE.G
   npc:[['science',[[8,0],[16,0],[16,8],[8,8]]]],bounds:[-90,90,-90,90],level:()=>'전주',camCap:()=>Infinity,
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.3,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#b8a888';g.fillRect(0,0,300,300);g.fillStyle='#b0a48e';g.fillRect(X(FX-18),Z(FZ-4.5),36*S,9*S);g.strokeStyle='#b0a48e';g.lineWidth=4;g.beginPath();g.arc(X(FX),Z(FZ+4),12*S,0,Math.PI);g.stroke();g.fillStyle='#8a5a38';g.fillRect(X(KX-14),Z(KZ-14),28*S,22*S)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:12,z:6,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:12,z:6,yaw:-2.55},size:{}},meta)}

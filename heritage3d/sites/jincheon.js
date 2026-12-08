@@ -50,4 +50,4 @@ export function buildJincheon(opts={}){const mini=!!opts.mini;const G=new THREE.
   npc:[['science',[[-30,12],[-20,12],[-20,22],[-30,22]]]],bounds:[-90,90,-90,90],level:()=>'진천',camCap:()=>Infinity,
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.2,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#7a9a48';g.fillRect(0,0,300,300);g.fillStyle='#5a8aa0';g.fillRect(X(-14),0,28*S,300);g.strokeStyle='#8a4a3a';g.lineWidth=4;g.beginPath();g.moveTo(X(-15),Z(RZ));g.quadraticCurveTo(X(0),Z(RZ+3),X(15),Z(RZ));g.stroke();g.fillStyle='#c8ccd0';g.beginPath();g.arc(X(OX),Z(OZ),3*S,0,7);g.fill()}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:-20,z:24,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:-20,z:24,yaw:2.4},size:{}},meta)}

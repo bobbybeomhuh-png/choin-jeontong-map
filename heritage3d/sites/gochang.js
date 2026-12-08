@@ -46,4 +46,4 @@ export function buildGochang(opts={}){const mini=!!opts.mini;const G=new THREE.G
   ibl:true,env:{fog:[150,700],noHills:true,plaza:null,beds:false,trees:false,treeAvoid:()=>true,sign:{x:-14,z:-B+20,lines:['고창읍성(모양성)','사적 · 조선 1453','둘레 1,684m','간추려 지음 · 실제 크기']}},
   npc:[['carpenter',[[-10,-B+16],[10,-B+16],[10,-B+26],[-10,-B+26]]]],bounds:[-340,340,-270,270],level:P=>P.y>3?'성벽 위':'고창읍성 안',camCap:()=>Infinity,baseAt:()=>0,tick:()=>{skyFollow()},
   mini:{S:.4,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#6f8f45';g.fillRect(0,0,300,300);g.strokeStyle='#9a9284';g.lineWidth=4;g.beginPath();g.ellipse(X(0),Z(0),A*S,B*S,0,0,7);g.stroke()}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:-B+24,yaw:0},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:-B+24,yaw:Math.PI},size:{}},meta)}
