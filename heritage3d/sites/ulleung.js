@@ -74,7 +74,7 @@ export function buildUlleung(opts={}){const mini=!!opts.mini;const G=new THREE.G
  window.__ULDIG=()=>{window.__DETECT&&window.__DETECT({key:'ulleung_dig',title:'울릉도 발굴 탐지',emoji:'⛏️',bg:'#14222e',count:4,TL:150,cand:[[-30,10],[20,8],[-10,-10],[30,-20],[-36,-30],[14,-40],[-20,-50],[24,-56]],items:ITEMS,intro:'우산국과 신라 사람들의 흔적이 섬 땅속에 묻혀 있대요. 탐지기로 네 가지를 찾아 봐요!',okText:'울릉도 현포리·천부리 고분에서는 신라 토기가 나와 우산국 사람들의 삶을 보여 줘요.'})};
  const meta={quest:{t:'울릉도 둘러보기',d:'화산섬 울릉도를 둘러보세요.',steps:[['울릉도','울릉도'],['촛대바위','촛대바위'],['덕장','오징어 덕장'],['투막집','나리분지 투막집']]},
   title:'울릉도',hint:'동해 한가운데 화산섬 울릉도를 줄여 간추려 지었어요. 집어등 오징어잡이를 하고, 산 위 나리분지 투막집까지 올라가 봐요.',
-  ibl:true,env:{plaza:null,beds:false,trees:false,treeAvoid:()=>true,noHills:true,groundY:-7,sign:{x:12,z:SEA-12,lines:['울릉도','동해의 화산섬 · 옛 우산국','나리분지 투막집 · 오징어','간추려 지음']}},
+  ibl:true,env:{noRidge:true/* 12/08 열린 바다 수평선(바다 위 먼 산 끔) */,plaza:null,beds:false,trees:false,treeAvoid:()=>true,noHills:true,groundY:-7,sign:{x:12,z:SEA-12,lines:['울릉도','동해의 화산섬 · 옛 우산국','나리분지 투막집 · 오징어','간추려 지음']}},
   npc:[['science',[[-6,SEA-16],[6,SEA-16],[6,SEA-8],[-6,SEA-8]]]],bounds:[-150,150,-200,SEA+4],level:()=>'울릉도',camCap:()=>Infinity,baseAt:(x,z)=>{if(Math.abs(x)<3&&z>SEA-2&&z<SEA+10)return .6;return H(x,z)},
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:.8,ox:0,oz:-40,draw(g,X,Z,S){g.fillStyle='#1f5a8a';g.fillRect(0,0,300,300);g.fillStyle='#5f8a3a';g.beginPath();g.ellipse(X(CX),Z(CZ),150*S,140*S,0,0,7);g.fill();g.fillStyle='#9ab860';g.beginPath();g.arc(X(CX),Z(CZ),26*S,0,7);g.fill();g.fillStyle='#b8ae98';g.fillRect(X(-50),Z(56),100*S,22*S)}}};

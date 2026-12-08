@@ -60,7 +60,7 @@ export function buildSeongsan(opts={}){const mini=!!opts.mini;const G=new THREE.
  window.__SSSDIG=()=>{window.__DETECT&&window.__DETECT({key:'seongsan_dig',title:'성산 발굴 탐지',emoji:'⛏️',bg:'#1a1614',count:4,TL:150,cand:[[30,64],[-30,60],[50,40],[-50,40],[0,70],[60,10],[-60,10],[20,80]],items:ITEMS,intro:'땅속에 옛 흔적이 묻혀 있대요. 탐지기로 네 가지를 찾아 봐요!',okText:'제주는 화산이 빚은 섬이에요.'})};
  const meta={quest:{t:'성산과 만장굴 둘러보기',d:'성산일출봉에 오르고 만장굴에 들어가 보세요.',steps:[['성산','성산일출봉'],['분화구','분화구'],['굴','만장굴 입구']]},
   title:'제주 성산일출봉·만장굴',hint:'세계자연유산 성산일출봉(1/6 크기)과 만장굴을 간추려 지었어요. 손전등을 들고 만장굴을 탐험해 봐요.',
-  ibl:true,env:{plaza:null,beds:false,trees:false,treeAvoid:()=>true,noHills:true,groundY:-1,sign:{x:-50,z:44,lines:['제주 성산일출봉·만장굴','세계자연유산','화산섬과 용암동굴','간추려 지음']}},
+  ibl:true,env:{noRidge:true/* 12/08 열린 바다 수평선(바다 위 먼 산 끔) */,plaza:null,beds:false,trees:false,treeAvoid:()=>true,noHills:true,groundY:-1,sign:{x:-50,z:44,lines:['제주 성산일출봉·만장굴','세계자연유산','화산섬과 용암동굴','간추려 지음']}},
   npc:[['science',[[-56,46],[-48,46],[-48,54],[-56,54]]]],bounds:[-90,90,-100,90],level:()=>'제주',camCap:()=>Infinity,baseAt:(x,z)=>H(x,z),
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.1,ox:0,oz:-10,draw(g,X,Z,S){g.fillStyle='#8a9a4a';g.fillRect(0,0,300,300);g.fillStyle='#2f6a86';g.beginPath();g.arc(X(SX),Z(SZ-20),120*S,Math.PI,0);g.fill();g.fillStyle='#6a9a3a';g.beginPath();g.arc(X(SX),Z(SZ),44*S,0,7);g.fill();g.fillStyle='#7aa040';g.beginPath();g.arc(X(SX),Z(SZ),13*S,0,7);g.fill();g.fillStyle='#3a3430';g.fillRect(X(TX0),Z(TZ-TR),(TX1-TX0)*S,TR*2*S)}}};
