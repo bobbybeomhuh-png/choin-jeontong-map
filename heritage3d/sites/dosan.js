@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import {tex,mulb} from './sungnyemun.js';
 import {buildHall} from './hallkit.js';
 import {stonePagoda} from './stonekit.js';
+import {ringHills} from './ridgekit.js';
 export function buildDosan(opts={}){const mini=!!opts.mini;const G=new THREE.Group();const solids=[],cam=[],spots=[];const r=mulb(5381);
  const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.92},o));
  /* 땅: 북쪽(z<-10) 서원 뒤 산비탈 계단, 남쪽(z>46) 낙동강, 서쪽(x<-50) 봉정사 언덕 */
@@ -74,4 +75,5 @@ export function buildDosan(opts={}){const mini=!!opts.mini;const G=new THREE.Gro
   npc:[['science',[[24,24],[34,24],[34,32],[24,32]]]],bounds:[-110,100,-90,RZ],level:()=>'안동',camCap:()=>Infinity,baseAt:(x,z)=>Math.max(0,H(x,z)),
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.1,ox:-10,oz:0,draw(g,X,Z,S){g.fillStyle='#8a9a4a';g.fillRect(0,0,300,300);g.fillStyle='#5f8a3a';g.fillRect(0,0,X(-40),300);g.fillStyle='#4f7f86';g.fillRect(0,Z(RZ),300,300);g.fillStyle='#8a6a48';for(const[x,z,w,d]of[[10,-28,12,6],[-6,8,7,4],[22,8,9,5],[-74,-6,6,7.4],[-74,-28,8,11]])g.fillRect(X(x-w/2),Z(z-d/2),w*S,d*S)}}};
+ /* 12/08 실제 대조: 서원 뒤가 평지+나무 띠 → 실제처럼 뒤에 도산 솔숲 산이 감싸고 앞 안동호는 넓게 트이고 건너편은 낮은 기슭 */ringHills(G,{cx:0,cz:50,ax:128,az:112,rise:.5,hmax:46,dir:{x:0,z:-1},dirAmp:2.2,seed:1574,trees:4200,treeCols:[0x34502a,0x3c5a2e,0x456232],lo:0x6a7a3c,block:true,solids});
  return Object.assign({group:G,solids,cam,spots,spawn:{x:30,z:30,yaw:-Math.PI*.75},size:{}},meta)}
