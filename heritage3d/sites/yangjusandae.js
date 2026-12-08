@@ -4,6 +4,7 @@
    놀이: 바가지 탈 꾸미기(배역마다 간추린 특징을 듣고 바가지 탈의 얼굴빛·무늬·장식을 골라 3D 탈을 꾸미기, 새 방식), 발굴 탐지, 밤 등. */
 import * as THREE from 'three';
 import {tex,mulb} from './sungnyemun.js';
+import {buildHall} from './hallkit.js';
 export function buildYangjusandae(opts={}){const mini=!!opts.mini;const G=new THREE.Group();const solids=[],cam=[],spots=[];const r=mulb(1785);
  const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.9},o));
  {const GT=tex(256,256,(q,w,h)=>{q.fillStyle='#fff';q.fillRect(0,0,w,h);for(let i=0;i<3000;i++){const v=200+(r()*55|0);q.fillStyle=`rgb(${v},${v},${v})`;q.fillRect(r()*w,r()*h,2,2)}},[60,60]);const gr=new THREE.Mesh(new THREE.PlaneGeometry(220,200),new THREE.MeshStandardMaterial({map:GT,color:0x84a04c,roughness:1}));gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;G.add(gr)}
@@ -23,11 +24,23 @@ export function buildYangjusandae(opts={}){const mini=!!opts.mini;const G=new TH
  /* 벽 탈(간추린 배역 다섯) */const ROLES=[{n:'노장',o:{face:'black',dots:1},h:'검은 얼굴에 흰 점이 박혀 있어요'},{n:'취발이',o:{face:'red',wrinkle:1,forelock:1},h:'붉은 얼굴, 이마에 굵은 주름, 앞머리 한 줌'},{n:'소무',o:{face:'white',yeonji:1},h:'하얀 얼굴에 붉은 연지곤지'},{n:'신할아비',o:{face:'yellow',wrinkle:1,beard:1},h:'누르스름한 얼굴, 주름과 흰 수염'},{n:'눈끔쩍이',o:{face:'red',blink:1},h:'붉은 얼굴, 눈꺼풀이 끔쩍끔쩍 움직여요'}];
  const wallM=[];if(!mini)ROLES.forEach((R,i)=>{const m=mkMask(R.o,2.2);m.position.set(WX-2.4+i*1.2,2,WZ-2.2);G.add(m);wallM.push(m)});
  const work=new THREE.Group();work.position.set(WX,.9+.12,WZ+.05);G.add(work);
+ /* 12/08 품질(실제 놀이마당 대조): 흙마당 둘레 계단식 돌 관람석(들어오는 길 두 곳·개복청 쪽은 비움), 머리 위 오방색 줄 깃발, 개복청 앞 탈 걸이, 뒤편 전수회관 한옥 */
+ {const ST=tex(256,256,(q,w,h)=>{q.fillStyle='#b8b2a6';q.fillRect(0,0,w,h);for(let i=0;i<2500;i++){const v=150+(r()*80|0);q.fillStyle=`rgba(${v},${v-4},${v-10},.35)`;q.fillRect(r()*w,r()*h,2,2)}q.strokeStyle='rgba(70,66,58,.55)';q.lineWidth=3;for(let y=0;y<=h;y+=64){q.beginPath();q.moveTo(0,y);q.lineTo(w,y);q.stroke();for(let x=(y/64%2)*64;x<w;x+=128){q.beginPath();q.moveTo(x,y);q.lineTo(x,y+64);q.stroke()}}},[.5,.5]);const SM=new THREE.MeshStandardMaterial({map:ST,color:0x9c968a,roughness:.95});
+  const ARC=[[.72,1.25],[1.66,3.9],[5.5,6.55]];for(const[a0,a1]of ARC){for(let k=0;k<3;k++){const R0=13.3+k*1.25,R1=17.2;const sh=new THREE.Shape();const N=Math.max(6,Math.round((a1-a0)*24));for(let i=0;i<=N;i++){const a=a0+(a1-a0)*i/N;const X=Math.cos(a)*R1,Y=-Math.sin(a)*R1;i?sh.lineTo(X,Y):sh.moveTo(X,Y)}for(let i=N;i>=0;i--){const a=a0+(a1-a0)*i/N;sh.lineTo(Math.cos(a)*R0,-Math.sin(a)*R0)}sh.closePath();const g=new THREE.ExtrudeGeometry(sh,{depth:(k+1)*.42,bevelEnabled:false});g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,SM);m.position.set(PX,0,PZ);m.castShadow=m.receiveShadow=true;G.add(m);cam.push(m)}
+   for(let a=a0+.04;a<a1;a+=.09)solids.push({cx:PX+Math.cos(a)*13.6,cz:PZ+Math.sin(a)*13.6,r:.6,y0:0,y1:1.4})}
+  /* 오방색 줄 깃발: 마주 보는 장대 등불끼리 세 줄, 가운데로 처짐 */const pos=[],col=[],c=new THREE.Color(),FC=[0x2a5aa8,0xc8302a,0xe8c030,0xf0ece0,0x2a2622];const LP=[];let fi=0;
+  for(let k=0;k<3;k++){const a=k/6*Math.PI*2;const A=new THREE.Vector3(PX+Math.cos(a)*10.5,4.25,PZ+Math.sin(a)*10.5),B=new THREE.Vector3(PX-Math.cos(a)*10.5,4.25,PZ-Math.sin(a)*10.5);const P=t=>new THREE.Vector3().lerpVectors(A,B,t).setY(4.25-1.1*Math.sin(Math.PI*t));const L=[];for(let i=0;i<=40;i++)L.push(P(i/40));LP.push(L);
+   const dir=new THREE.Vector3().subVectors(B,A).normalize();for(let t=.03;t<.98;t+=.034){const p=P(t);if(Math.hypot(p.x-PX,p.z-PZ)<.6&&k)continue;const h1=p.clone().addScaledVector(dir,-.2),h2=p.clone().addScaledVector(dir,.2),tip=p.clone();tip.y-=.46;pos.push(h1.x,h1.y,h1.z,h2.x,h2.y,h2.z,tip.x,tip.y,tip.z);c.set(FC[fi++%5]);for(let j=0;j<3;j++)col.push(c.r,c.g,c.b)}}
+  const fg=new THREE.BufferGeometry();fg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));fg.setAttribute('color',new THREE.Float32BufferAttribute(col,3));fg.computeVertexNormals();const fm=new THREE.Mesh(fg,new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide,roughness:.8}));fm.userData.noFill=true;G.add(fm);
+  for(const L of LP){const lg=new THREE.BufferGeometry().setFromPoints(L);G.add(new THREE.Line(lg,new THREE.LineBasicMaterial({color:0x4a3a2a})))}
+  /* 개복청 앞 탈 걸이 */if(!mini){const rp=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,6.2,4),M(0x6a5030));rp.rotation.z=Math.PI/2;rp.position.set(PX,2.45,PZ-12.35);G.add(rp);ROLES.forEach((R,i)=>{const m=mkMask(R.o,1.5);m.position.set(PX-2.4+i*1.2,2.08,PZ-12.3);G.add(m)})}
+  /* 전수회관(탈과 옷을 갈무리하고 익히는 집) */{const h=buildHall({mini,solids,light:false,x:14,z:-44,ry:0,W:16,D:8,nx:5,nz:2,FY:.8,PH:3.4,roof:'hip',name:'傳授館',pillar:0x8a3a26,bracket:'ik',front:'door',back:'wall',left:'wall',right:'wall',stairs:'front',roofScale:1});G.add(h.group);h.group.traverse(e=>{if(e.isMesh)cam.push(e)})}}
  const NL=[];if(!mini){for(const[x,y,z]of[[PX,4,PZ],[WX,3,WZ+2]]){const L=new THREE.PointLight(0xffc080,0,26,1.5);L.position.set(x,y,z);G.add(L);NL.push(L)}}
  let nk=0,tt=0;const nightTick=dt=>{tt+=dt;const n=!!(window.__WX&&window.__WX.night);nk+=((n?1:0)-nk)*Math.min(1,dt*2);NL.forEach(L=>L.intensity=nk*8);G.traverse(e=>{if(e.name==='lid')e.scale.y=(tt%2.2)<.25?1:.15})};
  const sp=(x,z,rr,t,h)=>spots.push({x,y:0,z,r:rr,t,h});
  sp(PX,PZ+11,3.2,'양주 별산대 놀이마당','둥근 흙마당에서 탈을 쓴 배역들이 춤추고 재담을 해요(국가무형유산). 뒤 천막은 탈을 쓰고 기다리는 개복청이에요. 간추려 지었어요.');
  sp(WX+1.8,WZ+1.8,2,'바가지 탈 공방','배역 특징을 듣고 바가지 탈을 꾸며 봐요. 벽에 걸린 탈은 간추려 지은 본보기예요.');
+ sp(14,-37.4,2.6,'전수회관','양주 별산대놀이를 배우고 이어 가는 집이에요. 탈과 옷을 갈무리하고 춤과 재담을 익혀요.');
  sp(-60,30,2.4,'발굴 탐지 자리','땅속에 옛 흔적이 묻혀 있어요. 무이 탐지기로 찾아 봐요.');
  /* 바가지 탈 꾸미기(11/22): 세 판(배역 셋). 벽 본보기는 가려져요. 얼굴빛 하나 + 장식(흰 점·이마 주름·앞머리·연지곤지·흰 수염·끔쩍 눈) 골라 「탈 완성」 */
  const OPTS=[['dots','흰 점'],['wrinkle','이마 주름'],['forelock','앞머리'],['yeonji','연지곤지'],['beard','흰 수염'],['blink','끔쩍 눈']];const FACES=[['yellow','누런빛'],['red','붉은빛'],['black','검은빛'],['white','흰빛']];
@@ -61,10 +74,10 @@ export function buildYangjusandae(opts={}){const mini=!!opts.mini;const G=new TH
   {n:'등잔',h:'밤 놀이판을 밝히던 등잔이에요.',mk:mk(g=>{g.add(new THREE.Mesh(new THREE.CylinderGeometry(.05,.04,.04,12),M(0x6a5a40)))})},
   {n:'상평통보',h:'옛 엽전이에요.',mk:mk(g=>{g.add(new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.02,20),M(0x6a5a30,{metalness:.6})))})}];
  window.__YSDIG=()=>{window.__DETECT&&window.__DETECT({key:'yangjusandae_dig',title:'양주 산대 발굴 탐지',emoji:'⛏️',bg:'#2a1a14',count:4,TL:150,cand:[[-60,30],[-30,30],[30,35],[60,10],[-70,-30],[50,-40],[-40,-50],[40,20]],items:ITEMS,intro:'땅속에 옛 흔적이 묻혀 있대요. 탐지기로 네 가지를 찾아 봐요!',okText:'양주는 별산대놀이 탈판의 고장이에요.'})};
- const meta={quest:{t:'양주 별산대 둘러보기',d:'놀이마당과 탈 공방을 둘러보세요.',steps:[['놀이마당','양주 별산대 놀이마당'],['탈 공방','바가지 탈 공방']]},
+ const meta={quest:{t:'양주 별산대 둘러보기',d:'놀이마당과 탈 공방을 둘러보세요.',steps:[['놀이마당','양주 별산대 놀이마당'],['탈 공방','바가지 탈 공방'],['전수회관','전수회관']]},
   title:'양주 별산대 놀이마당',hint:'놀이마당·개복청·탈 공방을 공개 사진으로 간추려 지었어요. 배역 특징을 듣고 바가지 탈을 꾸며 봐요.',
   ibl:true,env:{plaza:null,beds:false,trees:false,treeAvoid:()=>true,noHills:false,sign:{x:-8,z:14,lines:['양주 별산대놀이','둥근 놀이마당 · 개복청','바가지 탈 공방','간추려 지음']}},
-  npc:[['science',[[-12,6],[-4,6],[-4,18],[-12,18]]]],bounds:[-90,80,-70,60],level:()=>'양주',camCap:()=>Infinity,
+  npc:[['science',[[-12,6],[-4,6],[-4,18],[-12,18]]]],bounds:[-90,80,-70,60],level:()=>'양주',camCap:()=>Infinity,fillAvoid:(x,z)=>Math.hypot(x-PX,z-PZ)<19||(Math.abs(x-14)<12&&Math.abs(z+44)<8),
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
-  mini:{S:1.2,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#84a04c';g.fillRect(0,0,300,300);g.fillStyle='#c8b088';g.beginPath();g.arc(X(PX),Z(PZ),10*S,0,7);g.fill();g.fillStyle='#d8c8a8';g.fillRect(X(WX-3),Z(WZ-2.6),6*S,1*S)}}};
+  mini:{S:1.2,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#84a04c';g.fillRect(0,0,300,300);g.fillStyle='#c8b088';g.beginPath();g.arc(X(PX),Z(PZ),10*S,0,7);g.fill();g.fillStyle='#d8c8a8';g.fillRect(X(WX-3),Z(WZ-2.6),6*S,1*S);g.strokeStyle='#a8a296';g.lineWidth=3*S;g.beginPath();g.arc(X(PX),Z(PZ),15*S,0,7);g.stroke();g.fillStyle='#8a3a26';g.fillRect(X(6),Z(-48),16*S,8*S)}}};
  return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:22,yaw:Math.PI},size:{}},meta)}
