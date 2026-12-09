@@ -1,0 +1,62 @@
+/* 당진 면천읍성·은행나무(2026-12-10 새로 지음, 심플하게): 공개 사진으로 간추려 지음.
+   돌로 쌓은 작은 읍성의 남문(홍예 돌문 위 문루)과 성벽, 성 안 천 살 넘은 은행나무 두 그루(천연기념물),
+   연암 박지원이 면천 군수일 때 고친 연못 골정지와 섬 위 정자 군자정.
+   고려 복지겸의 딸이 진달래로 술을 빚어 아버지 병을 고치고 은행나무를 심었다는 두견주 이야기가 전해요.
+   놀이(새 방식): 두견주 빚기 — 진달래 꽃잎·찹쌀·샘물이 차례로 항아리에 들어가고 술이 익어 향이 올라요. 발굴 탐지. */
+import * as THREE from 'three';
+import {mulb} from './sungnyemun.js';
+import {buildHall} from './hallkit.js';
+import {leafCloudGeo,leafMat} from './treekit.js';
+export function buildMyeoncheon(opts={}){const mini=!!opts.mini;const G=new THREE.Group();const solids=[],cam=[],spots=[];const r=mulb(1797);
+ const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85},o));
+ const WZ=30;/* 남쪽 성벽 줄 */
+ const PX=16,PZ=-8,PR=9;/* 골정지 */
+ const H=(x,z)=>{const e=Math.max(0,Math.hypot(x*.8,z+6)-70);let y=e<=0?0:Math.min(40,e*e*.004+e*.2);const dp=Math.hypot(x-PX,(z-PZ)*1.1);if(dp<PR)y=-1.1*Math.min(1,(PR-dp)/1.4);return y};
+ /* 땅 */{const g=new THREE.PlaneGeometry(400,400,160,160);g.rotateX(-Math.PI/2);g.translate(0,0,-6);const p=g.attributes.position;for(let k=0;k<p.count;k++)p.setY(k,H(p.getX(k),p.getZ(k)));g.computeVertexNormals();const col=[],c=new THREE.Color();for(let k=0;k<p.count;k++){const x=p.getX(k),z=p.getZ(k),y=p.getY(k);if(y<-.2)c.set('#5a5040');else if(Math.abs(x)<2.2&&z>-30&&z<70)c.set(r()<.5?'#c4b89c':'#b8ac90');else if(y<.3){const f=Math.sin(x*.9+z*.4)*Math.sin(z*.7-x*.3);c.set(f>.6?'#6a7a3e':'#5a7238')}else{const f=Math.sin(x*.19)*Math.sin(z*.21);c.set(f>.3?'#34482a':'#3e5230')}c.offsetHSL(0,0,(r()-.5)*.05);col.push(c.r,c.g,c.b)}g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1}));m.receiveShadow=true;m.userData.noPhoto=1;G.add(m)}
+ /* 성벽(돌 쌓은 결 캔버스) */const STT=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const q=c.getContext('2d');q.fillStyle='#8a8476';q.fillRect(0,0,256,256);for(let y=0;y<256;y+=32){const off=(y/32)%2?24:0;for(let x=-48+off;x<256;x+=48+((x*7+y)%13)){const l=[150,140,160,130,145][((x+y)>>4)%5];q.fillStyle=`rgb(${l},${l-6},${l-16})`;q.fillRect(x+2,y+2,44,28)}}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;return t})();
+ const wallMat=(rx,ry)=>{const t=STT.clone();t.needsUpdate=true;t.repeat.set(rx,ry);return new THREE.MeshStandardMaterial({map:t,roughness:.95})};
+ const WH=5.2;{for(const[x0,x1]of[[-60,-6],[6,60]]){const w=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,WH,3.4),wallMat((x1-x0)/3,WH/3));w.position.set((x0+x1)/2,WH/2,WZ);G.add(w);solids.push({x0,x1,y0:0,y1:WH+1,z0:WZ-1.7,z1:WZ+1.7});const n=Math.floor((x1-x0)/1.6);for(let i=0;i<n;i++){if(i%2)continue;const b=new THREE.Mesh(new THREE.BoxGeometry(1.3,.9,.6),M(0x8a8476,{roughness:.95}));b.position.set(x0+.8+i*1.6,WH+.45,WZ+1.45);G.add(b)}}
+  /* 남문: 홍예 돌문 */{const s=new THREE.Shape();s.moveTo(-6,0);s.lineTo(6,0);s.lineTo(6,WH+.6);s.lineTo(-6,WH+.6);s.lineTo(-6,0);const h=new THREE.Path();h.moveTo(-1.9,0);h.lineTo(-1.9,2.6);h.absarc(0,2.6,1.9,Math.PI,0,true);h.lineTo(1.9,0);h.lineTo(-1.9,0);s.holes.push(h);const g=new THREE.ExtrudeGeometry(s,{depth:5,bevelEnabled:false});g.translate(0,0,-2.5);const gm=new THREE.Mesh(g,wallMat(.25,.25));gm.position.set(0,0,WZ);G.add(gm);cam.push(gm);solids.push({x0:-6,x1:-1.9,y0:0,y1:WH+1,z0:WZ-2.5,z1:WZ+2.5},{x0:1.9,x1:6,y0:0,y1:WH+1,z0:WZ-2.5,z1:WZ+2.5});
+   {const gh=buildHall({x:0,z:WZ,ry:0,W:8.4,D:4,nx:3,nz:1,FY:.3,PH:2.8,roof:'hip',name:'',pillar:0x9a3a26,bracket:'ik',front:'open',back:'open',left:'open',right:'open',solids:[],light:false,roofScale:.9}).group;gh.position.y=WH+.3;gh.traverse(o=>{if(o.isMesh){const b=new THREE.Box3().setFromObject(o);}});G.add(gh)}}}
+ /* 은행나무 두 그루(천 살, 높이 약 20m) */const GK=[[-20,12],[-5,-4]];{const BR=M(0x5a4a3c,{roughness:1});const N=mini?20:180;const FO=new THREE.InstancedMesh(leafCloudGeo(110,1.05),(()=>{const m=leafMat().clone();m.color.setRGB(1.25,1.12,.9);m.emissive=new THREE.Color(0x5a3c00);m.emissiveIntensity=.55;return m})(),N);const o=new THREE.Object3D(),c=new THREE.Color();let k=0;
+  for(const[GX,GZ]of GK){const tg=new THREE.LatheGeometry([[2.1,0],[1.6,1],[1.3,3],[1.15,6],[.95,9],[.6,13]].map(([a,b])=>new THREE.Vector2(a,b)),14);const t=new THREE.Mesh(tg,BR);t.position.set(GX,0,GZ);t.castShadow=true;G.add(t);cam.push(t);solids.push({cx:GX,cz:GZ,r:2.1,y0:0,y1:13});for(let i=0;i<7;i++){const a=i/7*Math.PI*2+r(),l=4+r()*3;const b=new THREE.Mesh(new THREE.CylinderGeometry(.18,.42,l,6),BR);b.position.set(GX+Math.cos(a)*l*.35,9+r()*4+l*.3,GZ+Math.sin(a)*l*.35);b.rotation.set(Math.sin(a)*.8,0,-Math.cos(a)*.8);G.add(b)}
+   for(let i=0;i<N/2;i++){const a=r()*Math.PI*2,rr=Math.sqrt(r())*8.5,y=9+r()*12-rr*.45;o.position.set(GX+Math.cos(a)*rr,y,GZ+Math.sin(a)*rr*.9);const s=1.3+r()*1.3;o.scale.set(s*1.2,s,s*1.1);o.rotation.set(0,r()*6,0);o.updateMatrix();FO.setMatrixAt(k,o.matrix);c.set(r()<.7?'#ffd02a':'#f0b820');c.offsetHSL(0,0,(r()-.5)*.08);FO.setColorAt(k++,c)}}FO.count=k;FO.castShadow=true;G.add(FO);
+  if(!mini){const LG=new THREE.InstancedMesh(new THREE.CircleGeometry(.12,5),M(0xe0b020,{side:THREE.DoubleSide}),900);let n=0;for(const[GX,GZ]of GK)for(let i=0;i<450;i++){const a=r()*Math.PI*2,rr=Math.sqrt(r())*11;o.position.set(GX+Math.cos(a)*rr,.03,GZ+Math.sin(a)*rr);o.rotation.set(-Math.PI/2,0,r()*6);o.scale.setScalar(1);o.updateMatrix();LG.setMatrixAt(n++,o.matrix)}G.add(LG)}}
+ /* 골정지 + 군자정 + 돌다리 */{const w=new THREE.Mesh(new THREE.CircleGeometry(PR,48),M(0x3e5a58,{roughness:.1,metalness:.25}));w.rotation.x=-Math.PI/2;w.scale.y=1/1.1;w.position.set(PX,-.35,PZ);G.add(w);const ST=M(0x9a968a,{roughness:.95});for(let i=0;i<48;i++){const a=i/48*Math.PI*2;const s=new THREE.Mesh(new THREE.BoxGeometry(1.25,.5,.4),ST);s.position.set(PX+Math.cos(a)*(PR+.1),-.05,PZ+Math.sin(a)*(PR+.1)/1.1);s.rotation.y=-a+Math.PI/2;G.add(s)}
+  const is=new THREE.Mesh(new THREE.CylinderGeometry(3.4,3.6,.9,24),ST);is.position.set(PX,-.1,PZ);G.add(is);G.add(buildHall({x:PX,z:PZ,ry:0,W:4.2,D:4.2,nx:1,nz:1,FY:.75,PH:2.6,roof:'hip',name:'君子亭',pillar:0x9a3a26,bracket:'ik',front:'open',back:'open',left:'open',right:'open',solids:[],light:false,roofScale:.7}).group);
+  const br=new THREE.Mesh(new THREE.BoxGeometry(PR-3.2,.3,1.8),ST);br.position.set(PX-(PR+3.4)/2+.1,.15,PZ);G.add(br);
+  if(!mini){for(let i=0;i<26;i++){const a=r()*6.28,rr=4+r()*(PR-5);const lp=new THREE.Mesh(new THREE.CircleGeometry(.35+r()*.25,10),M(0x4a6a34,{side:THREE.DoubleSide}));lp.rotation.x=-Math.PI/2;lp.position.set(PX+Math.cos(a)*rr,-.33,PZ+Math.sin(a)*rr/1.1);G.add(lp)}}}
+ /* 두견주 항아리(놀이) */const JX=-14,JZ=20;const POUR=[],SMK=[];let LIQ;{const jg=new THREE.LatheGeometry([[.001,0],[.32,0],[.5,.25],[.6,.6],[.55,.95],[.36,1.15],[.3,1.25]].map(([a,b])=>new THREE.Vector2(a,b)),20);const jar=new THREE.Mesh(jg,M(0x5a3a26,{roughness:.35,side:THREE.DoubleSide}));jar.position.set(JX,0,JZ);G.add(jar);solids.push({cx:JX,cz:JZ,r:.65,y0:0,y1:1.3});LIQ=new THREE.Mesh(new THREE.CircleGeometry(.29,20),M(0xc8508a,{roughness:.2}));LIQ.rotation.x=-Math.PI/2;LIQ.position.set(JX,.3,JZ);LIQ.visible=false;G.add(LIQ);
+  const PCOL=[0xe06aa0,0xf4f0e8,0xa8c8e0];for(let i=0;i<36;i++){const m=new THREE.Mesh(i%3===2?new THREE.SphereGeometry(.05,6,5):new THREE.CircleGeometry(.07,5),new THREE.MeshStandardMaterial({color:PCOL[Math.floor(i/12)],side:THREE.DoubleSide,transparent:true,opacity:0}));m.userData={k:Math.floor(i/12),ph:(i%12)/12,a:r()*6.28};G.add(m);POUR.push(m)}
+  for(let i=0;i<10;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.1,8,6),new THREE.MeshBasicMaterial({color:0xf0d8e4,transparent:true,opacity:0,depthWrite:false}));s.userData.ph=i/10;G.add(s);SMK.push(s)}
+  const mt=new THREE.Mesh(new THREE.CylinderGeometry(.7,.7,.06,16),M(0x7a6a4a));mt.position.set(JX+1.3,.03,JZ);G.add(mt);for(let i=0;i<30;i++){const p=new THREE.Mesh(new THREE.CircleGeometry(.06,5),M(0xe06aa0,{side:THREE.DoubleSide}));p.rotation.x=-Math.PI/2;p.position.set(JX+1.3+(r()-.5)*1,.07,JZ+(r()-.5)*1);G.add(p)}}
+ /* 둘레 숲 */if(!mini){const N=1300;const TRK=new THREE.InstancedMesh(new THREE.CylinderGeometry(.3,.45,1,5),M(0x5a3e2c),N),FO=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,1),new THREE.MeshStandardMaterial({roughness:.95}),N);const o=new THREE.Object3D(),c=new THREE.Color();let n=0;for(let i=0;i<20000&&n<N;i++){const x=-170+r()*340,z=-200+r()*360;if(Math.hypot(x*.8,z+6)<62)continue;const y=H(x,z);const h=5+r()*4,s=3.6+r()*2.2;o.position.set(x,y+h/2-.6,z);o.rotation.set(0,0,0);o.scale.set(1,h,1);o.updateMatrix();TRK.setMatrixAt(n,o.matrix);o.position.set(x,y+h+s*.1,z);o.rotation.set(0,r()*3,0);o.scale.set(s*1.25,s*.9,s*1.2);o.updateMatrix();FO.setMatrixAt(n,o.matrix);c.set(r()<.6?'#2f4826':'#3a5430');c.offsetHSL(0,0,(r()-.5)*.06);FO.setColorAt(n,c);n++}TRK.count=FO.count=n;G.add(TRK,FO)}
+ let st=0,T0=0,HOLD=0,said=0;const DUR=14;const SAY=['진달래 꽃잎을 넣어요.','찹쌀 고두밥을 넣어요.','안샘 물을 부어요.'];
+ window.__MCWINE=(off,hold)=>{HOLD=+hold||0;st=.001;T0=performance.now()-(+off||0)*1000;said=0;LIQ.visible=false;try{window.__H3.ctx().say(SAY[0],2)}catch(e){}};
+ const tick=(P,dt)=>{const now=performance.now()/1000;let sm=0;if(st){st=HOLD||Math.max(.001,(performance.now()-T0)/1000);const ph=Math.floor(st/3);
+   if(ph>=1&&ph<=2&&said<ph){said=ph;try{window.__H3.ctx().say(SAY[ph],2)}catch(e){}}
+   POUR.forEach(m=>{const u=m.userData;const act=ph===u.k&&st<9;const t=((st%3)/3+u.ph)%1;m.position.set(JX+Math.cos(u.a)*.12*(1-t),2.2-t*1.9,JZ+Math.sin(u.a)*.12*(1-t));m.rotation.set(now*3+u.a,now*2,0);m.material.opacity=act?(t<.85?1:0):0});
+   if(st>3){LIQ.visible=true;const f=Math.min(1,(st-3)/6);LIQ.position.y=.3+.7*f;LIQ.scale.setScalar(.95+.9*Math.sin(Math.min(1,f)*Math.PI/2)*.6);LIQ.material.color.setHex(st<6?0xe8d8c8:st<9?0xd8b0c0:0xc8508a)}
+   if(st>9.5&&said<3){said=3;try{window.__H3.ctx().say('술이 익어 진달래 향이 올라와요.',2.4)}catch(e){}}sm=st>9.5?Math.min(1,(st-9.5)/1.5):0;
+   if(st>DUR&&!HOLD){st=0;try{window.__H3.ctx().say('두견주를 빚었어요! 복지겸의 딸이 이 술로 아버지 병을 고치고 은행나무를 심었대요.',5);window.__H3.ctx().done('myeoncheon_wine',100,'두견주 빚기')}catch(e){}}}
+  SMK.forEach(s=>{const t=(now*.3+s.userData.ph)%1;s.position.set(JX+Math.sin(t*8+s.userData.ph*6)*.2*t,1.3+t*1.8,JZ);s.scale.setScalar(1+t*2);s.material.opacity=sm*.35*(1-t)})};
+ /* 안내(심플: 넷, 한 문장) */const sp=(x,z,rr,t,h)=>spots.push({x,y:0,z,r:rr,t,h});
+ sp(3.4,40,2.6,'면천읍성','돌로 쌓은 작은 읍성의 남문이에요.');
+ sp(-9,22,2.2,'두견주 빚기','진달래 꽃잎으로 두견주를 빚어 봐요.');
+ sp(-11,6,2.4,'은행나무 두 그루','천 살이 넘은 은행나무 두 그루예요.');
+ sp(5,-8,2.2,'골정지','연암 박지원이 고친 연못과 정자 군자정이에요.');
+ sp(10,16,2.2,'발굴 탐지 자리','성 안 흙 속 옛 물건을 찾아 봐요.');
+ const mk=fn=>()=>{const g=new THREE.Group();fn(g);return g};
+ const ITEMS=[
+  {n:'술잔 조각',h:'두견주를 따르던 작은 백자 잔 조각이에요.',mk:mk(g=>{g.add(new THREE.Mesh(new THREE.CylinderGeometry(.035,.025,.03,14,1,true),M(0xece8dc,{side:THREE.DoubleSide})))})},
+  {n:'은행 열매',h:'은행나무에서 떨어진 열매예요.',mk:mk(g=>{g.add(new THREE.Mesh(new THREE.SphereGeometry(.015,10,8),M(0xd8b860)))})},
+  {n:'성돌 조각',h:'읍성 벽을 쌓던 돌 조각이에요.',mk:mk(g=>{g.add(new THREE.Mesh(new THREE.BoxGeometry(.08,.05,.05),M(0x8a8476)))})},
+  {n:'엽전',h:'조선 때 쓰던 구멍 뚫린 돈이에요.',mk:mk(g=>{g.add(new THREE.Mesh(new THREE.TorusGeometry(.018,.008,6,16),M(0x7a6a3a,{metalness:.6})))})}];
+ window.__MCDIG=()=>{const X=10,Z=16;window.__DETECT&&window.__DETECT({key:'myeoncheon_dig',title:'성 안 탐지',emoji:'⛏️',bg:'#22201c',count:4,TL:150,cand:[[X,Z],[X+2,Z+.5],[X-1,Z+1],[X+1,Z-.5],[X+3,Z+1],[X-2,Z]],items:ITEMS,intro:'흙 속 옛 물건 네 가지를 찾아 봐요!',okText:'면천 두견주는 지금도 빚는 전통 술이에요.'})};
+ const meta={quest:{t:'면천 이야기',d:'읍성, 은행나무, 두견주.',steps:[['면천읍성','면천읍성'],['은행나무 두 그루','은행나무 두 그루'],['두견주 빚기','두견주 빚기']]},
+  title:'당진 면천읍성',hint:'항아리 앞에서 두견주를 빚어 봐요.',
+  ibl:true,env:{plaza:null,beds:false,trees:false,treeAvoid:()=>true,noHills:true,noGrass:true,groundY:-2,sign:{x:-5,z:50,lines:['면천읍성','당진']}},
+  npc:[['science',[[6,22],[7,22],[7,23],[6,23]]]],bounds:[-40,40,-30,58],level:()=>'면천읍성',camCap:()=>Infinity,fillAvoid:()=>true,tick,
+  baseAt:(x,z)=>{const dp=Math.hypot(x-PX,(z-PZ)*1.1);if(dp<3.5)return .37;if(Math.abs(z-PZ)<.9&&x<PX&&x>PX-PR-.5)return .3;return Math.max(.02,H(x,z))},
+  mini:{S:2.5,ox:0,oz:10,draw(g,X,Z,S){g.fillStyle='#5a7238';g.fillRect(0,0,300,300);g.fillStyle='#8a8476';g.fillRect(0,Z(WZ-1.7),300,3.4*S);g.fillStyle='#3e5a58';g.beginPath();g.arc(X(PX),Z(PZ),PR*S,0,7);g.fill();g.fillStyle='#e8b820';for(const[x,z]of GK){g.beginPath();g.arc(X(x),Z(z),6*S,0,7);g.fill()}}}};
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:54,yaw:Math.PI},size:{}},meta)}
