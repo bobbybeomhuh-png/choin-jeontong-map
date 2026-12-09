@@ -66,4 +66,4 @@ export function buildGeoje(opts={}){const mini=!!opts.mini;const G=new THREE.Gro
   npc:[['science',[[0,14],[8,14],[8,22],[0,22]]]],bounds:[-90,SEA,-90,90],level:()=>'거제',camCap:()=>Infinity,baseAt:(x,z)=>Math.max(0,H(x,z)),
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.1,ox:-10,oz:0,draw(g,X,Z,S){g.fillStyle='#6a9a3a';g.fillRect(0,0,300,300);g.fillStyle='#2f6a86';g.fillRect(X(SEA),0,300,300);g.fillStyle='#d8d0c0';g.fillRect(X(-11),Z(-1),3,3)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:4,z:20,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:4,z:20,yaw:-2.36},size:{}},meta)}

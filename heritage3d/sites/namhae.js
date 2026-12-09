@@ -59,4 +59,4 @@ export function buildNamhae(opts={}){const mini=!!opts.mini;const G=new THREE.Gr
   npc:[['science',[[-10,22],[-2,22],[-2,30],[-10,30]]]],bounds:[-100,100,-90,SEAZ],level:()=>'남해',camCap:()=>Infinity,baseAt:(x,z)=>Math.max(0,H(x,z)),
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.1,ox:0,oz:-10,draw(g,X,Z,S){for(let k=0;k<12;k++){g.fillStyle=k%2?'#8aa840':'#9ab048';g.fillRect(0,Z(SEAZ-(k+1)*8),300,8*S)}g.fillStyle='#2f6a86';g.fillRect(0,Z(SEAZ),300,300)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:-6,z:28,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:-6,z:4,yaw:0},size:{}},meta)}

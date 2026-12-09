@@ -58,4 +58,4 @@ export function buildUiseong(opts={}){const mini=!!opts.mini;const G=new THREE.G
   npc:[['science',[[-10,2],[-2,2],[-2,10],[-10,10]]]],bounds:[-90,90,-90,90],level:()=>'의성',camCap:()=>Infinity,
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.1,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#8aa04a';g.fillRect(0,0,300,300);g.fillStyle='#5f8a3a';for(const[x,z,R]of MOUNDS){g.beginPath();g.arc(X(x),Z(z),R*S,0,7);g.fill()}g.fillStyle='#f0d020';g.fillRect(X(30),Z(-40),50*S,80*S);g.fillStyle='#b8b0a0';g.fillRect(X(TX)-3,Z(TZ)-3,6,6)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:-6,z:8,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:-6,z:8,yaw:2.42},size:{}},meta)}
