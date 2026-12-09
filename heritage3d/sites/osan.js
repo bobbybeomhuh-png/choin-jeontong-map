@@ -71,4 +71,4 @@ export function buildOsan(opts={}){const mini=!!opts.mini;const G=new THREE.Grou
   npc:[['science',[[-10,20],[2,20],[2,30],[-10,30]]]],bounds:[-90,90,-90,90],level:()=>'오산',camCap:()=>Infinity,
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.2,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#8a9a4a';g.fillRect(0,0,300,300);g.strokeStyle='#8a8478';g.lineWidth=4;g.beginPath();g.arc(X(FX),Z(FZ),FR*S,Math.PI*1.08,Math.PI*1.92+Math.PI*.8,false);g.stroke();g.fillStyle='#9a9488';g.fillRect(X(SX-5),Z(SZ-4),10*S,8*S);g.fillStyle='#c8b088';g.beginPath();g.arc(X(NX),Z(NZ),8*S,0,7);g.fill();g.fillStyle='#5a2a2a';g.fillRect(X(EX-1),Z(EZ-1),2*S,2*S)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:28,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawnBy:{'평택':{x:-26,z:29,yaw:Math.PI}},spawn:{x:0,z:28,yaw:Math.PI},size:{}},meta)}

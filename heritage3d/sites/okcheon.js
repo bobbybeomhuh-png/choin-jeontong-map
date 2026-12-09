@@ -67,4 +67,4 @@ export function buildOkcheon(opts={}){const mini=!!opts.mini;const G=new THREE.G
   npc:[['science',[[-8,12],[4,12],[4,22],[-8,22]]]],bounds:[-90,90,-90,90],level:()=>'옥천',camCap:()=>Infinity,
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.2,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#8a9a4a';g.fillRect(0,0,300,300);g.fillStyle='#c8b088';g.fillRect(X(JX-9),Z(JZ-7),18*S,14*S);g.fillStyle='#6a8a3a';g.fillRect(X(CX-13),Z(CZ-17),26*S,14*S);g.fillStyle='#9a3a26';g.fillRect(X(CX-4.5),Z(CZ+1),9*S,6*S);g.fillStyle='#c82a1a';g.fillRect(X(PX-7),Z(PZ-.5),14*S,8*S)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:22,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawnBy:{'청양':{x:-30,z:-30,yaw:Math.PI}},spawn:{x:0,z:22,yaw:Math.PI},size:{}},meta)}

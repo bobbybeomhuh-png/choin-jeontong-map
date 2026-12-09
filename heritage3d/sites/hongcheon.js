@@ -64,4 +64,4 @@ export function buildHongcheon(opts={}){const mini=!!opts.mini;const G=new THREE
   npc:[['science',[[-8,12],[4,12],[4,22],[-8,22]]]],bounds:[-90,90,-90,90],level:()=>'홍천',camCap:()=>Infinity,
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.2,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#7a9a48';g.fillRect(0,0,300,300);g.fillStyle='#6a9a3a';g.beginPath();g.arc(X(PX),Z(PZ),6*S,0,7);g.fill();g.fillStyle='#8a6a48';g.fillRect(X(FX-2),Z(FZ-1),(FL+4)*S,(ROWS*RS+2)*S);g.fillStyle='#9a3a26';g.fillRect(X(SX-5.5),Z(SZ-3.5),11*S,7*S)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:22,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawnBy:{'횡성':{x:38,z:17,yaw:Math.PI}},spawn:{x:0,z:22,yaw:Math.PI},size:{}},meta)}

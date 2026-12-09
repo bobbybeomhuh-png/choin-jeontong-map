@@ -64,4 +64,4 @@ export function buildHwacheon(opts={}){const mini=!!opts.mini;const G=new THREE.
   npc:[['science',[[-8,12],[4,12],[4,22],[-8,22]]]],bounds:[-90,90,-90,90],level:()=>'화천',camCap:()=>Infinity,
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.2,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#e8eef0';g.fillRect(0,0,300,300);g.fillStyle='#c8e0ec';g.fillRect(0,Z(IZ-13),300,26*S);g.fillStyle='#5a7a4a';g.beginPath();g.ellipse(X(PX),Z(PZ),22*S,14*S,0,0,7);g.fill();g.fillStyle='#d8e0d0';g.beginPath();g.ellipse(X(PX),Z(PZ),16*S,9.6*S,0,0,7);g.fill();g.fillStyle='#d8ccb0';g.fillRect(X(VX-3),Z(VZ-7),15*S,9*S)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:22,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawnBy:{'양구':{x:-46,z:28,yaw:Math.PI}},spawn:{x:0,z:22,yaw:Math.PI},size:{}},meta)}

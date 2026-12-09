@@ -66,4 +66,4 @@ export function buildSokcho(opts={}){const mini=!!opts.mini;const G=new THREE.Gr
   npc:[['science',[[-8,12],[4,12],[4,22],[-8,22]]]],bounds:[-90,19.2,-90,90],level:()=>'속초',camCap:()=>Infinity,
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.2,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#8a9a5a';g.fillRect(0,0,300,300);g.fillStyle='#2a6a8a';g.fillRect(X(CX0),0,W*S,300);g.fillStyle='#6aa0b0';g.fillRect(X(BX+10),0,12*S,300);g.fillStyle='#9a3a26';g.fillRect(X(BX-3),Z(BZ-4.5),6*S,9*S);g.fillStyle='#c8c0b4';g.fillRect(X(-45),Z(-92),100*S,14*S)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:20,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawnBy:{'인제':{x:-34,z:-6,yaw:Math.PI}},spawn:{x:0,z:20,yaw:Math.PI},size:{}},meta)}
