@@ -64,4 +64,4 @@ export function buildPocheon(opts={}){const mini=!!opts.mini;const G=new THREE.G
   npc:[['science',[[-8,12],[4,12],[4,22],[-8,22]]]],bounds:[-90,90,-90,90],level:()=>'포천',camCap:()=>Infinity,
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.2,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#7a9a48';g.fillRect(0,0,300,300);g.fillStyle='#3a7a8a';g.beginPath();g.ellipse(X(LX),Z(LZ),LR*1.3*S,LR*S,0,0,7);g.fill();g.fillStyle='#4a4440';g.beginPath();g.arc(X(BX),Z(BZ),10*S,0,7);g.fill();g.fillStyle='#2a7a7a';g.beginPath();g.arc(X(BX),Z(BZ),7*S,0,7);g.fill();g.fillStyle='#9a3a26';g.fillRect(X(JX-2.5),Z(JZ-4),5*S,8*S)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:20,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawnBy:{'동두천':{x:-34,z:8,yaw:-1.57}},spawn:{x:0,z:20,yaw:Math.PI},size:{}},meta)}

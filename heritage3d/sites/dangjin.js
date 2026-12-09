@@ -67,4 +67,4 @@ export function buildDangjin(opts={}){const mini=!!opts.mini;const G=new THREE.G
   npc:[['science',[[-8,16],[4,16],[4,26],[-8,26]]]],bounds:[-90,90,-90,90],level:()=>'당진',camCap:()=>Infinity,
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.2,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#8a9a4a';g.fillRect(0,0,300,300);g.fillStyle='#c8a860';g.fillRect(X(TX-20),Z(TZ-1),40*S,2*S);g.fillStyle='#2a5a2a';g.beginPath();g.arc(X(SX),Z(SZ-6),16*S,0,7);g.fill();g.fillStyle='#4a7a8a';g.fillRect(X(HX-18),Z(HZ-10),36*S,20*S);g.fillStyle='#8a8478';g.fillRect(X(UX-1.5),Z(UZ-26),3*S,52*S)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:24,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawnBy:{'홍성':{x:34,z:-30,yaw:1.57}},spawn:{x:0,z:24,yaw:Math.PI},size:{}},meta)}
