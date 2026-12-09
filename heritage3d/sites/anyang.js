@@ -67,4 +67,4 @@ export function buildAnyang(opts={}){const mini=!!opts.mini;const G=new THREE.Gr
   npc:[['science',[[-12,6],[-4,6],[-4,18],[-12,18]]]],bounds:[-90,80,-70,60],level:()=>'안양',camCap:()=>Infinity,
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.2,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#84a04c';g.fillRect(0,0,300,300);g.fillStyle='#9a948a';g.fillRect(X(MX-4.5),Z(MZ-2),9*S,4*S);g.fillStyle='#8a3a26';g.fillRect(X(BX-3),Z(BZ-3),6*S,6*S);g.fillStyle='#e8e0cc';g.fillRect(X(26),Z(2),8*S,4*S)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:22,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawnBy:{'과천':{x:30,z:18,yaw:Math.PI}},spawn:{x:0,z:22,yaw:Math.PI},size:{}},meta)}

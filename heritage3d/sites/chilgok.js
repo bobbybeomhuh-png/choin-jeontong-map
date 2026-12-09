@@ -81,4 +81,4 @@ export function buildChilgok(opts={}){const mini=!!opts.mini;const G=new THREE.G
   npc:[['science',[[-8,6],[8,6],[8,20],[-8,20]]]],bounds:[-90,80,-80,60],level:()=>'칠곡',camCap:()=>Infinity,
   tick:(P,dt)=>{try{nightTick(dt||.016);if(window.__CGCAP)window.__CGCAP.rotation.y+=(dt||.016)*.4}catch(e){}},
   mini:{S:1.2,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#82a04c';g.fillRect(0,0,300,300);g.fillStyle='#7a6a5a';g.fillRect(X(PX-3.7),Z(PZ-3.7),7.4*S,7.4*S);g.fillStyle='#9a4434';g.fillRect(X(SX-4),Z(SZ-8),8*S,16*S);g.fillStyle='#7a9848';g.beginPath();g.arc(X(TX),Z(TZ),16*S,0,7);g.fill()}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:16,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawnBy:{'성주':{x:-40,z:36,yaw:Math.PI}},spawn:{x:0,z:16,yaw:Math.PI},size:{}},meta)}

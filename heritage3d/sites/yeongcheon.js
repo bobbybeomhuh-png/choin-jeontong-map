@@ -72,4 +72,4 @@ export function buildYeongcheon(opts={}){const mini=!!opts.mini;const G=new THRE
   npc:[['science',[[-8,6],[6,6],[6,20],[-8,20]]]],bounds:[-90,80,-80,60],level:()=>'영천',camCap:()=>Infinity,
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.2,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#86a04e';g.fillRect(0,0,300,300);g.fillStyle='#f0f0f0';g.beginPath();g.arc(X(OX),Z(OZ),6*S,0,7);g.fill();g.fillStyle='#6a8a40';g.beginPath();g.arc(X(AX),Z(AZ),6*S,0,7);g.fill();g.fillStyle='#9a9080';g.fillRect(X(KX-13),Z(KZ-6),26*S,8*S)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:16,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawnBy:{'경산':{x:-34,z:4,yaw:Math.PI},'군위':{x:44,z:-14,yaw:Math.PI}},spawn:{x:0,z:16,yaw:Math.PI},size:{}},meta)}

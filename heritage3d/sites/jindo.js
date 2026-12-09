@@ -81,4 +81,4 @@ export function buildJindo(opts={}){const mini=!!opts.mini;const G=new THREE.Gro
   npc:[['science',[[-10,6],[8,6],[8,20],[-10,20]]]],bounds:[-90,80,-80,60],level:()=>'진도',camCap:()=>Infinity,
   tick:(P,dt)=>{try{nightTick(dt||.016);idle(dt||.016)}catch(e){}},
   mini:{S:1.2,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#8aa050';g.fillRect(0,0,300,300);g.fillStyle='#d8c8a0';g.beginPath();g.arc(X(KX),Z(KZ),13*S,0,7);g.fill();g.fillStyle='#9a4030';g.fillRect(X(MX-7),Z(MZ-4.5),14*S,9*S);g.fillStyle='#4a7a7a';g.beginPath();g.arc(X(LX),Z(LZ),14*S,0,7);g.fill()}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:14,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawnBy:{'목포':{x:-38,z:-22,yaw:Math.PI},'무안':{x:40,z:-12,yaw:Math.PI}},spawn:{x:0,z:14,yaw:Math.PI},size:{}},meta)}

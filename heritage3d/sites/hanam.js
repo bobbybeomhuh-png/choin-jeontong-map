@@ -65,4 +65,4 @@ export function buildHanam(opts={}){const mini=!!opts.mini;const G=new THREE.Gro
   npc:[['science',[[-12,6],[-4,6],[-4,18],[-12,18]]]],bounds:[-90,80,-70,60],level:()=>'하남',camCap:()=>Infinity,
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.2,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#86a24c';g.fillRect(0,0,300,300);g.fillStyle='#a49e92';g.fillRect(X(DX-7),Z(DZ-2),4*S,4*S);g.fillRect(X(DX+3.5),Z(DZ+.5),3*S,3*S);g.strokeStyle='#a49e92';g.lineWidth=3;g.beginPath();g.ellipse(X(IX),Z(IZ),18*S,12*S,0,-.3,1.9);g.stroke()}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:22,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawnBy:{'성남':{x:30,z:-14,yaw:Math.PI}},spawn:{x:0,z:22,yaw:Math.PI},size:{}},meta)}

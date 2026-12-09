@@ -64,4 +64,4 @@ export function buildAnsan(opts={}){const mini=!!opts.mini;const G=new THREE.Gro
   npc:[['science',[[-10,8],[-2,8],[-2,20],[-10,20]]]],bounds:[-90,80,-48,60],level:()=>'안산',camCap:()=>Infinity,
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.2,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#8aa050';g.fillRect(0,0,300,300);g.fillStyle='#3a5a7a';g.fillRect(0,0,300,Z(SZ-30));g.fillStyle='#7a6a58';g.fillRect(0,Z(SZ-30),300,30*S);g.fillStyle='#c8302a';g.beginPath();g.arc(X(OX),Z(OZ),2*S,0,7);g.fill()}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:22,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawnBy:{'시흥':{x:-24,z:2,yaw:Math.PI}},spawn:{x:0,z:22,yaw:Math.PI},size:{}},meta)}
