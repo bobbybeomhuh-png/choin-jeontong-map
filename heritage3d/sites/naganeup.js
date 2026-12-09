@@ -80,8 +80,8 @@ export function buildNaganeup(opts={}){const mini=!!opts.mini;const G=new THREE.
  window.__NADIG=()=>{window.__DETECT&&window.__DETECT({key:'naganeup_dig',title:'낙안읍성 발굴 탐지',emoji:'⛏️',bg:'#26221a',count:4,TL:150,cand:[[-30,22],[-20,8],[30,-20],[40,10],[-40,-10],[20,30],[-10,-30],[50,-10]],items:ITEMS,intro:'낙안읍성 땅속에 옛 고을 사람들의 물건이 묻혀 있대요. 탐지기로 네 가지를 찾아 봐요!',okText:'사람이 수백 년 이어 산 고을이라 집터마다 그릇과 엽전이 나와요.'})};
  const meta={quest:{t:'낙안읍성 둘러보기',d:'성벽 안 초가 마을을 둘러보세요.',steps:[['낙풍루','동문 낙풍루'],['객사','낙안객사'],['동헌','동헌 사무당'],['은행나무','은행나무']]},
   title:'순천 낙안읍성',hint:'성벽 안에 조선 고을과 초가 마을이 통째로 남은 낙안읍성을 간추려 지었어요(초가는 실측). 가을 이엉 잇기를 해 봐요.',
-  ibl:true,env:{plaza:null,beds:false,trees:false,treeAvoid:()=>true,noHills:false,fog:[120,560],sign:{x:AX+18,z:14,lines:['순천 낙안읍성','사적 · 둘레 약 1,410m','초가 마을 · 객사 · 동헌','초가 실측 · 성은 간추려 지음']}},
+  ibl:true,env:{plaza:null,beds:false,trees:false,treeAvoid:()=>true,noHills:true,fog:[120,560],sign:{x:AX+18,z:14,lines:['순천 낙안읍성','사적 · 둘레 약 1,410m','초가 마을 · 객사 · 동헌','초가 실측 · 성은 간추려 지음']}},
   npc:[['science',[[AX+10,-6],[AX+24,-6],[AX+24,6],[AX+10,6]]]],bounds:[-AX-30,AX+50,-AZ-30,AZ+40],level:()=>'낙안읍성',camCap:()=>Infinity,baseAt:()=>0,
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:.65,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#7d8f4a';g.fillRect(0,0,300,300);g.strokeStyle='#8a8478';g.lineWidth=4;g.strokeRect(X(-AX),Z(AZ),2*AX*S,2*AZ*S);g.fillStyle='#b8a47e';g.fillRect(X(-AX),Z(3.5),2*AX*S,4);g.fillStyle='#d8b860';for(const[x,z]of HS.slice(0,44))g.fillRect(X(x)-3,Z(z)-3,6,6)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:AX+34,z:0,yaw:-Math.PI/2},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:AX+20,z:0,yaw:-Math.PI/2},size:{}},meta)}
