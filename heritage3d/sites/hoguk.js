@@ -49,4 +49,4 @@ export function buildHoguk(opts={}){const mini=!!opts.mini;const G=new THREE.Gro
   npc:[['science',[[16,4],[17,4],[17,5],[16,5]]]],bounds:[X0,40,-30,30],level:()=>'호국의 다리',camCap:()=>Infinity,fillAvoid:()=>true,tick,
   baseAt:(x,z)=>{if(x<=4.4&&x>=X0&&Math.abs(z)<2.1){if(!joined&&x>gx0&&x<gx1)return -1;return DY}if(x<4.6&&x>X0-5)return -1;return Math.max(.02,H(x,z))},
   mini:{S:2,ox:-20,oz:0,draw(g,X,Z,S){g.fillStyle='#66763e';g.fillRect(0,0,300,300);g.fillStyle='#4a6a6a';g.fillRect(0,0,X(4),300);g.fillStyle='#8a6a4a';g.fillRect(0,Z(-2.3),X(4),4.6*S);g.fillStyle='#a8a296';g.fillRect(X(4),Z(-22),36*S,44*S)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:22,z:6,yaw:Math.PI/2},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:22,z:6,yaw:-Math.PI/2},size:{}},meta)}
