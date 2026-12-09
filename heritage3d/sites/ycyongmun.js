@@ -1,0 +1,44 @@
+/* 예천 용문사 대장전과 윤장대(2026-12-10 새로 지음, 심플하게): 공개 사진으로 간추려 지음.
+   소백산 자락 절. 대장전(1173년, 국보) 안에는 경전을 넣어 돌리는 팔각 책장 「윤장대」 두 개가 있어요(국보). 우리나라에 하나뿐인 고려 윤장대예요.
+   윤장대를 한 바퀴 돌리면 경전을 한 번 읽은 것과 같다고 믿었어요. 크기는 실제와 비슷하게(윤장대 높이 약 4.2m).
+   놀이(새 방식): 윤장대 돌리기 — 두 윤장대가 천천히 돌아가요. 발굴 탐지. */
+import * as THREE from 'three';
+import {mulb} from './sungnyemun.js';
+import {buildHall} from './hallkit.js';
+export function buildYcyongmun(opts={}){const mini=!!opts.mini;const G=new THREE.Group();const solids=[],cam=[],spots=[];const r=mulb(1173);
+ const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85},o));
+ const H=(x,z)=>{const d=Math.hypot(x*.9,z+8);const e=Math.max(0,d-58);return e<=0?0:Math.min(60,e*e*.004+e*.24)*(1+.35*Math.sin(Math.atan2(z+8,x)*3+2))+Math.sin(x*.05)*Math.sin(z*.04)*5*Math.min(1,e/40)};
+ {const g=new THREE.PlaneGeometry(400,400,140,140);g.rotateX(-Math.PI/2);g.translate(0,0,-20);const p=g.attributes.position;for(let k=0;k<p.count;k++)p.setY(k,H(p.getX(k),p.getZ(k)));g.computeVertexNormals();const col=[],c=new THREE.Color();for(let k=0;k<p.count;k++){const y=p.getY(k),x=p.getX(k),z=p.getZ(k);if(y<.01){const d=Math.hypot(x,z+4);c.set(d<26?(r()<.5?'#c4b89a':'#b8ac8e'):(r()<.5?'#7a8a4e':'#6e7e46'))}else{const f=Math.sin(x*.21)*Math.sin(z*.19)+.5*Math.sin(x*.07+z*.09)+.3*Math.sin(x*.5-z*.43);c.set(f>1.1?'#5a5434':f>.2?'#34482a':f>-.5?'#40542e':'#4e5a34')}c.offsetHSL(0,0,(r()-.5)*.05);col.push(c.r,c.g,c.b)}g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1}));m.receiveShadow=true;G.add(m)}
+ /* 대장전: 앞이 트인 법당(안이 보이게) */const HZ=-14;if(!mini){const h=buildHall({x:0,z:HZ,ry:0,W:12.6,D:9.6,nx:3,nz:2,FY:1.1,PH:4.6,roof:'hip',name:'大藏殿',pillar:0x9a3a26,bracket:'dapo',front:'open',back:'wall',left:'wall',right:'wall',solids,light:false,roofScale:1});G.add(h.group);h.group.traverse(e=>{if(e.isMesh)cam.push(e)});
+  const h2=buildHall({x:-22,z:-12,ry:Math.PI/2*.45,W:14,D:9,nx:5,nz:3,FY:1,PH:4.4,roof:'hip',name:'普光明殿',pillar:0x9a3a26,bracket:'ik',front:'door',solids,light:false,roofScale:1});G.add(h2.group);h2.group.traverse(e=>{if(e.isMesh)cam.push(e)})}
+ const IL=new THREE.PointLight(0xffd8a0,18,16,1.6);IL.position.set(0,4.4,HZ+1);G.add(IL);
+ /* 윤장대 둘: 팔각 받침 + 꽃살 문 여덟 면 + 붉은 기둥 + 팔각 지붕 + 보주 */const LAT=(()=>{const c=document.createElement('canvas');c.width=128;c.height=256;const q=c.getContext('2d');q.fillStyle='#7a3a22';q.fillRect(0,0,128,256);q.fillStyle='#2f6e5c';q.fillRect(10,10,108,236);q.strokeStyle='#d8b060';q.lineWidth=3;for(let y=24;y<232;y+=20)for(let x=24;x<112;x+=20){q.beginPath();q.arc(x,y,7,0,6.28);q.stroke();q.fillStyle='#c84a3a';q.beginPath();q.arc(x,y,2.5,0,6.28);q.fill()}q.strokeStyle='#e8d090';q.lineWidth=4;q.strokeRect(10,10,108,236);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=THREE.RepeatWrapping;t.repeat.set(8,1);return t})();
+ const YJ=[];const mkY=x=>{const g=new THREE.Group();const S=M(0x9a9488,{roughness:.95}),RED=M(0x9a3a26,{roughness:.7}),GO=M(0xc09a3a,{metalness:.6,roughness:.35});const base=new THREE.Mesh(new THREE.CylinderGeometry(1.25,1.4,.6,8),S);base.position.y=.3;g.add(base);const rot=new THREE.Group();rot.position.y=.6;g.add(rot);const ft=new THREE.Mesh(new THREE.CylinderGeometry(1.15,1.05,.35,8),RED);ft.position.y=.18;rot.add(ft);const body=new THREE.Mesh(new THREE.CylinderGeometry(1,1,2.1,8,1,true),new THREE.MeshStandardMaterial({map:LAT,roughness:.7,side:THREE.DoubleSide}));body.position.y=1.4;body.rotation.y=Math.PI/8;rot.add(body);for(let i=0;i<8;i++){const a=i*Math.PI/4;const p=new THREE.Mesh(new THREE.BoxGeometry(.1,2.15,.1),RED);p.position.set(Math.sin(a)*1.0,1.4,Math.cos(a)*1.0);rot.add(p)}const bk=new THREE.Mesh(new THREE.CylinderGeometry(1.25,1.05,.4,8),M(0x2f6e5c,{roughness:.7}));bk.position.y=2.65;rot.add(bk);const rf=new THREE.Mesh(new THREE.CylinderGeometry(.35,1.7,.75,8),M(0x4a4a48,{roughness:.8}));rf.position.y=3.2;rot.add(rf);const rfe=new THREE.Mesh(new THREE.CylinderGeometry(1.72,1.72,.08,8),M(0x6a3a26));rfe.position.y=2.84;rot.add(rfe);const bj=new THREE.Mesh(new THREE.SphereGeometry(.24,14,10),GO);bj.position.y=3.75;rot.add(bj);const ax=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,.5,8),GO);ax.position.y=3.5;rot.add(ax);
+  /* 돌리는 손잡이(아래 가로대) */for(let i=0;i<4;i++){const a=i*Math.PI/2+Math.PI/8;const hb=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.7,6),M(0x6a4a32));hb.rotation.z=Math.PI/2;hb.position.set(Math.cos(a)*1.4,.25,Math.sin(a)*1.4);hb.rotation.y=-a;rot.add(hb)}
+  g.position.set(x,1.1,HZ+.4);G.add(g);g.traverse(e=>{if(e.isMesh){e.castShadow=true;cam.push(e)}});YJ.push(rot);solids.push({cx:x,cz:HZ+.4,r:1.6,y0:0,y1:5})};mkY(-2.7);mkY(2.7);
+ /* 앞마당 석등 + 계단 */{const S=M(0x9a9488,{roughness:.95});const g=new THREE.Group();const b=new THREE.Mesh(new THREE.CylinderGeometry(.5,.6,.4,8),S);b.position.y=.2;g.add(b);const c=new THREE.Mesh(new THREE.CylinderGeometry(.18,.2,1.2,8),S);c.position.y=1;g.add(c);const fb=new THREE.Mesh(new THREE.CylinderGeometry(.55,.4,.3,8),S);fb.position.y=1.7;g.add(fb);const fl=new THREE.Mesh(new THREE.CylinderGeometry(.4,.4,.6,8),S);fl.position.y=2.15;g.add(fl);const cap=new THREE.Mesh(new THREE.CylinderGeometry(.15,.7,.35,8),S);cap.position.y=2.6;g.add(cap);g.position.set(0,0,-2);G.add(g);g.traverse(e=>{if(e.isMesh){e.castShadow=true;cam.push(e)}});solids.push({cx:0,cz:-2,r:.65,y0:0,y1:3})}
+ /* 마당 둘레 나무(가까이만) */{const N=mini?0:16;const TR=new THREE.InstancedMesh(new THREE.CylinderGeometry(.18,.3,1,7),M(0x5a4232),N),FO=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,1),M(0x2e4a26,{roughness:.95}),N);const o=new THREE.Object3D();let n=0;for(let i=0;i<400&&n<N;i++){const a=r()*6.28,d=34+r()*18;const x=Math.cos(a)*d,z=Math.sin(a)*d-4;if(z<-30||Math.abs(x)<8&&z>0)continue;const h=5+r()*3,s=2+r()*1;o.position.set(x,h/2,z);o.rotation.set((r()-.5)*.25,0,(r()-.5)*.25);o.scale.set(1,h,1);o.updateMatrix();TR.setMatrixAt(n,o.matrix);o.position.set(x,h+s*.2,z);o.rotation.set(0,r()*3,0);o.scale.set(s*1.5,s*.7,s*1.4);o.updateMatrix();FO.setMatrixAt(n++,o.matrix)}TR.count=FO.count=n;G.add(TR,FO)}
+ let st=0,T0=0,HOLD=0,said=0;const DUR=12;let rang=0;
+ window.__YCYTURN=(off,hold)=>{HOLD=+hold||0;st=.001;T0=performance.now()-(+off||0)*1000;said=0;try{window.__H3.ctx().say('윤장대를 밀어 돌려요! 빙글빙글~',2.4)}catch(e){}};
+ const tick=(P,dt)=>{if(!st)return;st=HOLD||Math.max(.001,(performance.now()-T0)/1000);const sp=st<2?st/2:st>DUR-3?Math.max(0,(DUR-st)/3):1;rang+=sp*1.2*(dt||.016);YJ[0].rotation.y=rang;YJ[1].rotation.y=-rang;IL.intensity=18+10*sp;
+  if(st>5&&said<1){said=1;try{window.__H3.ctx().say('한 바퀴 돌리면 경전을 한 번 읽은 것과 같대요.',2.6)}catch(e){}}
+  if(st>DUR&&!HOLD){st=0;IL.intensity=18;try{window.__H3.ctx().say('윤장대가 멈췄어요! 고려 때 만든 우리나라 하나뿐인 윤장대예요.',5);window.__H3.ctx().done('ycyongmun_turn',100,'윤장대 돌리기')}catch(e){}}};
+ /* 안내(심플: 넷, 한 문장) */const sp=(x,z,rr,t,h)=>spots.push({x,y:0,z,r:rr,t,h});
+ sp(-5,10,2.6,'용문사','소백산 자락의 오래된 절이에요.');
+ sp(4.2,-5.4,2.2,'윤장대 돌리기','경전을 넣은 팔각 책장을 돌려요.');
+ sp(-4.4,-5.4,2.2,'대장전','고려 때 지은 경전 보관 법당이에요.');
+ sp(14,10,2.2,'발굴 탐지 자리','절 마당 흙 속 옛 물건을 찾아 봐요.');
+ const mk=fn=>()=>{const g=new THREE.Group();fn(g);return g};
+ const ITEMS=[
+  {n:'경전 함 고리',h:'경전 상자에 달던 쇠 고리예요.',mk:mk(g=>{g.add(new THREE.Mesh(new THREE.TorusGeometry(.03,.008,6,14),M(0x6a5a2a,{metalness:.6})))})},
+  {n:'기와 조각',h:'옛 법당 지붕 기와 조각이에요.',mk:mk(g=>{g.add(new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.1,10,1,true,0,3.1),M(0x5a5a58,{side:THREE.DoubleSide})))})},
+  {n:'단청 안료 조각',h:'단청을 칠하던 푸른 돌가루 덩이예요.',mk:mk(g=>{g.add(new THREE.Mesh(new THREE.DodecahedronGeometry(.03),M(0x2f6e5c)))})},
+  {n:'엽전',h:'절에 시주하던 엽전이에요.',mk:mk(g=>{g.add(new THREE.Mesh(new THREE.TorusGeometry(.03,.012,6,14),M(0x6a5a2a,{metalness:.6})))})}];
+ window.__YCYDIG=()=>{const X=14,Z=10;window.__DETECT&&window.__DETECT({key:'ycyongmun_dig',title:'절 마당 탐지',emoji:'⛏️',bg:'#22201c',count:4,TL:150,cand:[[X,Z],[X+2,Z+.5],[X-1,Z+1],[X+1,Z-.5],[X+3,Z+1],[X-2,Z]],items:ITEMS,intro:'흙 속 옛 물건 네 가지를 찾아 봐요!',okText:'예천은 물이 휘감아 도는 회룡포로도 유명해요.'})};
+ const meta={quest:{t:'돌리는 책장',d:'절, 윤장대, 대장전.',steps:[['용문사','용문사'],['윤장대 돌리기','윤장대 돌리기'],['대장전','대장전']]},
+  title:'예천 용문사',hint:'대장전 앞에 서서 안의 윤장대 둘을 들여다봐요.',
+  ibl:true,env:{plaza:null,beds:false,trees:false,treeAvoid:()=>true,noHills:true,noGrass:true,sign:{x:6,z:24,lines:['용문사','예천']}},
+  npc:[['science',[[3,20],[4,20],[4,21],[3,21]]]],bounds:[-34,30,-24,34],level:()=>'용문사',camCap:()=>Infinity,fillAvoid:()=>true,tick,
+  baseAt:(x,z)=>Math.abs(x)<6.4&&Math.abs(z-HZ)<4.9?1.1:H(x,z),
+  mini:{S:2.4,ox:0,oz:-4,draw(g,X,Z,S){g.fillStyle='#6e7e46';g.fillRect(0,0,300,300);g.fillStyle='#c4b89a';g.beginPath();g.arc(X(0),Z(-4),26*S,0,6.3);g.fill();g.fillStyle='#9a3a26';g.fillRect(X(-6.3),Z(HZ-4.8),12.6*S,9.6*S)}}};
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:2,z:26,yaw:Math.PI},size:{}},meta)}
