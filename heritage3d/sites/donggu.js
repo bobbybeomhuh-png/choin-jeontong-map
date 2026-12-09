@@ -78,4 +78,4 @@ export function buildDonggu(opts={}){const mini=!!opts.mini;const G=new THREE.Gr
   npc:[['science',[[8,24],[18,24],[18,32],[8,32]]]],bounds:[-90,90,-90,90],level:()=>'구리',camCap:()=>Infinity,baseAt:(x,z)=>H(x,z),
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.3,ox:0,oz:-10,draw(g,X,Z,S){g.fillStyle='#7a9a4a';g.fillRect(0,0,300,300);g.fillStyle='#c8b070';g.beginPath();g.arc(X(LX),Z(LZ),5*S,0,7);g.fill();g.fillStyle='#b8b0a0';g.fillRect(X(LX-1.4),Z(-11),2.8*S,31*S);g.fillStyle='#b8301a';g.fillRect(X(LX-3),Z(20)-2,6*S,4);g.fillStyle='#8a6a48';g.fillRect(X(YX-5),Z(YZ-13),10*S,6*S);g.fillRect(X(QX-1.6),Z(QZ-1.2),3.2*S,2.4*S)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:12,z:30,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawnBy:{'남양주':{x:40,z:-14,yaw:0}},spawn:{x:12,z:30,yaw:Math.PI},size:{}},meta)}

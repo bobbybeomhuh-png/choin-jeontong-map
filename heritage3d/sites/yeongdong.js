@@ -62,4 +62,4 @@ export function buildYeongdong(opts={}){const mini=!!opts.mini;const G=new THREE
   npc:[['science',[[-6,18],[4,18],[4,28],[-6,28]]]],bounds:[-90,90,-90,90],level:()=>'영동',camCap:()=>Infinity,
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.2,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#8a9a4a';g.fillRect(0,0,300,300);g.fillStyle='#9a3a26';g.fillRect(X(HX-6),Z(HZ-4),12*S,8*S);g.fillRect(X(NX-3.5),Z(NZ-2.5),7*S,5*S);g.fillStyle='#5a9ab0';g.fillRect(X(VX-5),0,10*S,300)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:26,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawnBy:{'괴산':{x:40,z:-6,yaw:0}},spawn:{x:0,z:26,yaw:Math.PI},size:{}},meta)}

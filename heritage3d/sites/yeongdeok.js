@@ -67,4 +67,4 @@ export function buildYeongdeok(opts={}){const mini=!!opts.mini;const G=new THREE
   npc:[['science',[[-6,22],[4,22],[4,32],[-6,32]]]],bounds:[-90,80,-90,90],level:()=>'영덕',camCap:()=>Infinity,
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.2,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#8a9a4a';g.fillRect(0,0,300,300);g.fillStyle='#2a6a9a';g.fillRect(X(46),0,300,300);g.fillStyle='#9a9690';g.fillRect(X(47),Z(PZ-2),30*S,4*S);g.fillStyle='#c84a3a';g.fillRect(X(MKX-4),Z(-21),9*S,38*S);g.fillStyle='#9a3a26';g.fillRect(X(BX-5.5),Z(BZ-3.5),11*S,7*S);g.fillStyle='#3a6a7a';g.beginPath();g.arc(X(BX+16),Z(BZ+8),6*S,0,7);g.fill()}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:30,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawnBy:{'울진':{x:-40,z:-34,yaw:Math.PI}},spawn:{x:0,z:30,yaw:Math.PI},size:{}},meta)}
