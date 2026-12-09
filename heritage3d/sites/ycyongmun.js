@@ -4,7 +4,7 @@
    놀이(새 방식): 윤장대 돌리기 — 두 윤장대가 천천히 돌아가요. 발굴 탐지. */
 import * as THREE from 'three';
 import {mulb} from './sungnyemun.js';
-import {buildHall} from './hallkit.js';
+import {buildHall,curvedRoof} from './hallkit.js';
 export function buildYcyongmun(opts={}){const mini=!!opts.mini;const G=new THREE.Group();const solids=[],cam=[],spots=[];const r=mulb(1173);
  const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85},o));
  const H=(x,z)=>{const d=Math.hypot(x*.9,z+8);const e=Math.max(0,d-58);return e<=0?0:Math.min(60,e*e*.004+e*.24)*(1+.35*Math.sin(Math.atan2(z+8,x)*3+2))+Math.sin(x*.05)*Math.sin(z*.04)*5*Math.min(1,e/40)};
@@ -24,6 +24,7 @@ export function buildYcyongmun(opts={}){const mini=!!opts.mini;const G=new THREE
   if(st>5&&said<1){said=1;try{window.__H3.ctx().say('한 바퀴 돌리면 경전을 한 번 읽은 것과 같대요.',2.6)}catch(e){}}
   if(st>DUR&&!HOLD){st=0;IL.intensity=18;try{window.__H3.ctx().say('윤장대가 멈췄어요! 고려 때 만든 우리나라 하나뿐인 윤장대예요.',5);window.__H3.ctx().done('ycyongmun_turn',100,'윤장대 돌리기')}catch(e){}}};
  /* 둘레 산 숲(실제 용문사는 소백산 자락 숲 속) */if(!mini){const N=2200;const TR=new THREE.InstancedMesh(new THREE.CylinderGeometry(.3,.45,1,5),M(0x4e3a2c),N),FO=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,1),new THREE.MeshStandardMaterial({roughness:.95}),N);const o=new THREE.Object3D(),c=new THREE.Color();let n=0;for(let i=0;i<20000&&n<N;i++){const a=r()*Math.PI*2,d=62+r()*160;const x=Math.cos(a)*d/.9,z=-8+Math.sin(a)*d;const y=H(x,z);if(y<1.5)continue;const h=4+r()*3,s=4.5+r()*2.5;o.position.set(x,y+h/2-.6,z);o.rotation.set(0,0,0);o.scale.set(1,h,1);o.updateMatrix();TR.setMatrixAt(n,o.matrix);o.position.set(x,y+h+s*.15,z);o.rotation.set(0,r()*3,0);o.scale.set(s*1.3,s*.95,s*1.2);o.updateMatrix();FO.setMatrixAt(n,o.matrix);const q=r();c.set(q<.5?'#2f4826':q<.8?'#3e5a2c':q<.92?'#6a5a2a':'#7a4a24');c.offsetHSL(0,0,(r()-.5)*.06);FO.setColorAt(n,c);n++}TR.count=FO.count=n;G.add(TR,FO)}
+ /* 일주문(뒤쪽 진입로 끝): 기둥 둘 + 공포 + 곡선 기와지붕 + 현판 */{const GZ=44,GX=2;const PL=M(0x8a3a26,{roughness:.7}),GR=M(0x2f6a5a,{roughness:.7});for(const sx of[-1,1]){const c=new THREE.Mesh(new THREE.CylinderGeometry(.32,.36,4.2,14),PL);c.position.set(GX+sx*2.2,2.1,GZ);G.add(c);cam.push(c);solids.push({cx:GX+sx*2.2,cz:GZ,r:.4,y0:0,y1:4.2});const st=new THREE.Mesh(new THREE.CylinderGeometry(.5,.55,.35,12),M(0x9a948a));st.position.set(GX+sx*2.2,.17,GZ);G.add(st)}const bm=new THREE.Mesh(new THREE.BoxGeometry(5.6,.45,.5),GR);bm.position.set(GX,4.1,GZ);G.add(bm);const br=new THREE.Mesh(new THREE.BoxGeometry(5.9,.55,1.1),M(0x3a6a5c));br.position.set(GX,4.6,GZ);G.add(br);curvedRoof(G,GX,4.6,GZ,7.6/.72,3.2/.72,1.6);const c=document.createElement('canvas');c.width=384;c.height=96;const q=c.getContext('2d');q.fillStyle='#1d2a26';q.fillRect(0,0,384,96);q.strokeStyle='#c8a050';q.lineWidth=6;q.strokeRect(5,5,374,86);q.fillStyle='#e8d090';q.font='bold 54px serif';q.textAlign='center';q.textBaseline='middle';q.fillText('小白山龍門寺',192,52);for(const[ry,zz]of[[0,GZ-.28],[Math.PI,GZ+.28]]){const pq=new THREE.Mesh(new THREE.PlaneGeometry(2.6,.65),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c)}));pq.position.set(GX,3.55,zz);pq.rotation.y=ry+Math.PI;G.add(pq)}}
  /* 안내(심플: 넷, 한 문장) */const sp=(x,z,rr,t,h)=>spots.push({x,y:0,z,r:rr,t,h});
  sp(-5,10,2.6,'용문사','소백산 자락의 오래된 절이에요.');
  sp(4.2,-5.4,2.2,'윤장대 돌리기','경전을 넣은 팔각 책장을 돌려요.');
