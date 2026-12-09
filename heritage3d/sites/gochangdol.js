@@ -74,4 +74,4 @@ export function buildGochangdol(opts={}){const mini=!!opts.mini;const G=new THRE
   npc:[['science',[[16,20],[24,20],[24,28],[16,28]]]],bounds:[-90,90,-80,90],level:()=>'고창',camCap:()=>Infinity,baseAt:(x,z)=>H(x,z),
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.2,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#8a9a4a';g.fillRect(0,0,300,300);g.fillStyle='#6a7a3a';g.fillRect(0,0,300,Z(-30));g.fillStyle='#7a7468';for(const[x,z]of DOL)g.fillRect(X(x)-3,Z(z)-2,6,4);g.fillStyle='#1f4a24';g.fillRect(X(SX-16),Z(SZ-34),32*S,14*S)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:20,z:26,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:20,z:26,yaw:-2.38},size:{}},meta)}
