@@ -1,0 +1,43 @@
+/* 하동 금오산 짚라인(2026-12-09 새로 지음, 심플하게): 공개 사진으로 간추려 지음.
+   하동 금오산(해발 약 849m) 꼭대기 출발대에서 남해 바다 쪽으로 줄을 타고 내려가는 짚라인(길이 약 3.2km, 아시아에서 손꼽히게 긴 줄).
+   발아래로 섬이 점점이 뜬 남해 바다와 바닷가 마을이 보여요. 크기는 화면에 맞게 줄였어요(산 높이 약 140m, 줄 약 360m).
+   놀이(새 방식): 짚라인 타기 — 도르래에 매달려 줄을 따라 바다 쪽으로 쭉 미끄러져 내려가요. 발굴 탐지. */
+import * as THREE from 'three';
+import {mulb} from './sungnyemun.js';
+export function buildHdzip(opts={}){const mini=!!opts.mini;const G=new THREE.Group();const solids=[],cam=[],spots=[];const r=mulb(2016);
+ const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85},o));
+ const DROP=140;const SEAZ=-330;/* 바닷가 z */
+ const nz=(x,z)=>Math.sin(x*.021+z*.017)*9+Math.sin(x*.05-z*.04)*4;
+ const H=(x,z)=>{if(z>-4)return Math.min(.6,(z+4)*.03);const u=Math.min(1,(-4-z)/(-SEAZ-4));let y=-DROP*(1-(1-u)*(1-u)*(1-u*.3))+nz(x,z)*Math.min(1,(-4-z)/40)*(1-u*.7);y+=Math.max(0,Math.abs(x)-120)*.5;if(z<SEAZ)y=-DROP-4-(SEAZ-z)*.05;return Math.min(30,y)};
+ {const g=new THREE.PlaneGeometry(700,600,200,170);g.rotateX(-Math.PI/2);g.translate(0,0,-270);const p=g.attributes.position,col=[],c=new THREE.Color();for(let k=0;k<p.count;k++){const x=p.getX(k),z=p.getZ(k);const y=H(x,z);p.setY(k,y);const beach=z<SEAZ+20&&z>SEAZ-4&&y<-DROP+8;c.set(beach?'#d8c8a0':(z>-4?(r()<.5?'#8a8678':'#7a786c'):(r()<.5?'#3a5e2a':'#466a30'))).offsetHSL(0,0,(r()-.5)*.05);col.push(c.r,c.g,c.b)}g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.computeVertexNormals();const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1}));m.receiveShadow=true;G.add(m)}
+ /* 바다(가장자리를 하늘 수평선까지 살짝 올림) */{const q=new THREE.RingGeometry(1,588,128,40);q.rotateX(-Math.PI/2);const p=q.attributes.position;for(let k=0;k<p.count;k++){const d=Math.hypot(p.getX(k),p.getZ(k));const u=Math.max(0,(d-200)/388);p.setY(k,u*u*(DROP-2))}q.computeVertexNormals();const w=new THREE.Mesh(q,M(0x24587a,{roughness:.08,metalness:.35,side:THREE.DoubleSide}));w.position.set(0,-DROP-2.5,0);G.add(w)}
+ /* 섬들 */for(const[x,z,s]of[[-140,-430,30],[60,-470,42],[170,-420,22],[-30,-520,18],[-230,-500,36]]){const m=new THREE.Mesh(new THREE.SphereGeometry(1,20,10,0,Math.PI*2,0,Math.PI/2),M(0x3e5e34,{roughness:1}));m.scale.set(s*1.4,s*.6,s);const dd=Math.hypot(x,z),uu=Math.max(0,(dd-200)/388);m.position.set(x,-DROP-3.5+uu*uu*(DROP-2),z);G.add(m)}
+ /* 바닷가 마을 */{const N=mini?0:160;const B=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),M(0xffffff,{roughness:.6}),N);const o=new THREE.Object3D(),c=new THREE.Color();for(let i=0;i<N;i++){const x=-110+r()*220,z=SEAZ+6+r()*26;const y=H(x,z);const h=3+r()*3;o.position.set(x,y+h/2,z);o.scale.set(4+r()*3,h,4+r()*3);o.rotation.y=(r()-.5)*.4;o.updateMatrix();B.setMatrixAt(i,o.matrix);c.set([0xe8e4dc,0xd0c8bc,0xb84a3a,0x3a6aa8,0x4a8a6a][i%5]);B.setColorAt(i,c)}G.add(B)}
+ /* 숲 */{const N=mini?0:3600;const FO=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,1),M(0xffffff,{roughness:.95}),N);const o=new THREE.Object3D(),c=new THREE.Color();let n=0;for(let i=0;i<40000&&n<N;i++){const x=-300+r()*600,z=-8-r()*(-SEAZ-40);if(Math.abs(x)<12&&z>-40)continue;const y=H(x,z);const s=2.4+r()*2;o.position.set(x,y+s*.8,z);o.scale.set(s,s*1.2,s);o.updateMatrix();FO.setMatrixAt(n,o.matrix);c.set([0x2e5226,0x3a5e2c,0x4a6a30,0x5a6a34][Math.floor(r()*4)]);FO.setColorAt(n++,c)}FO.count=n;G.add(FO)}
+ /* 출발대(철골 탑) */const ST=new THREE.Vector3(0,0,-2);{const g=new THREE.Group();const S=M(0x5a5a5a,{metalness:.6,roughness:.4});for(const[x,z]of[[-3,-3],[3,-3],[-3,3],[3,3]]){const p=new THREE.Mesh(new THREE.BoxGeometry(.4,7,.4),S);p.position.set(x,3.5,z);g.add(p)}const fl=new THREE.Mesh(new THREE.BoxGeometry(8,.4,8),M(0x8a7a64));fl.position.y=6;g.add(fl);const rf=new THREE.Mesh(new THREE.BoxGeometry(8.6,.3,8.6),M(0xe08020));rf.position.y=9.6;g.add(rf);for(const[x,z]of[[-3.8,-3.8],[3.8,-3.8],[-3.8,3.8],[3.8,3.8]]){const p=new THREE.Mesh(new THREE.BoxGeometry(.25,3.6,.25),S);p.position.set(x,7.8,z);g.add(p)}const st=new THREE.Mesh(new THREE.BoxGeometry(1.4,6,2),M(0x8a7a64));st.position.set(4.6,3,2);st.rotation.x=0;g.add(st);const c=document.createElement('canvas');c.width=512;c.height=72;const q=c.getContext('2d');q.fillStyle='#e08020';q.fillRect(0,0,512,72);q.fillStyle='#fff';q.font='bold 44px sans-serif';q.textAlign='center';q.fillText('금오산 짚라인',256,52);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const sg=new THREE.Mesh(new THREE.PlaneGeometry(7,1),new THREE.MeshBasicMaterial({map:t,side:THREE.DoubleSide}));sg.position.set(0,10.4,4.31);g.add(sg);g.position.copy(ST);G.add(g)}
+ /* 줄 */const A=new THREE.Vector3(0,7.4,-5),B=new THREE.Vector3(30,H(30,SEAZ+40)+5,SEAZ+40);const ROPE=t=>{const p=A.clone().lerp(B,t);p.y-=Math.sin(t*Math.PI)*16;return p};{for(const dx of[-1.2,1.2]){const pts=[];for(let i=0;i<=60;i++){const p=ROPE(i/60);p.x+=dx;pts.push(p)}G.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),120,.05,4),M(0x2a2a2a,{metalness:.6})))}const ed=new THREE.Mesh(new THREE.BoxGeometry(8,4,6),M(0x8a7a64));ed.position.set(B.x,B.y-3,B.z);G.add(ed)}
+ /* 타는 사람 */const RD=[];const mkRider=(col)=>{const g=new THREE.Group();const pl=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,.4,10),M(0x3a3a3a,{metalness:.6}));pl.rotation.z=Math.PI/2;g.add(pl);const ln=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,1.2,4),M(0x2a2a2a));ln.position.y=-.7;g.add(ln);const bd=new THREE.Mesh(new THREE.CapsuleGeometry(.28,.7,4,8),M(col));bd.position.y=-1.7;bd.rotation.x=.6;g.add(bd);const hm=new THREE.Mesh(new THREE.SphereGeometry(.22,10,8),M(0xf0f0ea));hm.position.set(0,-1.05,.15);g.add(hm);G.add(g);return g};
+ const OTH=[mkRider(0x2a6ad8),mkRider(0x2aa86a)];const ME=mkRider(0xd8302a);ME.visible=false;
+ /* 놀이 */let st=0,T0=0,HOLD=0,said=0;const DUR=14;window.__HDZRIDE=(off,hold)=>{HOLD=+hold||0;st=.001;T0=performance.now()-(+off||0)*1000;said=0;ME.visible=true;try{window.__H3.ctx().say('안전줄 걸고… 하나, 둘, 셋! 출발!',2)}catch(e){}};
+ const tick=(P,dt)=>{const now=performance.now()/1000;OTH.forEach((g,i)=>{const t=((now*.05)+i*.5)%1;const p=ROPE(t);p.x+=(i?-1.2:1.2);g.position.copy(p)});if(!st)return;st=HOLD||Math.max(.001,(performance.now()-T0)/1000);const u=Math.min(1,Math.max(0,(st-1)/11));const e=u<.15?u*u/.3:(u>.9?1-(1-u)*(1-u)/.2:u);const p=ROPE(Math.min(.995,e));p.x+=1.2;ME.position.copy(p);ME.rotation.x=Math.sin(now*3)*.05;
+  if(st>4&&said<1){said=1;try{window.__H3.ctx().say('슈우웅~ 남해 바다가 발아래에 펼쳐져요!',2.4)}catch(e){}}
+  if(st>DUR&&!HOLD){st=0;ME.visible=false;try{window.__H3.ctx().say('도착! 금오산 짚라인은 3.2km나 되는, 아시아에서 손꼽히게 긴 줄이에요.',5);window.__H3.ctx().done('hdzip_ride',100,'짚라인 타기')}catch(e){}}};
+ /* 안내(심플: 넷, 한 문장) */const sp=(x,z,rr,t,h)=>spots.push({x,y:H(x,z),z,r:rr,t,h});
+ sp(-8,8,2.6,'금오산 꼭대기','남해 바다가 내려다보이는 산꼭대기예요.');
+ sp(8,8,2.6,'짚라인 타기','줄을 타고 바다 쪽으로 내려가요.');
+ sp(0,16,2.2,'남해 바다','섬이 점점이 뜬 한려해상이에요.');
+ sp(-14,16,2.2,'발굴 탐지 자리','산꼭대기 흙 속 옛 물건을 찾아 봐요.');
+ const mk=fn=>()=>{const g=new THREE.Group();fn(g);return g};
+ const ITEMS=[
+  {n:'봉수대 숯',h:'금오산 봉수대에서 피우던 숯이에요.',mk:mk(g=>{g.add(new THREE.Mesh(new THREE.DodecahedronGeometry(.04),M(0x1a1a1a)))})},
+  {n:'기와 조각',h:'산꼭대기 옛 건물의 기와 조각이에요.',mk:mk(g=>{g.add(new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.12,12,1,true,0,1.6),M(0x4a4a4a,{side:THREE.DoubleSide})))})},
+  {n:'쇠 화살촉',h:'봉수대를 지키던 군사의 화살촉이에요.',mk:mk(g=>{g.add(new THREE.Mesh(new THREE.ConeGeometry(.02,.1,3),M(0x5a4a3a,{metalness:.5})))})},
+  {n:'찻잔 조각',h:'하동 차를 마시던 찻잔 조각이에요.',mk:mk(g=>{g.add(new THREE.Mesh(new THREE.CylinderGeometry(.05,.035,.04,12,1,true,0,2),M(0x8aa08a,{side:THREE.DoubleSide,roughness:.3})))})}];
+ window.__HDZDIG=()=>{const X=-14,Z=16;window.__DETECT&&window.__DETECT({key:'hdzip_dig',title:'금오산 꼭대기 탐지',emoji:'⛏️',bg:'#22201c',count:4,TL:150,cand:[[X,Z],[X+2,Z+1],[X-1,Z+2],[X+1,Z-1],[X+3,Z+2],[X-2,Z]],items:ITEMS,intro:'흙 속 옛 물건 네 가지를 찾아 봐요!',okText:'하동 금오산 꼭대기에는 바다 소식을 불로 알리던 봉수대가 있었어요.'})};
+ const meta={quest:{t:'바다로 쭉',d:'산꼭대기, 바다, 짚라인.',steps:[['금오산 꼭대기','금오산 꼭대기'],['남해 바다','남해 바다'],['짚라인 타기','짚라인 타기']]},
+  title:'하동 금오산 짚라인',hint:'출발대 앞에서 짚라인을 타 봐요.',
+  ibl:true,env:{plaza:null,beds:false,trees:false,treeAvoid:()=>true,noHills:true,noRidge:true,noGrass:true,groundY:-150,sign:{x:-16,z:10,lines:['금오산 짚라인','하동']}},
+  npc:[['science',[[4,14],[5,14],[5,15],[4,15]]]],bounds:[-20,20,0,22],level:()=>'금오산',camCap:()=>Infinity,fillAvoid:()=>true,tick,
+  baseAt:(x,z)=>H(x,z),
+  mini:{S:.4,ox:0,oz:-150,draw(g,X,Z,S){g.fillStyle='#466a30';g.fillRect(0,0,300,300);g.fillStyle='#24587a';g.fillRect(0,0,300,Z(SEAZ));g.strokeStyle='#2a2a2a';g.lineWidth=2;g.beginPath();g.moveTo(X(A.x),Z(A.z));g.lineTo(X(B.x),Z(B.z));g.stroke()}}};
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:18,yaw:Math.PI},size:{}},meta)}
