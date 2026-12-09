@@ -8,7 +8,7 @@ import {mulb} from './sungnyemun.js';
 export function buildGangcheon(opts={}){const mini=!!opts.mini;const G=new THREE.Group();const solids=[],cam=[],spots=[];const r=mulb(1981);
  const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85},o));
  const BZ=-50,BY=50,BL=76;/* 구름다리: z=-50, 높이 50, x -38..38 */
- const H=(x,z)=>{const cx=Math.sin(z*.02)*4;const d=Math.abs(x-cx);let y=d<9?Math.max(0,(d-6)*.2):(d-9)*1.72+.6;y=Math.min(y,64+Math.sin(z*.05+x*.03)*6);const rough=Math.min(1,Math.max(0,(d-9)/6));const L=3.2+Math.sin(z*.07)*.8;const st=(Math.round(y/L)*L-y)*.55*rough;return y+st+Math.sin(z*.03)*.4+rough*(Math.sin(z*.23+x*.11)*2.2+Math.sin(z*.61-x*.37)*1.1+Math.sin(x*.9+z*.4)*.5)};
+ const H=(x,z)=>{const cx=Math.sin(z*.02)*4;const d=Math.abs(x-cx);let y=d<9?Math.max(0,(d-6)*.2):(d-9)*1.72+.6;y=Math.min(y,64+Math.sin(z*.05+x*.03)*6);const rough=Math.min(1,Math.max(0,(d-9)/6));const L=3.2+Math.sin(z*.07)*.8;const st=(Math.round(y/L)*L-y)*.55*rough;const wd=Math.abs(x-cx-2.5);if(wd<3.2&&z<64)return -.5+Math.max(0,wd-2.2)*.5;return y+st+Math.max(0,Math.sin(z*.03)*.4)*Math.min(1,Math.max(0,wd-3.2)/2)+rough*(Math.sin(z*.23+x*.11)*2.2+Math.sin(z*.61-x*.37)*1.1+Math.sin(x*.9+z*.4)*.5)};
  {const g=new THREE.PlaneGeometry(260,360,130,180);g.rotateX(-Math.PI/2);g.translate(0,0,-60);const p=g.attributes.position;for(let k=0;k<p.count;k++)p.setY(k,H(p.getX(k),p.getZ(k)));g.computeVertexNormals();const n=g.attributes.normal;const col=[],c=new THREE.Color();for(let k=0;k<p.count;k++){const y=p.getY(k),ny=n.getY(k);c.set(y<.6?(r()<.5?'#8a8070':'#7a7264'):ny<.6?(()=>{const b=Math.sin(y*1.9+p.getZ(k)*.05)+.4*Math.sin(p.getX(k)*.7+p.getZ(k)*.3);return b>.7?'#3e3a34':b>.1?'#5e584e':b>-.5?'#6e685c':'#7e7666'})():(r()<.33?'#6a5434':r()<.5?'#7a5a30':'#5a5430')).offsetHSL(0,0,(r()-.5)*.06);col.push(c.r,c.g,c.b)}g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1}));m.receiveShadow=true;G.add(m)}
  /* 계곡물 */{const pts=[];for(let z=60;z>-200;z-=4)pts.push([Math.sin(z*.02)*4+2.5,z]);const pos=[],idx=[];pts.forEach(([x,z],i)=>{pos.push(x-2.2,-.25,z,x+2.2,-.25,z);if(i<pts.length-1){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)}});const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();G.add(new THREE.Mesh(g,M(0x5a8a8a,{roughness:.05,metalness:.3,side:THREE.DoubleSide})))}
  /* 계곡 바위(매끈한 화강암) */{const RK=M(0x8a8476,{roughness:.95});const N=mini?0:70;for(let i=0;i<N;i++){const z=40-r()*200,x=Math.sin(z*.02)*4+2.5+(r()-.5)*7;const s=.4+r()*1.2;const g=new THREE.SphereGeometry(1,14,10);const p=g.attributes.position,sd=r()*9;for(let k=0;k<p.count;k++){const X=p.getX(k),Y=p.getY(k),Z=p.getZ(k);const f=1+.15*Math.sin(X*2.3+sd)*Math.sin(Z*2+Y*1.7);p.setXYZ(k,X*f,Y*f*.55,Z*f)}g.computeVertexNormals();const m=new THREE.Mesh(g,RK);m.scale.setScalar(s);m.position.set(x,-.2+s*.15,z);G.add(m)}}
@@ -30,19 +30,19 @@ export function buildGangcheon(opts={}){const mini=!!opts.mini;const G=new THREE
  /* 안내(심플: 넷, 한 문장) */const sp=(x,z,rr,t,h)=>spots.push({x,y:0,z,r:rr,t,h});
  sp(-4,4,2.6,'강천산','바위 골짜기에 애기단풍이 물드는 산이에요.');
  sp(-8,-6,2.4,'병풍폭포','바위 절벽을 타고 물이 쏟아져요.');
- sp(4,-14,2.4,'구름다리 건너기','골짜기 위 빨간 다리를 건너요.');
- sp(5,6,2.2,'발굴 탐지 자리','계곡 옆 흙 속 옛 물건을 찾아 봐요.');
+ sp(7.5,-14,2.4,'구름다리 건너기','골짜기 위 빨간 다리를 건너요.');
+ sp(8.4,6,2.2,'발굴 탐지 자리','계곡 옆 흙 속 옛 물건을 찾아 봐요.');
  const mk=fn=>()=>{const g=new THREE.Group();fn(g);return g};
  const ITEMS=[
   {n:'고추장 단지 조각',h:'순창 고추장을 담던 단지 조각이에요.',mk:mk(g=>{g.add(new THREE.Mesh(new THREE.CylinderGeometry(.08,.07,.05,10,1,true,0,1.6),M(0x5a3a2a,{side:THREE.DoubleSide})))})},
   {n:'단풍잎 화석',h:'돌에 찍힌 단풍잎 모양이에요.',mk:mk(g=>{g.add(new THREE.Mesh(new THREE.CylinderGeometry(.04,.045,.015,7),M(0x8a7a6a)))})},
   {n:'짚신 조각',h:'옛 나무꾼이 신던 짚신 조각이에요.',mk:mk(g=>{g.add(new THREE.Mesh(new THREE.BoxGeometry(.1,.01,.04),M(0xb89a5a)))})},
   {n:'엽전',h:'산사로 가던 길에 떨어뜨린 엽전이에요.',mk:mk(g=>{g.add(new THREE.Mesh(new THREE.TorusGeometry(.03,.012,6,14),M(0x6a5a2a,{metalness:.6})))})}];
- window.__GCSDIG=()=>{const X=5,Z=6;window.__DETECT&&window.__DETECT({key:'gangcheon_dig',title:'계곡 탐지',emoji:'⛏️',bg:'#22201c',count:4,TL:150,cand:[[X,Z],[X+1,Z+.5],[X-1,Z+1],[X+1,Z-.5],[X+2,Z+1],[X-1.5,Z]],items:ITEMS,intro:'흙 속 옛 물건 네 가지를 찾아 봐요!',okText:'강천산은 1981년 우리나라 첫 군립공원이 되었어요.'})};
+ window.__GCSDIG=()=>{const X=8.4,Z=6;window.__DETECT&&window.__DETECT({key:'gangcheon_dig',title:'계곡 탐지',emoji:'⛏️',bg:'#22201c',count:4,TL:150,cand:[[X,Z],[X+1,Z+.5],[X-1,Z+1],[X+1,Z-.5],[X+2,Z+1],[X-1.5,Z]],items:ITEMS,intro:'흙 속 옛 물건 네 가지를 찾아 봐요!',okText:'강천산은 1981년 우리나라 첫 군립공원이 되었어요.'})};
  const meta={quest:{t:'단풍 골짜기',d:'산, 폭포, 다리.',steps:[['강천산','강천산'],['병풍폭포','병풍폭포'],['구름다리 건너기','구름다리 건너기']]},
   title:'순창 강천산',hint:'계곡 길을 걸으며 폭포와 구름다리를 올려다봐요.',
   ibl:true,env:{plaza:null,beds:false,trees:false,treeAvoid:()=>true,noHills:true,noGrass:true,groundY:-8,sign:{x:-6,z:12,lines:['강천산','순창']}},
-  npc:[['science',[[2,8],[3,8],[3,9],[2,9]]]],bounds:[-9,9,-30,20],level:()=>'강천산',camCap:()=>Infinity,fillAvoid:()=>true,tick,
+  npc:[['science',[[-4,9],[-3,9],[-3,10],[-4,10]]]],bounds:[-9,9,-30,20],level:()=>'강천산',camCap:()=>Infinity,fillAvoid:()=>true,tick,
   baseAt:(x,z)=>H(x,z),
   mini:{S:2,ox:0,oz:-10,draw(g,X,Z,S){g.fillStyle='#b8402a';g.fillRect(0,0,300,300);g.fillStyle='#8a8070';g.fillRect(X(-8),0,16*S,300);g.fillStyle='#5a8a8a';g.fillRect(X(0),0,4*S,300);g.fillStyle='#c8302a';g.fillRect(0,Z(BZ)-2,300,4)}}};
  return Object.assign({group:G,solids,cam,spots,spawn:{x:1,z:14,yaw:Math.PI},size:{}},meta)}
