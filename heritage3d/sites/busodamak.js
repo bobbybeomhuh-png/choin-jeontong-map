@@ -46,6 +46,6 @@ export function buildBusodamak(opts={}){const mini=!!opts.mini;const G=new THREE
   title:'옥천 부소담악',hint:'능선 길을 걷고 호수에 물수제비를 떠 봐요.',
   ibl:true,env:{plaza:null,beds:false,trees:false,treeAvoid:()=>true,noHills:true,noGrass:true,groundY:-30,sign:{x:4,z:62,lines:['옥천 부소담악','대청호 바위 병풍']}},
   npc:[['science',[[-3,60],[-1,60],[-1,63],[-3,63]]]],bounds:[-40,40,-60,90],level:()=>'부소담악',camCap:()=>Infinity,fillAvoid:()=>true,tick,
-  baseAt:(x,z)=>{const y=H(x,z);if(z<=36&&z>=-60&&Math.abs(x-RX(z))<.85)return y+.2;return Math.max(y,-.2)},
+  baseAt:(x,z)=>{const y=H(x,z);if(z<=36&&z>=-60&&Math.abs(x-RX(z))<.85)return y+.2;return Math.max(y,-1.1)},
   mini:{S:1.2,ox:0,oz:-20,draw(g,X,Z,S){g.fillStyle='#3a6a6a';g.fillRect(0,0,300,300);g.fillStyle='#5e7a34';g.fillRect(0,0,300,Z(32));g.strokeStyle='#9a9488';g.lineWidth=6;g.beginPath();for(let z=40;z>-300;z-=10)z===40?g.moveTo(X(RX(z)),Z(z)):g.lineTo(X(RX(z)),Z(z));g.stroke()}}};
  return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:66,yaw:Math.PI},size:{}},meta)}
