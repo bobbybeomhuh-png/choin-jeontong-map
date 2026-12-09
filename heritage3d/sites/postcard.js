@@ -21,6 +21,7 @@ export const STAMPS={
  suwon:{m:'suwon/geojunggi',n:'거중기',e:'조선 정조 때',c:'3D KBU jiin712921, CC BY',msg:'수원 화성을 쌓을 때 무거운 돌을 들어 올린 거중기를 봤어요.'},
  seokguram:{m:'vairocana',n:'석굴암 본존불',e:'통일신라',c:'3D 스캔 국가유산청 KHS, CC BY',msg:'석굴암 본존불 앞에서 조용히 인사했어요.'},
  wolji:{p:'stamps/wolji.jpg',n:'경주 동궁과 월지',e:'통일신라',c:'무이 월드 장면',msg:'주령구를 굴렸더니 벌칙이 나왔어요. 밤 연못이 정말 예뻤어요.'},
+ wollyu:{p:'stamps/soswae.jpg',n:'영동 월류봉',e:'간추려 지음',c:'무이 월드 장면',msg:'월류봉에 다녀왔어요. 같이 걸으니 즐거웠어요!'},
  jukbang:{p:'stamps/haenyeo.jpg',n:'사천 실안 죽방렴',e:'간추려 지음',c:'무이 월드 장면',msg:'실안 죽방렴에 다녀왔어요. 같이 걸으니 즐거웠어요!'},
  buncheon:{p:'stamps/soswae.jpg',n:'봉화 분천역 산타마을',e:'간추려 지음',c:'무이 월드 장면',msg:'분천역 산타마을에 다녀왔어요. 같이 걸으니 즐거웠어요!'},
  busodamak:{p:'stamps/soswae.jpg',n:'옥천 부소담악',e:'간추려 지음',c:'무이 월드 장면',msg:'부소담악에 다녀왔어요. 같이 걸으니 즐거웠어요!'},
