@@ -85,4 +85,4 @@ export function buildGokseong(opts={}){const mini=!!opts.mini;const G=new THREE.
   npc:[['science',[[-8,6],[6,6],[6,20],[-8,20]]]],bounds:[-90,90,-80,60],level:()=>'곡성',camCap:()=>Infinity,
   tick:(P,dt)=>{try{nightTick(dt||.016);if(!document.getElementById('gsP'))puff(1.2,dt||.016)}catch(e){}},
   mini:{S:1.2,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#86a050';g.fillRect(0,0,300,300);g.fillStyle='#5a8aa0';g.fillRect(0,Z(TZ+5),300,22*S);g.fillStyle='#6a6a70';g.fillRect(X(TX0),Z(TZ-1),(TX1-TX0)*S,2*S);g.fillStyle='#9a3a26';g.fillRect(X(BX-6),Z(BZ-4),12*S,8*S);g.fillStyle='#e8e0cc';g.fillRect(X(-68),Z(TZ-12.5),12*S,5*S)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:-38,z:6,yaw:-.78},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawnBy:{'장흥':{x:-30,z:-14,yaw:Math.PI}},spawn:{x:-38,z:6,yaw:-.78},size:{}},meta)}

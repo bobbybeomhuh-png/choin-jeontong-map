@@ -81,4 +81,4 @@ export function buildUiryeong(opts={}){const mini=!!opts.mini;const G=new THREE.
   npc:[['science',[[-12,8],[-4,8],[-4,20],[-12,20]]]],bounds:[-90,80,-58,60],level:()=>'의령',camCap:()=>Infinity,
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.2,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#86a24e';g.fillRect(0,0,300,300);g.fillStyle='#5a8aa0';g.fillRect(0,Z(RZ-8),300,16*S);g.fillStyle='#b8a878';g.fillRect(X(FX-W/2),Z(FZ-D/2),W*S,D*S);g.fillStyle='#d8d0c0';g.beginPath();g.arc(X(NX),Z(NZ),4*S,0,7);g.fill()}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:16,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawnBy:{'사천':{x:44,z:-6,yaw:Math.PI}},spawn:{x:0,z:16,yaw:Math.PI},size:{}},meta)}

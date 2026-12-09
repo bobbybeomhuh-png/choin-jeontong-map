@@ -74,4 +74,4 @@ export function buildHamyang(opts={}){const mini=!!opts.mini;const G=new THREE.G
   npc:[['science',[[-8,6],[-2,6],[-2,20],[-8,20]]]],bounds:[-90,80,-60,60],level:()=>'함양',camCap:()=>Infinity,
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.2,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#84a24c';g.fillRect(0,0,300,300);g.fillStyle='#5a88a0';g.fillRect(0,Z(RZ-7),300,14*S);g.fillStyle='#3a7a34';g.fillRect(X(-85),Z(RZ+7),150*S,4*S);g.fillStyle='#8a6a44';g.fillRect(X(IX-5),Z(IZ-2.5),10*S,5*S)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:16,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawnBy:{'거창':{x:40,z:-16,yaw:Math.PI}},spawn:{x:0,z:16,yaw:Math.PI},size:{}},meta)}

@@ -66,4 +66,4 @@ export function buildGurye(opts={}){const mini=!!opts.mini;const G=new THREE.Gro
   npc:[['science',[[-8,12],[4,12],[4,22],[-8,22]]]],bounds:[-90,66,-90,90],level:()=>'구례',camCap:()=>Infinity,
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.2,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#7a9a48';g.fillRect(0,0,300,300);g.fillStyle='#9a3a26';g.fillRect(X(HX-8),Z(HZ-5.5),16*S,11*S);g.fillRect(X(UX-6),Z(UZ-6.5),12*S,5*S);g.fillStyle='#f8d8e4';g.fillRect(X(MX-10),Z(MZ-24),22*S,44*S);g.fillStyle='#5a8aa8';g.fillRect(X(MX+15),0,14*S,300)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:22,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawnBy:{'광양':{x:46,z:54,yaw:Math.PI}},spawn:{x:0,z:22,yaw:Math.PI},size:{}},meta)}
