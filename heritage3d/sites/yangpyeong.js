@@ -69,4 +69,4 @@ export function buildYangpyeong(opts={}){const mini=!!opts.mini;const G=new THRE
   npc:[['science',[[14,-12],[26,-12],[26,-2],[14,-2]]]],bounds:[1.5,90,-90,8.5],level:()=>'양평',camCap:()=>Infinity,
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.2,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#8a9a4a';g.fillRect(0,0,300,300);g.fillStyle='#4a86a8';g.fillRect(X(-10),0,10*S,Z(22));g.fillRect(0,Z(10),300,12*S);g.fillStyle='#e8c030';g.beginPath();g.arc(X(GX),Z(GZ),8*S,0,7);g.fill();g.fillStyle='#9a3a26';g.fillRect(X(GX-1.5),Z(GZ-33.5),11*S,7*S)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:20,z:0,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawnBy:{'가평':{x:8,z:-14,yaw:-Math.PI/2}},spawn:{x:20,z:0,yaw:Math.PI},size:{}},meta)}

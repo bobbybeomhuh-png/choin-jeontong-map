@@ -65,4 +65,4 @@ export function buildSejong(opts={}){const mini=!!opts.mini;const G=new THREE.Gr
   npc:[['science',[[-8,16],[4,16],[4,26],[-8,26]]]],bounds:[-90,90,-90,90],level:()=>'세종',camCap:()=>Infinity,
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.2,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#8a9a4a';g.fillRect(0,0,300,300);g.fillStyle='#d8ccb0';g.beginPath();g.arc(X(HX),Z(HZ),14*S,0,7);g.fill();g.fillStyle='#8a8478';g.fillRect(X(KX-24),Z(KZ-1.5),48*S,3*S);g.fillStyle='#b89a58';g.beginPath();g.arc(X(DX),Z(DZ),4*S,0,7);g.fill();g.fillStyle='#8a6a44';g.fillRect(X(BX-4.5),Z(BZ-.5),9*S,2*S)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:24,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawnBy:{'대전':{x:-30,z:-38,yaw:Math.PI}},spawn:{x:0,z:24,yaw:Math.PI},size:{}},meta)}

@@ -64,4 +64,4 @@ export function buildHampyeong(opts={}){const mini=!!opts.mini;const G=new THREE
   npc:[['science',[[-8,12],[4,12],[4,22],[-8,22]]]],bounds:[-68,90,-90,90],level:()=>'함평',camCap:()=>Infinity,
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.2,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#8a9a4a';g.fillRect(0,0,300,300);g.fillStyle='#c8b890';g.beginPath();g.arc(X(NX),Z(NZ),(NR+3)*S,0,7);g.fill();g.fillStyle='#3a7a9a';g.fillRect(0,0,X(-70),300);g.fillStyle='#d8b050';g.fillRect(X(GX-6),Z(GZ-6),12*S,12*S);g.fillStyle='#d8201a';g.fillRect(X(BX-24),Z(BZ+8),48*S,14*S)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:20,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawnBy:{'영광':{x:-46,z:32,yaw:Math.PI}},spawn:{x:0,z:20,yaw:Math.PI},size:{}},meta)}

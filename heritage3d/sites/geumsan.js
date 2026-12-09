@@ -73,4 +73,4 @@ export function buildGeumsan(opts={}){const mini=!!opts.mini;const G=new THREE.G
   npc:[['science',[[-6,18],[4,18],[4,28],[-6,28]]]],bounds:[-90,90,-90,90],level:()=>'금산',camCap:()=>Infinity,
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.2,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#8a9a4a';g.fillRect(0,0,300,300);g.fillStyle='#1a1c1e';g.fillRect(X(FX-12),Z(FZ-1),24*S,18*S);g.fillStyle='#9a3a26';g.fillRect(X(SX-11),Z(SZ-3),22*S,6*S);g.fillStyle='#4a8ab0';g.fillRect(0,Z(BWZ-3.5),300,7*S);g.fillStyle='#d8c060';g.fillRect(X(MKX-2),Z(MKZ-1),4*S,16*S)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:30,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawnBy:{'무주':{x:-40,z:-30,yaw:Math.PI}},spawn:{x:0,z:30,yaw:Math.PI},size:{}},meta)}
