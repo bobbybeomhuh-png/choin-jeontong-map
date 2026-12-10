@@ -50,4 +50,4 @@ export function buildDeogyu(opts={}){const mini=!!opts.mini;const G=new THREE.Gr
   npc:[['science',[[-3,24],[-1,24],[-1,28],[-3,28]]]],bounds:[-24,24,-60,170],level:()=>'향적봉',camCap:()=>Infinity,fillAvoid:()=>true,tick,
   baseAt:(x,z)=>ride?RC.position.y-3.55:H(x,z),
   mini:{S:2.4,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#4a5a6a';g.fillRect(0,0,300,300);g.fillStyle='#eef2f6';g.fillRect(X(-18),Z(-58),36*S,104*S);g.fillStyle='#8a6a4a';for(const[a,b]of PATH)g.fillRect(X(a)-2,Z(b)-2,4,4)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:1,z:30,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:1,z:25.5,yaw:Math.PI},size:{}},meta)}

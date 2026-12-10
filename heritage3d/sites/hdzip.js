@@ -40,4 +40,4 @@ export function buildHdzip(opts={}){const mini=!!opts.mini;const G=new THREE.Gro
   npc:[['science',[[4,14],[5,14],[5,15],[4,15]]]],bounds:[-20,20,0,22],level:()=>'금오산',camCap:()=>Infinity,fillAvoid:()=>true,tick,
   baseAt:(x,z)=>H(x,z),
   mini:{S:.4,ox:0,oz:-150,draw(g,X,Z,S){g.fillStyle='#466a30';g.fillRect(0,0,300,300);g.fillStyle='#24587a';g.fillRect(0,0,300,Z(SEAZ));g.strokeStyle='#2a2a2a';g.lineWidth=2;g.beginPath();g.moveTo(X(A.x),Z(A.z));g.lineTo(X(B.x),Z(B.z));g.stroke()}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:18,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:22,yaw:Math.PI},size:{}},meta)}

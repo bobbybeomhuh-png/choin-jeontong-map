@@ -44,4 +44,4 @@ export function buildMpgatbawi(opts={}){const mini=!!opts.mini;const G=new THREE
   npc:[['science',[[3,6],[4,6],[4,7],[3,7]]]],bounds:[-20,26,-15.4,10],level:()=>'갓바위',camCap:()=>Infinity,fillAvoid:()=>true,tick,
   baseAt:(x,z)=>z>4?Math.max(0,H(x,z)):-1,/* 물 위는 -1(엔진 흙길이 바다·나무다리 위에 깔리지 않게), 다리는 solids 윗면으로 걷기 */
   mini:{S:3,ox:6,oz:-6,draw(g,X,Z,S){g.fillStyle='#4a6a6e';g.fillRect(0,0,300,300);g.fillStyle='#9a9488';g.fillRect(0,Z(4),300,300);g.fillStyle='#8a6a4a';g.fillRect(X(-1.5),Z(-15.5),3*S,19.5*S);g.fillRect(X(-1.5),Z(-15.5),27.5*S,3*S);g.fillStyle='#8e7a66';[[9,-21,2.6],[14.5,-20,2.1]].forEach(([x,z,w])=>{g.beginPath();g.arc(X(x),Z(z),w*S,0,7);g.fill()})}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:6,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:1,z:10,yaw:Math.PI},size:{}},meta)}
