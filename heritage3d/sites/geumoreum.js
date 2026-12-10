@@ -33,6 +33,6 @@ export function buildGeumoreum(opts={}){const mini=!!opts.mini;const G=new THREE
   title:'제주 금오름',hint:'사진 측량한 제주 금오름을 실제 높이로 놓았어요. 분화구(굼부리) 둘레 능선을 한 바퀴 걸어 봐요. '+SRC,
   ibl:true,env:{fog:[200, 900],noHills:true,plaza:null,beds:false,trees:false,treeAvoid:()=>true,sign:{x:S0[0]-8,z:S0[1]+8,y:75.6,lines:["제주 금오름", "기생화산(오름)", "분화구 굼부리", "실측 3D"]}},
   npc:[],bounds:[-260, 200, -300, 280],level:P=>P.y>9999?'제주 금오름':'제주 금오름',camCap:()=>Infinity,
-  baseAt:(x,z)=>hAt(x,z),tick:(()=>{let once=false;return()=>{skyFollow();if(once)return;once=true;try{window.__H3.cam(0,.32,14)}catch(e){}}})(),
+  baseAt:(x,z)=>hAt(x,z),tick:(()=>{let once=false;return()=>{skyFollow();if(once)return;once=true;try{window.__H3.cam(0,.55,20)}catch(e){}}})(),
   mini:{S:.28,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#4a6a38';g.fillRect(0,0,300,300);g.strokeStyle='#8ad8ff';g.lineWidth=3;g.beginPath();TR.forEach((p,i)=>i?g.lineTo(X(p[0]),Z(p[1])):g.moveTo(X(p[0]),Z(p[1])));g.stroke()}}};
  return Object.assign({group:G,solids,cam,spots,spawn:{x:S0[0],z:S0[1]+6,yaw:Math.PI},size:{}},meta)}
