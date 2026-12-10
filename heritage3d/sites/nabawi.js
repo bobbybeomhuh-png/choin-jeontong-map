@@ -6,7 +6,7 @@ const SRC='(3D: lacomi1975, Sketchfab, CC BY 4.0)';
 export function buildNabawi(opts={}){return photoSite('nabawi',opts,{h0:2,groundY:-13,groundColor:0x6a6a50,
  title:'익산 나바위성당',hint:'한옥과 서양식이 어우러진 나바위성당과 마을을 드론 실측 그대로 실제 크기로 놓았어요. 풍랑 속 라파엘호의 균형을 잡아 봐요. '+SRC,
  quest:{t:'나바위 둘러보기',d:'성당과 화산 언덕, 나루 쪽 들판을 둘러보세요.',steps:[['성당','나바위성당'],['화산','화산 나바위'],['나루','황산 나루']]},
- spawn:{x:26,z:6,yaw:Math.PI*.8},bounds:[-160,140,-105,160],level:'익산',env:{fog:[120,520],groundY:-13.1,noHills:true,sign:{x:30,z:10,y:2,lines:['익산 나바위성당','한옥 성당(사적) · 1906','김대건 신부가 닿은 나루','드론 실측 3D']}},
+ spawn:{x:34,z:-18,yaw:Math.PI},tick:(()=>{let n=0;return()=>{if(n<3){n++;if(n===3)try{window.__H3.cam(0,.5,10)}catch(e){}}}})(),bounds:[-160,140,-105,160],level:'익산',env:{fog:[120,520],groundY:-13.1,noHills:true,sign:{x:30,z:10,y:2,lines:['익산 나바위성당','한옥 성당(사적) · 1906','김대건 신부가 닿은 나루','드론 실측 3D']}},
  npc:[['science',[[22,8],[30,8],[30,14],[22,14]]]],
  build({G,spots,hAt,THREE}){
   const sp=(x,z,r,t,h)=>spots.push({x,y:hAt(x,z),z,r,t,h});
