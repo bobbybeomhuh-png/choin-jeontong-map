@@ -33,6 +33,6 @@ export function buildDaechon(opts={}){const mini=!!opts.mini;const G=new THREE.G
   title:'정선 대촌마을',hint:'사진 측량한 정선 대촌마을과 둘레 산을 실제 크기로 놓았어요. 마을에서 뒷산 꼭대기까지 걸어 올라가 봐요. '+SRC,
   ibl:true,env:{fog:[260,1100],noHills:true,plaza:null,beds:false,trees:false,treeAvoid:()=>true,sign:{x:S0[0]-8,z:S0[1]+8,y:18.0,lines:["정선 대촌마을", "강원 정선 산골 마을", "첩첩 산 · 계곡", "실측 3D · 실제 크기"]}},
   npc:[],bounds:[-100, 500, -300, 320],level:P=>P.y>150?'정선 대촌마을 꼭대기':'정선 대촌마을',camCap:()=>Infinity,
-  baseAt:(x,z)=>hAt(x,z),tick:(()=>{let once=false;return()=>{skyFollow();if(once)return;once=true;try{window.__H3.cam(0,.32,14)}catch(e){}}})(),
+  baseAt:(x,z)=>hAt(x,z),tick:(()=>{let once=false;return()=>{skyFollow();if(once)return;once=true;try{window.__H3.cam(0,.04,9)}catch(e){}}})(),
   mini:{S:.28,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#4a6a38';g.fillRect(0,0,300,300);g.strokeStyle='#ffd060';g.lineWidth=3;g.beginPath();TR.forEach((p,i)=>i?g.lineTo(X(p[0]),Z(p[1])):g.moveTo(X(p[0]),Z(p[1])));g.stroke()}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:S0[0],z:S0[1]+6,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:S0[0],z:S0[1]-8,yaw:Math.PI},size:{}},meta)}
