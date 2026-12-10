@@ -5,7 +5,7 @@ const SRC='(3D: solikenom, Sketchfab, CC BY 4.0)';
 export function buildJumak(opts={}){return photoSite('jumak',opts,{h0:.7,groundY:.55,groundColor:0x9a8a6a,
  title:'문경새재 주막',hint:'문경새재 옛길의 한옥 주막을 실제 크기로 놓았어요. 평상에 앉은 길손들에게 국밥을 날라 봐요. '+SRC,
  quest:{t:'새재 주막 둘러보기',d:'새재 옛길 주막을 둘러보세요.',steps:[['주막','새재 주막'],['평상','길손 평상']]},
- spawn:{x:0,z:16,yaw:Math.PI},bounds:[-30,30,-20,30],level:'문경새재 주막',env:{fog:[60,260],sign:{x:-5,z:14,y:.6,lines:['문경새재 주막','새재 옛길 쉼터','조선 길손의 주막','3D · 실제 크기']}},
+ spawn:{x:0,z:19.5,yaw:Math.PI},bounds:[-30,30,-20,30],level:'문경새재 주막',env:{fog:[60,260],sign:{x:-5,z:14,y:.6,lines:['문경새재 주막','새재 옛길 쉼터','조선 길손의 주막','3D · 실제 크기']}},
  npc:[['carpenter',[[-4,12],[4,12],[4,16],[-4,16]]]],
  build({G,spots,solids,THREE}){
   spots.push({x:0,y:0,z:8,r:4,t:'새재 주막',h:'문경새재는 조선 때 한양과 영남을 잇던 가장 큰 고갯길이에요. 과거 보러 가던 선비, 장사꾼이 고개 아래 주막에서 국밥을 먹고 쉬어 갔어요. 한옥 3D는 문경새재 오픈세트를 옮긴 거예요. '+SRC});

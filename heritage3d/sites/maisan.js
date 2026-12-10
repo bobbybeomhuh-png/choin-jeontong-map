@@ -40,4 +40,4 @@ export function buildMaisan(opts={}){const mini=!!opts.mini;const G=new THREE.Gr
   npc:[],bounds:[-490,490,-450,450],level:P=>P.y>230?'봉우리 꼭대기':'마이산 자락',camCap:()=>Infinity,
   baseAt:(x,z)=>hAt(x,z),tick:(()=>{let once=false;return()=>{skyFollow();if(once)return;once=true;try{window.__H3.face(-.2);window.__H3.cam(0,.18,11)}catch(e){}}})(),
   mini:{S:.28,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#4a6a38';g.fillRect(0,0,300,300);g.fillStyle='#9a8a70';for(const p of[[162,-47],[-166,69]]){g.beginPath();g.arc(X(p[0]),Z(p[1]),40*S,0,7);g.fill()}}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:-200,z:233,yaw:-.2},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:-200,z:238.5,yaw:-.2},size:{}},meta)}

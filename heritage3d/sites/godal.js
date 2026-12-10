@@ -5,7 +5,7 @@ const SRC='(3D: lacomi1975, Sketchfab, CC BY 4.0)';
 export function buildGodal(opts={}){return photoSite('godal',opts,{h0:0,groundY:-.4,groundColor:0x8a7a5a,
  title:'여주 고달사지 승탑',hint:'사진 측량한 고달사지 승탑을 실제 높이(4.3m)로 놓았어요. 승탑 둘레를 돌며 구름·용·거북 무늬를 보고 발굴 탐지도 해 봐요. '+SRC,
  quest:{t:'고달사지 승탑 보기',d:'고려 승탑을 실측 그대로 둘러보세요.',steps:[['승탑','고달사지 승탑']]},
- spawn:{x:0,z:5,yaw:Math.PI},bounds:[-5,6.5,-6,6],level:'고달사지',env:{fog:[60,300],sign:{x:-3.6,z:5,y:0,lines:['여주 고달사지 승탑','국보 · 고려 초','여덟모 승탑 · 거북·용 무늬','실측 3D · 실제 높이']}},
+ spawn:{x:0,z:8.5,yaw:Math.PI},bounds:[-5,6.5,-6,6],level:'고달사지',env:{fog:[60,300],sign:{x:-3.6,z:5,y:0,lines:['여주 고달사지 승탑','국보 · 고려 초','여덟모 승탑 · 거북·용 무늬','실측 3D · 실제 높이']}},
  npc:[['science',[[-2,4.6],[2,4.6]]]],
  build({spots,THREE}){
   spots.push({x:0,y:0,z:3,r:2.4,t:'고달사지 승탑',h:'고려 초 고달사 스님의 사리를 모신 승탑이에요(국보). 높이 4.3m, 가운데 받침돌에 거북 머리와 용 네 마리, 구름이 힘차게 새겨져 있어요. 우리나라 여덟모 승탑 가운데 가장 크고 아름다운 것으로 꼽혀요. '+SRC});

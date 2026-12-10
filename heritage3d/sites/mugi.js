@@ -5,7 +5,7 @@ const SRC='(3D: lacomi1975, Sketchfab, CC BY 4.0)';
 export function buildMugi(opts={}){return photoSite('mugi',opts,{h0:2.5,
  title:'함안 무기연당',hint:'사진 측량한 무기연당 집과 연못 정원을 실제 크기로 놓았어요. 연못과 정자를 둘러보고 옛 살림 탐지도 해 봐요. '+SRC,
  quest:{t:'무기연당 둘러보기',d:'조선 연못 정원을 실측 그대로 둘러보세요.',steps:[['무기연당','무기연당'],['연못','연당과 양심대']]},
- spawn:{x:-24,z:26,yaw:Math.PI},bounds:[-36,36,-36,36],level:'무기연당',
+ spawn:{x:-24.9,z:27.8,yaw:Math.PI},bounds:[-36,36,-36,36],level:'무기연당',
  env:{sign:{x:-28,z:22,y:2.2,lines:['함안 무기연당','국가민속문화유산','조선 연못 정원 · 하환정','실측 3D · 실제 크기']}},
  npc:[['carpenter',[[-30,30],[-20,30],[-20,22],[-30,22]]]],
  build({G,spots,THREE}){
