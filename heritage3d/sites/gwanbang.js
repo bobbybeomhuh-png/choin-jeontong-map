@@ -61,4 +61,4 @@ export function buildGwanbang(opts={}){const mini=!!opts.mini;const G=new THREE.
   ibl:true,env:{plaza:null,beds:false,trees:false,treeAvoid:()=>true,noHills:true,groundY:-2.4,sign:{x:-62,z:LZ-2.6,y:LH,lines:['담양 관방제림·죽녹원','천연기념물 둑 숲(1648)','고목 그늘길 · 대숲 오솔길','간추려 지음']}},
   npc:[['carpenter',[[-40,LZ],[-20,LZ],[-20,LZ-1],[-40,LZ-1]]]],bounds:[-110,110,-50,96],level:P=>P.z>RZ1+3?'죽녹원':P.z>BZ0?'향교교':'관방제림',camCap:()=>Infinity,baseAt,
   mini:{S:1.1,ox:0,oz:20,draw(g,X,Z,S){g.fillStyle='#7a9442';g.fillRect(0,0,300,300);g.fillStyle='#55807a';g.fillRect(0,Z(RZ0),300,(RZ1-RZ0)*S);g.fillStyle='#b8a47e';g.fillRect(0,Z(LZ-2.6),300,5.2*S);g.fillStyle='#4a6a2c';g.fillRect(0,Z(RZ1+4),300,62*S);g.fillStyle='#b8b0a0';g.fillRect(X(-BW/2),Z(BZ0),BW*S,(BZ1-BZ0)*S)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:-66,z:LZ-.6,y:LH,yaw:Math.PI/2},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:-66,z:LZ-.6,y:LH,yaw:Math.PI/2},startCam:{p:.12,d:4.2},size:{}},meta)}
