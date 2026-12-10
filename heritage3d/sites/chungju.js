@@ -69,4 +69,4 @@ export function buildChungju(opts={}){const mini=!!opts.mini;const G=new THREE.G
   npc:[['science',[[4,30],[14,30],[14,40],[4,40]]]],bounds:[-110,110,-120,RZ],level:()=>'중원',camCap:()=>Infinity,baseAt:(x,z)=>H(x,z),
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.4,ox:-20,oz:10,draw(g,X,Z,S){g.fillStyle='#6f9a44';g.fillRect(0,0,300,300);g.fillStyle='#3f6f7a';g.fillRect(0,Z(RZ),300,300);g.fillStyle='#8a8a5a';g.beginPath();g.arc(X(0),Z(0),MR*S,0,7);g.fill();g.fillStyle='#b8b2a4';g.fillRect(X(-3),Z(3),6*S,6*S);g.fillStyle='#9a3a26';g.fillRect(X(BX-2.2),Z(BZ+2.2),4.4*S,4.4*S)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:40,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:35,yaw:Math.PI},size:{}},meta)}
