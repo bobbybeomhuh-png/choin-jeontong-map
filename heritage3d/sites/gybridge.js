@@ -54,4 +54,4 @@ export function buildGybridge(opts={}){const mini=!!opts.mini;const G=new THREE.
   npc:[['science',[[4,4],[5,4],[5,5],[4,5]]]],bounds:[-30,40,-6,14],level:()=>'광양항',camCap:()=>Infinity,fillAvoid:()=>true,tick,
   baseAt:(x,z)=>H(x,z),
   mini:{S:.3,ox:40,oz:-110,draw(g,X,Z,S){g.fillStyle='#2e5a72';g.fillRect(0,0,300,300);g.fillStyle='#78944a';g.fillRect(0,Z(-8),300,300);g.fillStyle='#8a8a86';g.fillRect(X(10),Z(-8),140*S,40*S);g.strokeStyle='#e0a020';g.lineWidth=3;g.beginPath();g.moveTo(0,Z(BZ));g.lineTo(300,Z(BZ));g.stroke()}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:10,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:10,yaw:Math.PI},startCam:{p:-.15,d:8},size:{}},meta)}
