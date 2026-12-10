@@ -79,4 +79,4 @@ export function buildGoryeong(opts={}){const mini=!!opts.mini;const G=new THREE.
   npc:[['science',[[84,0],[90,0],[90,8],[84,8]]]],bounds:[-150,120,-80,80],level:()=>'대가야',camCap:()=>Infinity,baseAt:(x,z)=>{if(Math.abs(x-PX)<3.6&&Math.abs(z-PZ)<3.6&&window.__GYFLOOR!=null)return Math.max(H(x,z),window.__GYFLOOR);return H(x,z)},
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}try{window.__GYTICK&&window.__GYTICK(dt)}catch(e){}},
   mini:{S:1,ox:-30,oz:0,draw(g,X,Z,S){g.fillStyle='#6d8a3e';g.fillRect(0,0,300,300);g.fillStyle='#7fa04c';for(const m of ML){g.beginPath();g.arc(X(m.x),Z(m.z),Math.max(2,m.r*S),0,7);g.fill()}g.fillStyle='#b49a6e';g.fillRect(X(-110),Z(1.6),170*S,3);g.fillStyle='#8a3a2a';g.fillRect(X(PX-3.6),Z(PZ+3.6),7*S,7*S)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:88,z:-4,yaw:-Math.PI/2},size:{},GY,H},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:70,z:-2,yaw:-Math.PI/2},startCam:{p:-.1,d:8},size:{},GY,H},meta)}
