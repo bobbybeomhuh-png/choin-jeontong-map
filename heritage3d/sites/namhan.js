@@ -74,6 +74,6 @@ export function buildNamhan(opts={}){const mini=!!opts.mini;const G=new THREE.Gr
   title:'광주 남한산성',hint:'산 능선을 두른 남한산성과 행궁, 수어장대를 공개 수치로 간추려 지었어요. 수어장대에서 오방기로 신호를 보내 봐요.',
   ibl:true,env:{plaza:null,beds:false,trees:false,treeAvoid:()=>true,noHills:true,sign:{x:8,z:RW-14,lines:['광주 남한산성','세계유산(2014)','행궁 · 지화문 · 수어장대','간추려 지음']}},
   npc:[['science',[[-6,RW-20],[6,RW-20],[6,RW-12],[-6,RW-12]]]],bounds:[-RW-30,RW+30,-RW-30,RW+40],level:()=>'남한산성',camCap:()=>Infinity,baseAt:(x,z)=>H(x,z),
-  tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
+  tick:(()=>{let once=0;return(P,dt)=>{try{nightTick(dt||.016)}catch(e){}if(once<3){once++;if(once===3)try{window.__H3.cam(0,-.12,8)}catch(e){}}}})(),
   mini:{S:1,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#6f8c40';g.fillRect(0,0,300,300);g.strokeStyle='#8a8478';g.lineWidth=4;g.beginPath();g.arc(X(0),Z(0),RW*S,0,7);g.stroke();g.fillStyle='#c8b894';g.fillRect(X(-26),Z(24),52*S,56*S);g.fillStyle='#9a3a26';g.fillRect(X(SX-4),Z(SZ+5.5),8*S,11*S)}}};
  return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:RW+22,yaw:Math.PI},size:{}},meta)}
