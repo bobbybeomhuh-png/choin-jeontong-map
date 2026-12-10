@@ -87,4 +87,4 @@ export function buildHwasun(opts={}){const mini=!!opts.mini;const G=new THREE.Gr
   npc:[['science',[[-12,-24],[-2,-24],[-2,-32],[-12,-32]]]],bounds:[-100,100,-95,95],level:()=>'고인돌 골짜기',camCap:()=>Infinity,baseAt:(x,z)=>{if(Math.abs(z-TZ)<1.7&&x>RAMP0&&x<XS+1.6&&ramp.visible)return rampH(Math.min(x,XS-1));return 0},
   tick:(P,dt)=>{try{nightTick(dt||.016,performance.now()/1000)}catch(e){}},
   mini:{S:1.4,ox:-10,oz:-8,draw(g,X,Z,S){g.fillStyle='#7d8f4a';g.fillRect(0,0,300,300);g.fillStyle='#a8906a';g.fillRect(X(-8),0,4*S,300);g.fillStyle='#8c8880';for(const[x,z]of DOL)g.fillRect(X(x)-2,Z(z)-2,4,4);g.fillRect(X(30),Z(-27),8*S,5*S);g.fillStyle='#6a6660';g.beginPath();g.arc(X(-48),Z(-50),12*S,0,7);g.fill()}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:-6,z:-40,yaw:0},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:18,z:-40,yaw:1.01},size:{}},meta)}
