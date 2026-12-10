@@ -54,4 +54,4 @@ export function buildDaepo(opts={}){const mini=!!opts.mini;const G=new THREE.Gro
   npc:[['science',[[-4,46],[-2,46],[-2,50],[-4,50]]]],bounds:[-70,70,-4,70],level:()=>'주상절리',camCap:()=>Infinity,fillAvoid:()=>true,tick,
   baseAt:(x,z)=>{if(Math.abs(x)<45&&z>1.4&&z<4.6)return DY;if(Math.abs(x)<5&&z<1.6)return DY;return LH(x,z)},
   mini:{S:2,ox:0,oz:20,draw(g,X,Z,S){g.fillStyle='#2e5e72';g.fillRect(0,0,300,300);g.fillStyle='#6e8a44';g.fillRect(0,Z(0),300,300);g.fillStyle='#3c3a38';g.fillRect(0,Z(-22),300,22*S);g.fillStyle='#8a6a48';g.fillRect(X(-45),Z(1.5),90*S,3*S);g.fillRect(X(-5),Z(-3.9),10*S,5.4*S)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:52,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:3,z:4,yaw:2.16},tick:(()=>{let n=0;return()=>{if(n<40){n++;if(n===40)try{window.__H3.cam(5.3,.55,11)}catch(e){}}}})(),size:{}},meta)}
