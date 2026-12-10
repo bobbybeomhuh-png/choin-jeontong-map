@@ -40,4 +40,4 @@ export function buildChaeseok(opts={}){const mini=!!opts.mini;const G=new THREE.
   npc:[['science',[[70,-10],[72,-10],[72,-6],[70,-6]]]],bounds:[-94,94,-40,10],level:()=>'채석강',camCap:()=>Infinity,fillAvoid:()=>true,
   baseAt:(x,z)=>Math.max(.2,BY(x,z)),
   mini:{S:1.2,ox:0,oz:-6,draw(g,X,Z,S){g.fillStyle='#3a6880';g.fillRect(0,0,300,300);g.fillStyle='#b8ac98';g.fillRect(X(-120),Z(-30),240*S,40*S);g.fillStyle='#d6c6a0';g.fillRect(X(48),Z(-12),28*S,16*S);g.fillStyle='#4e6a34';g.fillRect(X(-120),Z(CZ+2),240*S,40*S)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:76,z:-14,yaw:-Math.PI*.62},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:-6,z:-24,yaw:-.12},tick:(()=>{let n=0;return()=>{if(n<3){n++;if(n===3)try{window.__H3.cam(3.02,-.14,8)}catch(e){}}}})(),size:{}},meta)}
