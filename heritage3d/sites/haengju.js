@@ -58,6 +58,6 @@ export function buildHaengju(opts={}){const mini=!!opts.mini;const G=new THREE.G
   title:'고양 행주산성',hint:'한강 가 덕양산의 행주산성을 간추려 지었고, 신기전 화차는 공개 실측(CC BY)이에요. 돌과 화차로 성벽을 지켜 봐요.',
   ibl:true,env:{plaza:null,beds:false,trees:false,treeAvoid:()=>true,noHills:false,groundY:-3.5,sign:{x:26,z:36,lines:['고양 행주산성','1593 행주대첩','신기전 화차(실측)','간추려 지음']}},
   npc:[['science',[[22,34],[30,34],[30,42],[22,42]]]],bounds:[-90,90,-90,RZ],level:()=>'고양',camCap:()=>Infinity,baseAt:(x,z)=>Math.max(0,H(x,z)),
-  tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
+  tick:(()=>{let once=0;return(P,dt)=>{try{nightTick(dt||.016)}catch(e){}/* 12/10: 처음 한 번 카메라를 조금 들어 언덕 위 대첩비가 보이게 */if(once<3){once++;try{if(once===3)window.__H3.cam(0,.08,7)}catch(e){}}}})(),
   mini:{S:1.3,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#8a9a4a';g.fillRect(0,0,300,300);g.fillStyle='#5f8a3a';g.beginPath();g.arc(X(0),Z(-10),40*S,0,7);g.fill();g.strokeStyle='#9a8460';g.lineWidth=4;g.beginPath();g.arc(X(0),Z(-10),17*S,0,7);g.stroke();g.fillStyle='#4f7f86';g.fillRect(0,Z(RZ),300,300)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:26,z:40,yaw:Math.PI*.9},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:26,z:40,yaw:-2.66},size:{}},meta)}
