@@ -41,4 +41,4 @@ export function buildDonghaksa(opts={}){const mini=!!opts.mini;const G=new THREE
   npc:[['science',[[-4,22],[-2,22],[-2,24],[-4,24]]]],bounds:[-14,13,-30,30],level:()=>'동학사',camCap:()=>Infinity,fillAvoid:()=>true,tick,
   baseAt:(x,z)=>H(x,z),
   mini:{S:4,ox:0,oz:-6,draw(g,X,Z,S){g.fillStyle='#56702f';g.fillRect(0,0,300,300);g.fillStyle='#b8ac94';g.fillRect(X(-12),Z(-30),24*S,36*S);g.fillStyle='#4a7a78';g.fillRect(X(SX-2),0,4*S,300);g.fillStyle='#86372a';g.fillRect(X(-5.5),Z(-38.5),11*S,7*S)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:26,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:-6,z:28,yaw:3.09},size:{}},meta)}
