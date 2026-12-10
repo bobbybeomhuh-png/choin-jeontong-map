@@ -64,6 +64,6 @@ export function buildDokdo(opts={}){const mini=!!opts.mini;const G=new THREE.Gro
   title:'독도 동도·서도',hint:'독도는 높이만 실제(서도 168.5m·동도 98.6m)로 맞추고 모양은 간추려 지었어요. 너울 속에서 배를 선착장에 대 봐요.',
   ibl:true,env:{plaza:null,beds:false,trees:false,treeAvoid:()=>true,noHills:true,groundY:-13,sign:{x:8,z:10,lines:['독도','동도 98.6m · 서도 168.5m','동도 선착장','간추려 지음']}},
   npc:[['science',[[0,-8],[16,-8],[16,8],[0,8]]]],bounds:[WX0,WX1,WZ0,WZ1],level:()=>'독도',camCap:()=>Infinity,
-  tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
+  tick:(()=>{let once=0;return(P,dt)=>{try{nightTick(dt||.016)}catch(e){}if(once<3){once++;if(once===3)try{window.__H3.cam(1.14,-.12,8)}catch(e){}}}})(),
   mini:{S:1,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#1e5a8a';g.fillRect(0,0,300,300);g.fillStyle='#5a544c';g.beginPath();g.arc(X(DX),Z(DZ),80*S,0,7);g.fill();g.beginPath();g.arc(X(SX),Z(SZ),110*S,0,7);g.fill();g.fillStyle='#b8b4aa';g.fillRect(X(WX0),Z(WZ0),(WX1-WX0)*S,(WZ1-WZ0)*S)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:6,z:6,yaw:-Math.PI/2},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:13,z:9,yaw:-2.0},size:{}},meta)}
