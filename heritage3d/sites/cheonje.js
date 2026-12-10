@@ -45,4 +45,4 @@ export function buildCheonje(opts={}){const mini=!!opts.mini;const G=new THREE.G
   npc:[['science',[[-4,60],[-2,60],[-2,64],[-4,64]]]],bounds:[-70,70,-70,72],level:()=>'천제단',camCap:()=>Infinity,fillAvoid:()=>true,
   baseAt:(x,z)=>{const e=Math.hypot(x/(AX-.6),z/(AZ-.6));if(e<1)return Y0+AH;if(Math.abs(x)<.9&&z>=AZ&&z<AZ+2.7)return Y0+AH*Math.min(1,(AZ+2.7-z)/2.6);return H(x,z)},
   mini:{S:2,ox:0,oz:10,draw(g,X,Z,S){g.fillStyle='#7a8248';g.fillRect(0,0,300,300);g.fillStyle='#8a867c';g.beginPath();g.ellipse(X(0),Z(0),AX*S,AZ*S,0,0,7);g.fill();g.fillStyle='#a89a7e';g.fillRect(X(-1.4),Z(8),2.8*S,70*S)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:68,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:4,z:34,yaw:-3.06},tick:(()=>{let n=0;return()=>{if(n<3){n++;if(n===3)try{window.__H3.cam(.08,.1,8)}catch(e){}}}})(),size:{}},meta)}
