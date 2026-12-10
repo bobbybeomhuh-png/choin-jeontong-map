@@ -103,4 +103,4 @@ export function buildPohang(opts={}){const mini=!!opts.mini;const G=new THREE.Gr
   npc:[['science',[[SX-20,-4],[SX-12,-4],[SX-12,6],[SX-20,6]]]],bounds:[-160,SX,-110,110],level:()=>'영일만',camCap:()=>Infinity,baseAt:(x,z)=>Math.max(0,H(x,z)),
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:1.1,ox:-40,oz:0,draw(g,X,Z,S){g.fillStyle='#6f9a44';g.fillRect(0,0,300,300);g.fillStyle='#2a6a8a';g.fillRect(X(SX),0,300,300);g.fillStyle='#3a6a7a';g.beginPath();g.arc(X(PX),Z(PZ),12*S,0,7);g.fill();g.fillStyle='#9a3a26';g.fillRect(X(LX-3),Z(LZ+4),6*S,8*S);g.fillRect(X(BX-1.8),Z(BZ+1.8),3.6*S,3.6*S)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:SX-14,z:-2,yaw:-Math.PI/2},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:SX-14,z:-2,yaw:Math.PI/2*1.15},size:{}},meta)}
