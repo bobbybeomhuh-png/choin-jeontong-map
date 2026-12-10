@@ -9,7 +9,7 @@
 import * as THREE from 'three';
 import {mergeGeometries,mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
 import {getModel,placeHanok} from './hanokkit.js';
-import {mulb} from './sungnyemun.js';
+import {mulb,materials} from './sungnyemun.js';
 import {buildHall} from './hallkit.js';
 
 export function buildNamseok(G,S,spots,{TOUCH=false,mini=false}={}){
@@ -95,7 +95,7 @@ export function buildNamseok(G,S,spots,{TOUCH=false,mini=false}={}){
    for(const o of[bs,sh,cp]){o.castShadow=!TOUCH;o.receiveShadow=true;o.userData.grade='추정';NG.add(o)}
    S.push({cx:x,cz:z,r:.42,y0:-9,y1:b+1.54});
    const g=new THREE.Group();g.position.set(x,b+1.54,z);g.rotation.y=ry+sx*.18;g.userData.grade='추정';NG.add(g);
-   if(!mini)getModel('cheongju/goryeogyeon').then(src=>{if(!src)return;const o=src.clone();o.traverse(e=>{if(!e.isMesh)return;const P=e.geometry.attributes.position;if(!e.geometry.attributes.uv){const uv=new Float32Array(P.count*2);for(let i=0;i<P.count;i++){uv[i*2]=(P.getX(i)+P.getZ(i)*.7)*1.6;uv[i*2+1]=P.getY(i)*1.6}e.geometry.setAttribute('uv',new THREE.BufferAttribute(uv,2))}e.material=dm;e.castShadow=!TOUCH;e.receiveShadow=true});o.scale.setScalar(1.0);g.add(o)})}}
+   if(!mini)getModel('cheongju/goryeogyeon').then(src=>{if(!src)return;let GKM=null;try{const GM=materials().granite;if(GM){GKM=GM.clone();GKM.color=new THREE.Color(0xbdb5a8);GKM.roughness=.95}}catch(e){}const o=src.clone();o.traverse(e=>{if(!e.isMesh)return;const P=e.geometry.attributes.position;/* 12/10: 하얀 석고 덩어리처럼 보임 → 다보탑과 같은 화강암 사진 결, UV는 늘 새로 펴서 결이 고르게 */{e.geometry=e.geometry.clone();e.geometry.computeVertexNormals();const N=e.geometry.attributes.normal;const uv=new Float32Array(P.count*2);for(let i=0;i<P.count;i++){const ax=Math.abs(N.getX(i)),ay=Math.abs(N.getY(i)),az=Math.abs(N.getZ(i));const x=P.getX(i),y=P.getY(i),z=P.getZ(i);let u,v;if(ay>ax&&ay>az){u=x;v=z}else if(ax>az){u=z;v=y}else{u=x;v=y}uv[i*2]=u*.9;uv[i*2+1]=v*.9}e.geometry.setAttribute('uv',new THREE.BufferAttribute(uv,2))}e.material=GKM||dm;e.castShadow=!TOUCH;e.receiveShadow=true});o.scale.setScalar(1.0);g.add(o)})}}
  /* ---------- 건너편: 장터 가는 흙길과 초가 몇 채(다리가 어디로 이어졌는지 보이게) ---------- */
  {const yt=ph('yard.jpg',1,1);const ym=mat(yt,[1.45,1.33,1.1]);yt.repeat.set(3.4/2.4,30/2.4);const pth=add(new THREE.PlaneGeometry(3.4,30).rotateX(-Math.PI/2),ym,{cast:false,grade:'-'});pth.position.set(0,.02,Z1+5.2+15);
   if(!mini){placeHanok(NG,S,'choga1',-11,Z1+15,Math.PI/2,{TOUCH});placeHanok(NG,S,'sarang',12,Z1+17,-Math.PI/2,{TOUCH});placeHanok(NG,S,'choga1',-9.5,Z1+29,Math.PI/2,{TOUCH})}}
