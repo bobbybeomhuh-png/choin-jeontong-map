@@ -42,4 +42,4 @@ export function buildGamcheon(opts={}){const mini=!!opts.mini;const G=new THREE.
   npc:[['science',[[-14,ZT-4],[-12,ZT-4],[-12,ZT-2],[-14,ZT-2]]]],bounds:[-40,40,ZT-7,42],level:()=>'감천문화마을',camCap:()=>Infinity,fillAvoid:()=>true,tick,
   baseAt:(x,z)=>H(x,z),
   mini:{S:2.6,ox:0,oz:2,draw(g,X,Z,S){g.fillStyle='#6e7262';g.fillRect(0,0,300,300);for(const h of HS){g.fillStyle='#'+h.c.toString(16).padStart(6,'0');g.fillRect(X(h.cx-h.w/2),Z(h.cz-h.d/2),h.w*S,h.d*S)}g.fillStyle='#a8a49c';g.fillRect(X(-2.3),Z(ZT),4.6*S,(ZB-ZT)*S);g.fillRect(X(-40),Z(ZT-7),80*S,7*S);g.fillStyle='#3a6a8a';g.fillRect(0,Z(42),300,300)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:ZT-4,yaw:0},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:24,yaw:Math.PI},size:{}},meta)}
