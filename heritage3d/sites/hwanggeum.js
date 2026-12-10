@@ -71,4 +71,4 @@ export function buildHwanggeum(opts={}){const mini=!!opts.mini;const G=new THREE
   npc:[['science',[[-12,10],[-4,10],[-4,16],[-12,16]]]],bounds:[-40,40,-40,32],level:()=>'경주',camCap:()=>Infinity,
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:2,ox:0,oz:-6,draw(g,X,Z,S){g.fillStyle='#9ab070';g.fillRect(0,0,300,300);g.fillStyle='#6a9a4a';for(const[x,z,R]of[[-22,-26,10],[4,-34,13],[26,-24,8]]){g.beginPath();g.arc(X(x),Z(z),R*S,0,7);g.fill()}}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:20,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:17.5,yaw:Math.PI},size:{}},meta)}

@@ -74,4 +74,4 @@ export function buildPersia(opts={}){const mini=!!opts.mini;const G=new THREE.Gr
   npc:[['science',[[-12,10],[-4,10],[-4,16],[-12,16]]]],bounds:[-40,40,-44,32],level:()=>'세계',camCap:()=>Infinity,
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:2,ox:0,oz:-8,draw(g,X,Z,S){g.fillStyle='#d8c8a0';g.fillRect(0,0,300,300);g.fillStyle='#c8b898';g.fillRect(X(PX-20),Z(PZ-12),40*S,24*S)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:20,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:17.5,yaw:Math.PI},size:{}},meta)}

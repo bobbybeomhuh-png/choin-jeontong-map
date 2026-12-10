@@ -76,4 +76,4 @@ export function buildChowon(opts={}){const mini=!!opts.mini;const G=new THREE.Gr
   npc:[['science',[[-10,10],[-2,10],[-2,16],[-10,16]]]],bounds:[-40,40,-30,32],level:()=>'세계',camCap:()=>Infinity,
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e2){}},
   mini:{S:2,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#a8b870';g.fillRect(0,0,300,300);g.fillStyle='#f0ead8';for(const[x,z,R]of[[-16,-10,3],[-8,-16,2.6],[14,-14,3.2],[GX,GZ,3.2]]){g.beginPath();g.arc(X(x),Z(z),R*S,0,7);g.fill()}}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:20,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:17.5,yaw:Math.PI},size:{}},meta)}

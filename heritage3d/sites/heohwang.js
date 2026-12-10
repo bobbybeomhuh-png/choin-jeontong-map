@@ -71,4 +71,4 @@ export function buildHeohwang(opts={}){const mini=!!opts.mini;const G=new THREE.
   npc:[['science',[[-12,8],[-4,8],[-4,14],[-12,14]]]],bounds:[-40,40,-34,32],level:()=>'김해',camCap:()=>Infinity,
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:2,ox:0,oz:-6,draw(g,X,Z,S){g.fillStyle='#e8d8b0';g.fillRect(0,0,300,300);g.fillStyle='#2a6a9a';g.fillRect(0,0,300,Z(-36))}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:20,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:17.5,yaw:Math.PI},size:{}},meta)}

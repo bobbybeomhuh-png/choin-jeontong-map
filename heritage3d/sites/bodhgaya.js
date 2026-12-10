@@ -74,4 +74,4 @@ export function buildBodhgaya(opts={}){const mini=!!opts.mini;const G=new THREE.
   npc:[['science',[[-12,10],[-4,10],[-4,16],[-12,16]]]],bounds:[-40,40,-46,32],level:()=>'세계',camCap:()=>Infinity,
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:2,ox:0,oz:-8,draw(g,X,Z,S){g.fillStyle='#c8b890';g.fillRect(0,0,300,300);g.fillStyle='#c8a070';g.fillRect(X(MX-7.5),Z(MZ-7.5),15*S,15*S);g.fillStyle='#4a8a3a';g.beginPath();g.arc(X(TX),Z(TZ),4*S,0,7);g.fill()}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:20,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:17.5,yaw:Math.PI},size:{}},meta)}

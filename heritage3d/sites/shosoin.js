@@ -74,4 +74,4 @@ export function buildShosoin(opts={}){const mini=!!opts.mini;const G=new THREE.G
   npc:[['science',[[-12,10],[-4,10],[-4,16],[-12,16]]]],bounds:[-40,40,-36,32],level:()=>'세계',camCap:()=>Infinity,
   tick:(P,dt)=>{try{nightTick(dt||.016)}catch(e){}},
   mini:{S:2,ox:0,oz:-6,draw(g,X,Z,S){g.fillStyle='#9ab070';g.fillRect(0,0,300,300);g.fillStyle='#6a5240';g.fillRect(X(SX-16.5),Z(SZ-4.7),33*S,9.4*S);g.fillStyle='#8a6a4a';g.fillRect(X(PX-6),Z(PZ-3),12*S,6*S)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:20,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:17.5,yaw:Math.PI},size:{}},meta)}

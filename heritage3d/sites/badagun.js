@@ -46,4 +46,4 @@ export function buildBadagun(opts={}){const mini=!!opts.mini;const G=new THREE.G
   ibl:true,env:{plaza:null,beds:false,trees:false,treeAvoid:()=>true,noHills:true,sign:{x:-8,z:8,lines:['바다 건너 간 유물관','클리블랜드 미술관 CC0','조던 슈니처 미술관 CC BY','모두 실제 크기 실측']}},
   npc:[['science',[[-8,0],[8,0],[8,8],[-8,8]]]],bounds:[-12,12,-7,13],level:()=>'세계',camCap:()=>Infinity,tick:()=>{},
   mini:{S:6,ox:0,oz:0,draw(g,X,Z,S){g.fillStyle='#8a7a68';g.fillRect(0,0,300,300);g.fillStyle='#3a3230';cases.forEach(c=>g.fillRect(X(c.g.position.x-.6),Z(c.g.position.z-.6),1.2*S,1.2*S))}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:10,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:6.5,yaw:Math.PI},size:{}},meta)}
