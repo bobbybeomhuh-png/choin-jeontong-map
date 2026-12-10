@@ -45,4 +45,4 @@ export function buildSpacewalk(opts={}){const mini=!!opts.mini;const G=new THREE
   npc:[['science',[[2,2],[3,2],[3,3],[2,3]]]],bounds:[-30,30,-75,8],level:()=>'스페이스워크',camCap:()=>Infinity,fillAvoid:()=>true,tick,
   baseAt:(x,z)=>H(x,z),
   mini:{S:2,ox:0,oz:-35,draw(g,X,Z,S){g.fillStyle='#5e8038';g.fillRect(0,0,300,300);g.strokeStyle='#9aa4ae';g.lineWidth=3;g.beginPath();P.forEach((p,i)=>i?g.lineTo(X(p.x),Z(p.z)):g.moveTo(X(p.x),Z(p.z)));g.stroke()}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:-7,yaw:Math.PI},tick:(()=>{let n=0;return()=>{if(n<40){n++;if(n===40)try{window.__H3.cam(0,-.35,10)}catch(e){}}}})(),size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:-7,yaw:Math.PI},startCam:{p:-.3,d:9},size:{}},meta)}
