@@ -6,7 +6,7 @@ const SRC='(3D: lacomi1975, Sketchfab, CC BY 4.0)';
 export function buildCheoram(opts={}){return photoSite('cheoram',opts,{h0:1,groundY:-12,groundColor:0x4a4a44,
  title:'태백 철암역 탄광',hint:'우리나라 첫 무연탄 선탄장 철암역과 탄광 마을을 드론 실측 그대로 실제 크기로 놓았어요. 흐르는 석탄에서 돌을 골라 봐요. '+SRC,
  quest:{t:'철암 둘러보기',d:'선탄장과 역, 까치발 건물을 실측 그대로 둘러보세요.',steps:[['선탄장','철암역 선탄시설'],['역','철암역 기찻길'],['까치발','까치발 건물']]},
- spawn:{x:23,z:4,yaw:-Math.PI/2},bounds:[-136,136,-126,126],level:'태백',env:{fog:[120,520],groundY:-12.1,noHills:true,sign:{x:26,z:10,y:0,lines:['태백 철암역 탄광','첫 무연탄 선탄장(등록문화유산)','철암천 까치발 건물','드론 실측 3D']}},
+ spawn:{x:-24,z:12,yaw:-2.05},bounds:[-136,136,-126,126],level:'태백',env:{fog:[120,520],groundY:-12.1,noHills:true,sign:{x:26,z:10,y:0,lines:['태백 철암역 탄광','첫 무연탄 선탄장(등록문화유산)','철암천 까치발 건물','드론 실측 3D']}},
  npc:[['science',[[20,8],[28,8],[28,16],[20,16]]]],
  build({G,spots,hAt,THREE}){
   const sp=(x,z,r,t,h)=>spots.push({x,y:hAt(x,z),z,r,t,h});
