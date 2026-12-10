@@ -46,4 +46,4 @@ export function buildHalla(opts={}){const mini=!!opts.mini;const G=new THREE.Gro
   npc:[['science',[[2,3],[3,3],[3,4],[2,4]]]],bounds:[-8,8,-5,7],level:()=>'백록담',camCap:()=>Infinity,fillAvoid:()=>true,tick,
   baseAt:(x,z)=>Hd(x,z)+(Math.abs(x)<9&&z>-6&&z<8?.3:0),
   mini:{S:.5,ox:0,oz:-120,draw(g,X,Z,S){g.fillStyle='#6e6a44';g.fillRect(0,0,300,300);g.fillStyle='#5a524a';g.beginPath();g.ellipse(X(CX),Z(CZ),CR*S,CR/1.18*S,0,0,7);g.fill();g.fillStyle='#4a6a6a';g.beginPath();g.arc(X(PX),Z(PZ),38*S,0,7);g.fill();g.fillStyle='#8a6a4a';g.fillRect(X(-9),Z(-6),18*S,14*S)}}};
- return Object.assign({group:G,solids,cam,spots,spawn:{x:0,z:3,yaw:Math.PI},size:{}},meta)}
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:4,z:-4.6,yaw:Math.PI},startCam:{p:.75,d:7},size:{}},meta)}
