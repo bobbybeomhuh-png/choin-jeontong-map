@@ -2,7 +2,7 @@
    새재 옛길을 넘던 길손이 쉬어 가던 주막 풍경. 놀이: 길손에게 국밥 나르기. */
 import {photoSite} from './photosite.js';
 const SRC='(3D: solikenom, Sketchfab, CC BY 4.0)';
-export function buildJumak(opts={}){return photoSite('jumak',opts,{h0:.7,groundY:.55,groundColor:0x9a8a6a,
+export function buildJumak(opts={}){return photoSite('jumak',opts,{h0:.7,groundY:.55,groundColor:0x9a8a6a,groundTex:'yard.jpg',groundTile:4,groundTint:0xe0d6c4,
  title:'문경새재 주막',hint:'문경새재 옛길의 한옥 주막을 실제 크기로 놓았어요. 평상에 앉은 길손들에게 국밥을 날라 봐요. '+SRC,
  quest:{t:'새재 주막 둘러보기',d:'새재 옛길 주막을 둘러보세요.',steps:[['주막','새재 주막'],['평상','길손 평상']]},
  spawn:{x:0,z:19.5,yaw:Math.PI},bounds:[-30,30,-20,30],level:'문경새재 주막',env:{fog:[60,260],sign:{x:-5,z:14,y:.6,lines:['문경새재 주막','새재 옛길 쉼터','조선 길손의 주막','3D · 실제 크기']}},
