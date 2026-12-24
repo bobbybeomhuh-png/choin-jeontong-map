@@ -9,7 +9,7 @@ export function buildChojijin(opts={}){return photoSite('chojijin',opts,{h0:3,gr
  spawn:{x:20,z:30,yaw:Math.PI},bounds:[-66,66,-60,60],level:'초지진',env:{fog:[90,460],groundY:-9.1,noHills:true,sign:{x:26,z:26,y:0,lines:['강화 초지진','사적 · 1656 진 · 1679 돈대','신미양요의 포탄 자국','드론 실측 3D']}},
  npc:[['science',[[14,22],[24,22],[24,30],[14,30]]]],
  /* 12/25 쇼츠 41편 보류 → 측량 모델 손질: 돈대 남쪽 주차장·광장(흰 주차 선, 자동차, 현대 정자, 녹은 바닥)을 삼각형째 지우고, 땅 높이(height.json)를 따르는 잔디로 덮음(가장자리 1.6m는 측량 밑으로 깔아 톱니 틈 메움). 그 안의 옛 장애물(차·정자 벽)도 뺌 */
- onScan(o,{G,solids,hAt,THREE,ready}){const PG=[[-70,-1.4],[-21.6,2.9],[-10,6.3],[4.3,13],[15.8,18.7],[24,16],[70,14],[70,75],[-70,75]];
+ onScan(o,{G,solids,hAt,THREE,ready}){const PG=[[-70,-3.4],[-21.6,0.9],[-10,4.3],[4.3,10.6],[15.8,16.4],[24,14.5],[70,13],[70,75],[-70,75]];
   const inP=(x,z)=>{let c=false;for(let i=0,j=PG.length-1;i<PG.length;j=i++){const[xi,zi]=PG[i],[xj,zj]=PG[j];if((zi>z)!==(zj>z)&&x<(xj-xi)*(z-zi)/(zj-zi)+xi)c=!c}return c};
   o.updateMatrixWorld(true);const v=new THREE.Vector3();o.traverse(e=>{if(!e.isMesh||!e.geometry)return;const g=e.geometry,P=g.attributes.position;let I=g.index?Array.from(g.index.array):[...Array(P.count).keys()];const out=[];for(let t=0;t<I.length;t+=3){let cx=0,cz=0;for(let k=0;k<3;k++){v.fromBufferAttribute(P,I[t+k]).applyMatrix4(e.matrixWorld);cx+=v.x;cz+=v.z}if(!inP(cx/3,cz/3))out.push(I[t],I[t+1],I[t+2])}g.setIndex(out)});
   const go=()=>{if(!ready())return setTimeout(go,300);for(let i=solids.length-1;i>=0;i--){const s=solids[i];if(s.x0!=null&&inP((s.x0+s.x1)/2,(s.z0+s.z1)/2))solids.splice(i,1)}
