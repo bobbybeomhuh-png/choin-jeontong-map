@@ -22,6 +22,7 @@ export function buildNamsantower(opts={}){const mini=!!opts.mini;const G=new THR
  const LX=[];{const o=new THREE.Object3D();for(let i=0;i<LN;i++){LK.getMatrixAt(i,o.matrix);LX.push(o.matrix.clone())}}
  /* 놀이 */let st=0,T0=0,HOLD=0,said=0;const DUR=12;const setL=(k)=>{const o=new THREE.Object3D(),q=new THREE.Quaternion(),p=new THREE.Vector3(),s=new THREE.Vector3();for(let i=Math.floor(LN*.35);i<LN;i++){LX[i].decompose(p,q,s);const on=i<k;o.position.copy(p);o.quaternion.copy(q);o.scale.setScalar(on?1:0.0001);o.updateMatrix();LK.setMatrixAt(i,o.matrix)}LK.instanceMatrix.needsUpdate=true};
  window.__NSTLOCK=(off,hold)=>{HOLD=+hold||0;st=.001;T0=performance.now()-(+off||0)*1000;said=0;setL(0);try{window.__H3.ctx().say('난간에 자물쇠를 하나씩 걸어요!',2.2)}catch(e){}};
+ /* 찍기용: 말풍선 없이 진행 시점 고정 */window.__NSTLOCKSET=t=>{HOLD=+t||0;st=HOLD||0;if(!st){setL(Math.floor(LN*.35));TOWL.forEach(l=>l.material.opacity=0)}};
  const tick=(P,dt)=>{if(!st)return;st=HOLD||Math.max(.001,(performance.now()-T0)/1000);const f=Math.min(1,st/7);setL(Math.floor(LN*.35+LN*.65*f));
   const lt=Math.max(0,Math.min(1,(st-7)/1.5));const now=performance.now()/1000;TOWL.forEach((l,k)=>{l.material.opacity=lt*.55;l.material.color.setHSL(((now*.15)+k/6)%1,.9,.55)});
   if(st>7.2&&said<1){said=1;try{window.__H3.ctx().say('자물쇠가 가득! 탑에 불이 들어와요.',2.4)}catch(e){}}
