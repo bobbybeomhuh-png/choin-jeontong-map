@@ -1,6 +1,6 @@
 /* 종묘 마당: 정전 월대와 신로, 제례악 악기, 영녕전. 단위 1 = 1m, 입구 +z(남신문), 정전은 -z.
    갱신 2026-11-16. 국가유산청(KOREA HERITAGE SERVICE, Sketchfab KHS_Asset) 공개 3D(CC BY 4.0): 종묘 영녕전, 종묘제례 악기 여덟 점.
-   정전·월랑·월대·신로·남신문은 종묘 배치를 본떠 지음(실측 복제 아님). 실제 정전은 신실 19칸, 길이 약 101m. 여기서는 길이를 줄임.
+   정전·월랑·월대·신로·남신문은 종묘 배치를 본떠 지음(실측 복제 아님). 실제 정전은 신실 19칸, 길이 약 101m. 12/25 쇼츠 44편 검수: 66m로 줄였던 것을 실제에 가깝게 약 100m로 늘리고 월대·담장·월랑·공신당·칠사당도 함께 넓힘.
    악기 이름은 국가유산청 자료에 이름이 없어 모양을 보고 붙였음(특종·운라·장구·아쟁·절고·좌고·노고·나각). */
 import * as THREE from 'three';
 import {buildHall} from './hallkit.js';
@@ -24,32 +24,32 @@ export function buildJongmyo(opts={}){const mini=!!opts.mini;const MT=materials(
  const JDS=tex(256,64,(q,w,h)=>{q.fillStyle='#a49d8f';q.fillRect(0,0,w,h);q.fillStyle='#6f6a60';q.fillRect(0,0,w,3);q.fillRect(0,h-3,w,3);for(let x=0;x<w;x+=64+Math.floor(r()*30)){q.fillRect(x,0,3,h)}for(let k=0;k<200;k++){q.fillStyle=`rgba(40,36,30,${.05+r()*.08})`;q.fillRect(r()*w,r()*h,2,2)}});
  const JDP=new THREE.TextureLoader().load(new URL('../textures/sungnyemun/yukchuk_side.jpg',import.meta.url).href);JDP.colorSpace=THREE.SRGBColorSpace;JDP.wrapS=JDP.wrapT=THREE.RepeatWrapping;JDP.anisotropy=8;/* 11/29 실사 대조: 그림 한 켜 장대석(매끈한 회색 판) → 실제 화강암 마름돌 사진 결(숭례문 육축 실사, 1m 남짓 높이만큼) */const jds=(rx)=>{const t=JDP.clone();t.needsUpdate=true;t.repeat.set(rx*.35,.15);return new THREE.MeshStandardMaterial({map:t,roughness:.95,color:0xd4cdc2})};
  /* ---------- 땅: 넓은 흙 마당 ---------- */
- const WH=1.1,HZ=-12,HW=66,HD=10;
+ const WH=1.1,HZ=-12,HW=100,HD=10;
  {const g=new THREE.Mesh(new THREE.PlaneGeometry(240,140),M(0x7d8a5a));g.rotation.x=-Math.PI/2;g.position.set(-30,-.01,0);g.receiveShadow=true;G.add(g)}
- {const yd=new THREE.Mesh(new THREE.PlaneGeometry(92,60),M(0xb5a888));yd.rotation.x=-Math.PI/2;yd.position.set(0,.005,0);yd.receiveShadow=true;G.add(yd)}
+ {const yd=new THREE.Mesh(new THREE.PlaneGeometry(124,60),M(0xb5a888));yd.rotation.x=-Math.PI/2;yd.position.set(0,.005,0);yd.receiveShadow=true;G.add(yd)}
  /* ---------- 상월대: 정전 앞 넓은 돌 기단 ---------- */
- {const top=new THREE.Mesh(new THREE.BoxGeometry(80,WH,36),[jds(20),jds(20),(()=>{/* 11/29 실제 대조: 반듯한 네모 판석 → 종묘 월대처럼 거칠고 크기 제각각인 박석(사진 결, CC0) */const t=new THREE.TextureLoader().load(new URL('../textures/photo/bakseok.jpg',import.meta.url).href);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(80/3.4,36/3.4);t.anisotropy=8;const m=new THREE.MeshStandardMaterial({map:t,color:0xd8d2c6,roughness:.95});m.userData.fin='bakseok-top';return m})(),stone(1,1),jds(20),jds(20)]);top.position.set(0,WH/2,-4);top.receiveShadow=true;G.add(top);S(-40,40,0,WH,-22,14);
+ {const top=new THREE.Mesh(new THREE.BoxGeometry(112,WH,36),[jds(20),jds(20),(()=>{/* 11/29 실제 대조: 반듯한 네모 판석 → 종묘 월대처럼 거칠고 크기 제각각인 박석(사진 결, CC0) */const t=new THREE.TextureLoader().load(new URL('../textures/photo/bakseok.jpg',import.meta.url).href);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(112/3.4,36/3.4);t.anisotropy=8;const m=new THREE.MeshStandardMaterial({map:t,color:0xd8d2c6,roughness:.95});m.userData.fin='bakseok-top';return m})(),stone(1,1),jds(20),jds(20)]);top.position.set(0,WH/2,-4);top.receiveShadow=true;G.add(top);S(-56,56,0,WH,-22,14);
   /* 계단 셋: 가운데(신로가 닿는 곳)와 동·서 */for(const sx of[-14,0,14]){const w=sx?3.2:4.4;for(let i=0;i<3;i++){const st=box(w,WH*(i+1)/3,.42,jds(2));st.position.set(sx,WH*(i+1)/6,14+(3-i)*.42-.21);G.add(st);S(sx-w/2,sx+w/2,0,WH*(i+1)/3,14+(2-i)*.42,14+(3-i)*.42)}}
-  /* 월대 가장자리 돌 띠 */const ed=box(80.4,.12,.5,M(0x8e887c));ed.position.set(0,WH+.06,13.8);G.add(ed)}
+  /* 월대 가장자리 돌 띠 */const ed=box(112.4,.12,.5,M(0x8e887c));ed.position.set(0,WH+.06,13.8);G.add(ed)}
  /* ---------- 정전: 신실 19칸, 맞배지붕, 붉은 기둥 ---------- */
  G.add(buildHall({x:0,z:HZ,W:HW,D:HD,nx:19,nz:2,FY:WH-.02,PH:4.4,base:false,stairs:'none',roof:'gable',name:'宗廟',pillar:0x8a2a22,bracket:'ik',front:'door',panmun:true,back:'wall',left:'wall',right:'wall',roofScale:1,mini,solids,light:false}).group);
  /* ---------- 동·서 월랑: 정전 양옆에서 앞으로 뻗은 날개 건물. 동월랑은 벽, 서월랑은 기둥만 ---------- */
- for(const sx of[-1,1]){G.add(buildHall({x:sx*37,z:2,W:16,D:4.6,ry:sx<0?Math.PI/2:-Math.PI/2,nx:5,nz:1,FY:WH-.02,PH:3.4,base:false,stairs:'none',roof:'gable',pillar:0x8a2a22,bracket:'ik',front:sx<0?'open':'wall',back:'wall',left:'wall',right:'wall',roofScale:.85,mini,solids,light:false,plain:true}).group)}
+ for(const sx of[-1,1]){G.add(buildHall({x:sx*54,z:2,W:16,D:4.6,ry:sx<0?Math.PI/2:-Math.PI/2,nx:5,nz:1,FY:WH-.02,PH:3.4,base:false,stairs:'none',roof:'gable',pillar:0x8a2a22,bracket:'ik',front:sx<0?'open':'wall',back:'wall',left:'wall',right:'wall',roofScale:.85,mini,solids,light:false,plain:true}).group)}
  /* ---------- 신로: 가운데 조금 높은 길(신이 다니는 길)과 양옆 길 ---------- */
  {const z0=14,z1=58,len=z1-z0,zc=(z0+z1)/2;/* 11/29 실사 대조: 반듯한 네모 타일 격자 → 종묘 신로처럼 거친 박석 사진 결(월대 윗면과 같은 bakseok.jpg) */const BKT=new THREE.TextureLoader().load(new URL('../textures/photo/bakseok.jpg',import.meta.url).href);BKT.colorSpace=THREE.SRGBColorSpace;BKT.wrapS=BKT.wrapT=THREE.RepeatWrapping;BKT.anisotropy=8;const bk=(w,k)=>{const tt=BKT.clone();tt.needsUpdate=true;tt.repeat.set(w/1.7,len/1.7);const m=new THREE.MeshStandardMaterial({map:tt,roughness:.95});m.color.setRGB(k,k*.97,k*.92);m.userData.fin='bakseok-top';return m};const mid=box(1.4,.2,len,bk(1.4,1.75));mid.position.set(0,.1,zc);G.add(mid);for(const sx of[-1,1]){const sd=box(1.3,.1,len,bk(1.3,1.5));sd.position.set(sx*1.5,.05,zc);G.add(sd)}}
  /* ---------- 담장과 남신문 ---------- */
  {const wm=M(0x9a6e4a),cap=M(0x40444a,{roughness:.8});const wall=(x0,z0,x1,z1)=>{const L=Math.hypot(x1-x0,z1-z0),a=Math.atan2(z1-z0,x1-x0);const w=box(L,2.3,.6,wm);w.position.set((x0+x1)/2,1.15,(z0+z1)/2);w.rotation.y=-a;G.add(w);const c=box(L+.2,.25,1.1,cap);c.position.set((x0+x1)/2,2.42,(z0+z1)/2);c.rotation.y=-a;G.add(c);if(Math.abs(z1-z0)<.01)S(x0,x1,0,2.6,z0-.3,z0+.3);else S(x0-.3,x0+.3,0,2.6,z0,z1)};
-  wall(-46,30,-6,30);wall(6,30,46,30);wall(-46,-30,46,-30);wall(46,-30,46,30);wall(-46,-30,-46,-4);wall(-46,4,-46,30);
+  wall(-62,30,-6,30);wall(6,30,62,30);wall(-62,-30,62,-30);wall(62,-30,62,30);wall(-62,-30,-62,-4);wall(-62,4,-62,30);
   /* 남신문: 세 칸 맞배 대문 */G.add(buildHall({x:0,z:30,W:11,D:3.6,nx:3,nz:1,FY:.25,PH:3.2,base:false,floor:false,stairs:'none',roof:'gable',pillar:0x8a2a22,bracket:'ik',front:'open',back:'open',left:'wall',right:'wall',roofScale:.8,mini,solids,light:false,plain:true}).group);
-  /* 서문(영녕전 가는 길) */for(const sz of[-1,1]){const p=box(.5,3,.5,M(0x8a2a22));p.position.set(-46,1.5,sz*4);G.add(p)}const ln=box(.6,.5,8.6,M(0x2f6b55));ln.position.set(-46,3,0);G.add(ln)}
+  /* 서문(영녕전 가는 길) */for(const sz of[-1,1]){const p=box(.5,3,.5,M(0x8a2a22));p.position.set(-62,1.5,sz*4);G.add(p)}const ln=box(.6,.5,8.6,M(0x2f6b55));ln.position.set(-62,3,0);G.add(ln)}
  /* ---------- 공신당(동쪽)·칠사당(서쪽): 정전 담장 안 남쪽, 낮은 기단 위 맞배 건물 ---------- */
- for(const[x,z,W,nx,nm]of[[33,24,20,6,'功臣堂'],[-35,24,9,3,'七祀堂']]){const bs=box(W+1.6,.45,6.2,jds(W/4));bs.position.set(x,.225,z);G.add(bs);S(x-W/2-.8,x+W/2+.8,0,.45,z-3.1,z+3.1);
+ for(const[x,z,W,nx,nm]of[[48,24,20,6,'功臣堂'],[-50,24,9,3,'七祀堂']]){const bs=box(W+1.6,.45,6.2,jds(W/4));bs.position.set(x,.225,z);G.add(bs);S(x-W/2-.8,x+W/2+.8,0,.45,z-3.1,z+3.1);
   G.add(buildHall({x,z,W,D:4,ry:Math.PI,nx,nz:1,FY:.43,PH:3,base:false,stairs:'none',roof:'gable',name:nm,pillar:0x8a2a22,bracket:'ik',front:'door',back:'wall',left:'wall',right:'wall',roofScale:.8,mini,solids,light:false,plain:true}).group)}
  /* ---------- 남신문 밖 동쪽: 망묘루(임금이 머물며 선왕을 추모), 향대청(향·축문·폐백 보관). 서쪽 신로를 바라봄 ---------- */
  for(const[x,z,W,nx,nm,FY]of[[18,46,10,3,'望廟樓',.9],[26,61,14,4,'香大廳',.5]]){const bs=box(5.6,FY+.02,W+1.6,jds(W/4));bs.position.set(x,(FY+.02)/2,z);G.add(bs);S(x-2.8,x+2.8,0,FY+.02,z-W/2-.8,z+W/2+.8);/* 서쪽(신로 쪽) 가운데 디딤돌 계단 */{const n=Math.ceil((FY+.02)/.32);for(let i=0;i<n;i++){const h=(FY+.02)*(i+1)/n,x1=x-2.8-(n-1-i)*.36,x0=x1-.36;const st=box(.36,h,2.6,jds(1));st.position.set((x0+x1)/2,h/2,z);G.add(st);S(x0,x1,0,h,z-1.3,z+1.3)}}
   G.add(buildHall({x,z,W,D:4,ry:-Math.PI/2,nx,nz:1,FY,PH:3,base:false,stairs:'none',roof:nm==='望廟樓'?'hip':'gable',name:nm,pillar:0x8a2a22,bracket:'ik',front:nm==='望廟樓'?'open':'door',back:'wall',left:'wall',right:'wall',roofScale:.8,mini,solids,light:false,plain:true}).group)}
  /* ---------- 영녕전 가는 길(흙길) ---------- */
- {const seg=(x0,z0,x1,z1)=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(Math.abs(x1-x0)+3.2,Math.abs(z1-z0)+3.2),M(0xb5a888));p.rotation.x=-Math.PI/2;p.position.set((x0+x1)/2,.012,(z0+z1)/2);p.receiveShadow=true;G.add(p)};seg(-60,0,-46,0);seg(-60,0,-60,11);seg(-96,11,-60,11)}
+ {const seg=(x0,z0,x1,z1)=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(Math.abs(x1-x0)+3.2,Math.abs(z1-z0)+3.2),M(0xb5a888));p.rotation.x=-Math.PI/2;p.position.set((x0+x1)/2,.012,(z0+z1)/2);p.receiveShadow=true;G.add(p)};seg(-67,0,-62,0);seg(-67,0,-67,11);seg(-96,11,-67,11)}
  /* ---------- 영녕전: 국가유산청 실측 3D(가운데 네 칸 지붕이 높음) ---------- */
  const YX=-96,YZ=-4,YW=52;
  place('yeongnyeong',{x:YX,z:YZ,L:YW,onload:(o,g)=>{const b=new THREE.Box3().setFromObject(o);window.__YNB={min:b.min.toArray(),max:b.max.toArray()}}});
@@ -114,19 +114,19 @@ const say=t=>{try{H3().say(t,4)}catch(e){}};
  spots.push({x:-18,y:WH,z:HZ+7.6,r:3,t:'정전',h:'조선 왕과 왕비의 신주를 모신 사당이에요. 신주를 모신 방(신실)이 열아홉 칸이고, 실제 길이는 약 101m로 무척 길어요. 1995년 유네스코 세계유산이 되었어요. 여기서는 길이를 줄여 지었어요.'});
  spots.push({x:11.5,y:WH,z:7.4,r:2.2,t:'일무',h:'일무는 제례 때 줄지어 추는 춤이에요. 문무는 피리(약)와 꿩 깃(적)을 들고, 무무는 칼과 창을 들고 춰요. 제례악을 치면 함께 춤춰요.'});
 spots.push({x:-6,y:WH,z:11.2,r:2.6,t:'제례악 악기',h:'종묘제례악은 제사 때 연주하는 음악이에요. 악기 소리와 노래, 춤(일무)이 함께해요. 2001년 종묘제례와 함께 유네스코 인류무형유산이 되었어요. 악기를 눌러 소리를 들어 보세요. (3D: 국가유산청 종묘제례 에셋)'});
- spots.push({x:28,y:0,z:19.6,r:2.4,t:'공신당',h:'나라에 큰 공을 세운 신하(공신)의 신주를 모신 건물이에요. 정전 담장 안 남쪽 동편에 길게 서 있어요.'});
- spots.push({x:-35,y:0,z:19.6,r:2.4,t:'칠사당',h:'궁궐과 백성의 살림을 돌본다고 믿은 일곱 신(칠사)에게 제사 지내던 작은 건물이에요.'});
+ spots.push({x:43,y:0,z:19.6,r:2.4,t:'공신당',h:'나라에 큰 공을 세운 신하(공신)의 신주를 모신 건물이에요. 정전 담장 안 남쪽 동편에 길게 서 있어요.'});
+ spots.push({x:-50,y:0,z:19.6,r:2.4,t:'칠사당',h:'궁궐과 백성의 살림을 돌본다고 믿은 일곱 신(칠사)에게 제사 지내던 작은 건물이에요.'});
  spots.push({x:13.6,y:0,z:46,r:2.4,t:'망묘루',h:'제사 때 임금이 머물며 먼저 떠난 왕들을 그리워하던(망묘) 곳이에요. 종묘 정문 가까이 동쪽에 있어요.'});
  spots.push({x:21.6,y:0,z:61,r:2.4,t:'향대청',h:'제사에 쓸 향과 축문, 폐백을 보관하고 제관들이 기다리던 건물이에요.'});
  spots.push({x:-2.5,y:WH,z:10.3,r:1.1,t:'특종',h:'큰 쇠종 하나를 틀에 매달아 치는 제례악 악기예요. 몸에 둥근 돌기가 줄지어 있어요. 깨진 특종을 3D로 되살려 볼 수 있어요. (3D: 국가유산청 종묘제례 에셋)'});
- spots.push({x:-33,y:WH,z:6,r:2.4,t:'월랑',h:'정전 양옆에서 앞으로 뻗은 날개 건물(월랑)이에요. 동쪽 월랑은 벽으로 막혀 있고, 서쪽 월랑은 기둥만 서 있어 트여 있어요.'});
+ spots.push({x:-50,y:WH,z:6,r:2.4,t:'월랑',h:'정전 양옆에서 앞으로 뻗은 날개 건물(월랑)이에요. 동쪽 월랑은 벽으로 막혀 있고, 서쪽 월랑은 기둥만 서 있어 트여 있어요.'});
  spots.push({x:YX,y:0,z:YZ+18,r:3.2,t:'영녕전',h:'정전에서 모시지 못하게 된 왕과 왕비의 신주를 옮겨 모신 사당이에요. 세종 3년(1421)에 지었어요. 가운데 네 칸은 지붕이 양옆보다 높아요. 국가유산청이 3D로 기록한 실제 영녕전이에요. (3D: 국가유산청)'});
  /* 발굴 탐지(11/22 N21): 볼거리 둘레 맨땅(지붕·성벽 위·물속·단 위 빼고 3m 넘게 떨어진 곳)에 묻어 둠 */spots.push({x:-5.6,y:0,z:52,r:2.4,t:'발굴 탐지 자리',h:'이 마당 흙 속에 옛 물건이 묻혀 있대요. 무이 탐지기로 찾아 봐요.'});window.__JMDIG=()=>{const base=spots.filter(q=>q.t!=='발굴 탐지 자리'&&!(q.y>.5));const cand=[];base.forEach(q=>{for(const a of[0,2.1,4.2]){const r2=(q.r||2)+1.2;cand.push([q.x+Math.cos(a+q.x)*r2,q.z+Math.sin(a+q.z)*r2])}});try{const H=window.__H3;const DS0=spots.find(q=>q.t==='발굴 탐지 자리')||{x:0,z:0};const ok=cand.filter(([x,z])=>{if(Math.hypot(x-DS0.x,z-DS0.z)>90)return false;const f1=H.floorAt(x,z,2.2),f2=H.floorAt(x,z,40);return isFinite(f1)&&f1>-.15&&f1<.5&&Math.abs(f2-f1)<.3});const sp2=[];for(const c of ok)if(sp2.every(d=>Math.hypot(d[0]-c[0],d[1]-c[1])>3))sp2.push(c);if(sp2.length>=5)cand.splice(0,cand.length,...sp2);else{const sp3=[];for(const c of cand)if(Math.hypot(c[0]-DS0.x,c[1]-DS0.z)<90&&sp3.every(d=>Math.hypot(d[0]-c[0],d[1]-c[1])>3))sp3.push(c);if(sp3.length>=4)cand.splice(0,cand.length,...sp3)}}catch(e){}window.__DETECT&&window.__DETECT({key:'jongmyo_dig',title:'종묘 발굴 탐지',emoji:'⛏️',bg:'#1e1e22',count:4,TL:150,cand,items:[{n:'제기 조각',h:'제사 음식을 담던 놋 제기 조각이에요.',mk:()=>{const g=new THREE.Group();g.add(new THREE.Mesh(new THREE.CylinderGeometry(.12,.08,.08,16,1,true,0,2.4),M(0xb89a50,{metalness:.6,side:THREE.DoubleSide})));return g}},{n:'향로 뚜껑',h:'향을 피우던 향로의 뚜껑 조각이에요.',mk:()=>{const g=new THREE.Group();g.add(new THREE.Mesh(new THREE.SphereGeometry(.1,12,6,0,Math.PI*2,0,Math.PI/2),M(0x5a4a30,{metalness:.5})));return g}},{n:'기와 조각',h:'정전 지붕의 기와 조각이에요.',mk:()=>{const g=new THREE.Group();g.add(new THREE.Mesh(new THREE.CylinderGeometry(.14,.14,.04,20,1,true,0,2),M(0x5a5a54,{side:THREE.DoubleSide})));return g}},{n:'촛대 받침',h:'제사 때 초를 꽂던 촛대 받침이에요.',mk:()=>{const g=new THREE.Group();g.add(new THREE.Mesh(new THREE.CylinderGeometry(.08,.1,.05,12),M(0xb89a50,{metalness:.6})));return g}},{n:'엽전',h:'조선 상평통보예요.',mk:()=>{const g=new THREE.Group();g.add(new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.015,18),M(0x6a5a30,{metalness:.6})));return g}}],intro:'종묘 둘레 흙 속에 제사의 흔적이 묻혀 있대요. 탐지기로 찾아 봐요!',okText:'종묘는 조선 왕과 왕비의 신주를 모신 사당이에요(유네스코 세계유산).'})};
  const meta={quest:{t:'종묘 제례 순례',d:'종묘의 볼거리 여덟을 찾아 살펴보세요.',steps:[['남신문','남신문'],['신로','신로'],['월대','월대'],['정전','정전'],['제례악 악기','제례악 악기'],['월랑','월랑'],['공신당','공신당'],['영녕전','영녕전']]},
   title:'종묘 마당',hint:'조선 왕실의 사당 종묘예요. 남신문으로 들어가 신로 옆길을 따라 월대에 오르고, 제례악 악기를 눌러 소리를 들어 보세요. 서쪽 문으로 나가면 영녕전이 있어요. (3D: 국가유산청 KHS, CC BY · 정전은 배치를 본떠 지음)',
-  env:{plaza:null,beds:false,trees:true,sign:{x:9,z:42,lines:['종묘 마당','정전 · 월대 · 신로','제례악 악기 · 영녕전','배치를 본떠 지었어요']},treeAvoid:(x,z)=>(Math.abs(x)<50&&z<34&&z>-34)||(x<-44&&x>-63&&z>-3&&z<14)||(x<-58&&x>-100&&z>8&&z<14)||(x<-64&&x>-128&&z>-26&&z<22)||(Math.abs(x)<5&&z>26)||(x>10&&x<34&&z>36&&z<72)},
+  env:{plaza:null,beds:false,trees:true,sign:{x:9,z:42,lines:['종묘 마당','정전 · 월대 · 신로','제례악 악기 · 영녕전','배치를 본떠 지었어요']},treeAvoid:(x,z)=>(Math.abs(x)<66&&z<34&&z>-34)||(x<-58&&x>-71&&z>-3&&z<14)||(x<-58&&x>-100&&z>8&&z<14)||(x<-64&&x>-128&&z>-26&&z<22)||(Math.abs(x)<5&&z>26)||(x>10&&x<34&&z>36&&z<72)},
   npc:[['painter',[[-4,38],[-4,20]]],['carpenter',[[20,8],[20,4]]]],
   level:P=>P.y>WH-.1&&Math.abs(P.x)<40&&P.z<14&&P.z>-22?'월대':P.x<-46?'영녕전':P.z>30?'남신문 밖':'정전 마당',
   camCap:()=>Infinity,
-  mini:{S:2.2,ox:-24,oz:0,draw(g,X,Z,S){g.fillStyle='#7d8a5a';g.fillRect(0,0,300,300);g.fillStyle='#b5a888';g.fillRect(X(-46),Z(-30),92*S,60*S);g.fillStyle='#a49d8f';g.fillRect(X(-40),Z(-22),80*S,36*S);g.fillStyle='#8a2a22';g.fillRect(X(-HW/2),Z(HZ-HD/2),HW*S,HD*S);g.fillStyle='#c8c2b4';g.fillRect(X(-2),Z(14),4*S,44*S);g.fillStyle='#8a2a22';g.fillRect(X(YX-YW/2),Z(YZ-6),YW*S,10*S)}}};
+  mini:{S:2.2,ox:-24,oz:0,draw(g,X,Z,S){g.fillStyle='#7d8a5a';g.fillRect(0,0,300,300);g.fillStyle='#b5a888';g.fillRect(X(-62),Z(-30),124*S,60*S);g.fillStyle='#a49d8f';g.fillRect(X(-56),Z(-22),112*S,36*S);g.fillStyle='#8a2a22';g.fillRect(X(-HW/2),Z(HZ-HD/2),HW*S,HD*S);g.fillStyle='#c8c2b4';g.fillRect(X(-2),Z(14),4*S,44*S);g.fillStyle='#8a2a22';g.fillRect(X(YX-YW/2),Z(YZ-6),YW*S,10*S)}}};
  return Object.assign({group:G,solids,cam,spots,spawn:{x:-2.6,z:56,yaw:Math.PI},size:{}},meta)}
