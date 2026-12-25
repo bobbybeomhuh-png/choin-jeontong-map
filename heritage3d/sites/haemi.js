@@ -36,7 +36,7 @@ export function buildHaemi(opts={}){const mini=!!opts.mini;const MT=materials();
  /* 문: 남 진남문(큰 문), 동문, 서문. 자료: 동 남 서 세 곳에 문루 */
  const GATES=[{t:0,GW:12,name:'동문',big:false},{t:Math.PI/2,GW:15,name:'진남문',big:true},{t:Math.PI,GW:12,name:'서문',big:false}];for(const g of GATES)g.half=(g.GW/2)/spd(g.t);
  const strips=[];for(let k=0;k<GATES.length;k++){const a=GATES[k],b=GATES[(k+1)%GATES.length];strips.push([a.t+a.half,(k+1<GATES.length?b.t:b.t+Math.PI*2)-b.half])}
- const yj=new THREE.MeshStandardMaterial({map:WT.clone(),roughness:.95});yj.map.repeat.set(.4,.25);yj.map.needsUpdate=true;const capM=M(0x8a8478);
+ /* 12/25: 여장은 WT.clone()이라 사진이 들어오기 전 그림 돌이 남아 회색 → 같은 막돌 사진을 따로 불러 씀 */const yjT=new THREE.TextureLoader().load(new URL('../textures/photo/fortwall.jpg',import.meta.url).href);yjT.colorSpace=THREE.SRGBColorSpace;yjT.wrapS=yjT.wrapT=THREE.RepeatWrapping;yjT.repeat.set(.4,.25);const yj=new THREE.MeshStandardMaterial({map:yjT,normalMap:WN,roughness:.95,color:0xf4eee4});const capM=M(0x8a8478);
  for(const[T0,T1]of strips){const N=Math.max(8,Math.round((mini?60:220)*(T1-T0)/(Math.PI*2)));const pos=[[],[],[]],uv=[[],[],[]],idx=[[],[],[]];let arc=0,prev=null;
   /* 세 띠: 0 바깥 돌면(수직), 1 윗길, 2 안쪽 흙 비탈 */
   for(let i=0;i<=N;i++){const t=T0+(T1-T0)*i/N;const[x,z]=ell(t),[nx,nz]=nrm(t);if(prev)arc+=Math.hypot(x-prev[0],z-prev[1]);prev=[x,z];
