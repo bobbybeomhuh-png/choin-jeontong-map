@@ -22,7 +22,7 @@ export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.G
  /* ---------- 땅: 공원 잔디(옛 병영 터), 흙길, 남사로·큰길 ---------- */
  const PX0=-105,PX1=105,PZ0=-62,PZ1=62;
  flat(420,320,20,0,M(0x6e8048,{map:ph('grass.jpg',60,46)}),0);
- const DIRT=M(0xb8a888,{map:ph('yard.jpg',10,10)}),ROAD=M(0xa89878,{map:ph('yard2.jpg',30,3)}),BR=M(0x9a8c84,{map:ph('brick.jpg',10,10)});
+ const DIRT=M(0xb8a888,{map:ph('yard.jpg',10,10)}),ROAD=M(0xa89878,{map:ph('yard2.jpg',30,3)}),BR=M(0xc4b4a2,{map:ph('gidan.jpg',11,12)})/* 12/26 붉은 벽돌 사진 → 회갈색 보도블록 결(항공사진 광장 색) */;
  flat(300,10,20,67,ROAD,.03);/* 남사로(옛 큰길) */
  flat(12,220,146,0,M(0xa89878,{map:ph('yard2.jpg',2,36)}),.031);/* 철당간 큰길(지금 성안길 쪽, 남북) */
  flat(40,43,-37,-23.5,BR,.04);/* 벽돌 광장 */
@@ -114,7 +114,7 @@ export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.G
   /* 4) 벽돌 광장 야행 부스: 옛 장터 가가(나무 틀+차일) 모양, 안은 지금의 야행(굿즈·야식·체험) */
   {const NAMES=['무이 굿즈','청주 야식','성돌 쌓기','유물 복원','도장 찍기','소원 등불','반찬등속','전통 매듭','무이 사진','야행 안내','달빛 차','금속활자'];
    const wood=M(0x6e4e32,{roughness:.85}),cloth=[0xf1e6cc,0xe8d8b8,0xf4ecd8].map(c=>new THREE.MeshStandardMaterial({color:c,side:THREE.DoubleSide,roughness:.95}));
-   let n=0;for(let row=0;row<3;row++)for(let col=0;col<4;col++){const bx0=-53+col*9.6,bz0=-40+row*13;if(row===1&&col>0&&col<3){n++;continue}const ry=row===2?Math.PI:0;const B=new THREE.Group();B.position.set(bx0+3,0,bz0+(row===2?3:0));B.rotation.y=ry;G.add(B);
+   /* 12/26 장터처럼 촘촘히: 마주 보는 두 줄씩 네 줄(가운데 통로 둘), 한 줄 일곱 칸 */let n=0;const RZ=[[-41.5,0],[-29.5,Math.PI],[-18.5,0],[-5.5,Math.PI]];for(let row=0;row<4;row++)for(let col=0;col<7;col++){const ry=RZ[row][1];const B=new THREE.Group();B.position.set(-53.6+col*5.25,0,RZ[row][0]);B.rotation.y=ry;G.add(B);
     for(const[px,pz]of[[-1.6,-1.2],[1.6,-1.2],[-1.6,1.2],[1.6,1.2]]){const pl=box(.12,2.5+(pz<0?.3:0),.12,wood);pl.position.set(px,(2.5+(pz<0?.3:0))/2,pz);B.add(pl)}
     const rf=new THREE.Mesh(new THREE.PlaneGeometry(3.6,2.8,6,4),cloth[n%3]);{const P=rf.geometry.attributes.position;for(let i=0;i<P.count;i++){P.setZ(i,-.12*Math.cos(P.getX(i)*1.7)-.05*Math.sin(P.getY(i)*2))}rf.geometry.computeVertexNormals()}rf.rotation.x=-Math.PI/2+.11;rf.position.set(0,2.68,0);rf.castShadow=true;B.add(rf);
     const ct=box(3,.9,.6,wood);ct.position.set(0,.45,1.0);B.add(ct);const top=box(3.1,.05,.7,M(0x8a6a48));top.position.set(0,.92,1.0);B.add(top);
@@ -208,7 +208,7 @@ export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.G
     if(i%2){const p2=new THREE.Mesh(new THREE.BoxGeometry(.07,.13,.015),ph1);p2.position.set(0,-H*.33,.06);arms[1].add(p2);arms[1].userData.hold=1}}
    if(old&&i%2===0||!old&&i%4===0){const ln=new THREE.Group();const t1=new THREE.Mesh(new THREE.CylinderGeometry(.09,.1,.12,8),new THREE.MeshStandardMaterial({color:0x111111,emissive:0x2a5ad8,emissiveIntensity:1.4}));t1.position.y=.06;const t2=new THREE.Mesh(new THREE.CylinderGeometry(.1,.08,.14,8),new THREE.MeshStandardMaterial({color:0x111111,emissive:0xd83a2a,emissiveIntensity:1.6}));t2.position.y=-.07;ln.add(t1,t2);const st=new THREE.Mesh(new THREE.CylinderGeometry(.006,.006,.3,3),blk);st.position.y=.27;ln.add(st);ln.position.set(0,-H*.33-.35,.05);arms[0].add(ln);arms[0].userData.hold=1}
    g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.userData.noBatch=true}});G.add(g);return{g,legs,arms,old}};
-  const PATHS=[[[-53.5,62],[-53.5,-2],[-17,-14.5],[44,-14.5],[67,-4],[86,10],[67,26],[48,10],[44,-14.5],[-17,-14.5],[-53.5,-2]],[[5,-35],[38,-35],[38,-30],[5,-30]],[[146,-66],[146,66]],[[-20,66],[140,66]],[[-50,-8],[-24,-8],[-24,-40],[-50,-40]]];
+  const PATHS=[[[-53.5,62],[-53.5,-2],[-17,-14.5],[44,-14.5],[67,-4],[86,10],[67,26],[48,10],[44,-14.5],[-17,-14.5],[-53.5,-2]],[[5,-35],[38,-35],[38,-30],[5,-30]],[[146,-66],[146,66]],[[-20,66],[140,66]],[[-55,-35.5],[-19,-35.5],[-19,-12],[-55,-12]]];
   const plen=pp=>{let L=0;for(let i=1;i<pp.length;i++)L+=Math.hypot(pp[i][0]-pp[i-1][0],pp[i][1]-pp[i-1][1]);return L};
   let i=0;for(const[pi,cnt]of[[0,12],[1,5],[2,12],[3,6],[4,6]]){const pp=PATHS[pi],L=plen(pp);for(let k=0;k<cnt;k++){const P=mk(i%2===0,i);P.path=pp;P.L=L;P.u=r()*L;P.v=(.9+r()*.5)*(r()<.5?1:-1);P.off=(r()-.5)*2.4;P.ph=r()*6;PEO.push(P);i++}}}
  const walkP=(P,d)=>{P.u=((P.u+P.v*d)%P.L+P.L)%P.L;let u=P.u,pp=P.path;for(let k=1;k<pp.length;k++){const dx=pp[k][0]-pp[k-1][0],dz=pp[k][1]-pp[k-1][1],l=Math.hypot(dx,dz);if(u<=l||k===pp.length-1){const t=Math.min(1,u/l),nx=-dz/l,nz=dx/l;P.g.position.set(pp[k-1][0]+dx*t+nx*P.off,0,pp[k-1][1]+dz*t+nz*P.off);P.g.rotation.y=Math.atan2(dx*Math.sign(P.v),dz*Math.sign(P.v));break}u-=l}P.ph+=d*Math.abs(P.v)*5;const sw=Math.sin(P.ph);if(P.legs){P.legs[0].rotation.x=sw*.45;P.legs[1].rotation.x=-sw*.45}else P.g.rotation.z=sw*.025;for(let k=0;k<P.arms.length;k++){const A=P.arms[k];A.rotation.x=A.userData.hold?-.5:(k?sw:-sw)*(P.old?.25:.4)}P.g.position.y=Math.abs(Math.sin(P.ph))*.03};
