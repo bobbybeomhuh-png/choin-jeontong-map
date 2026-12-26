@@ -214,7 +214,7 @@ export function festFX(G,o={}){
   const FC=[[.35,.75,1.3],[1.3,.45,.9],[.4,1.25,.7],[1.35,.95,.35],[.9,.5,1.4]];let fr=0;
   ftTick=(d,tt)=>{const mode=Math.floor(tt/10)%3;for(let k=0;k<NZ;k++){const u=k/(NZ-1);let h=mode===0?(.55+.45*Math.sin(tt*2.2-u*7)):mode===1?(.4+.6*Math.abs(Math.sin(tt*1.5+(u-.5)*Math.PI))):((Math.floor(tt*2)+k)%2?1:.35);h=Math.max(.15,h)*FT.h;const v=Math.sqrt(2*9.8*h),T=2*v/9.8;
     const c=FC[(Math.floor(tt/3.3)+(mode===2?k%2:0))%5];pools[k].material.color.setRGB(c[0]*.5,c[1]*.5,c[2]*.5);
-    for(let j=0;j<NPP;j++){const i=k*NPP+j;age[i]+=d;if(age[i]>T)age[i]-=T*(1+Math.random()*.1);const a=age[i];const y=v*a-4.9*a*a;pos[i*3]=NX[k][0]+sd[i*2]*a;pos[i*3+1]=W.y+.2+Math.max(0,y);pos[i*3+2]=NX[k][1]+sd[i*2+1]*a;const f=.55+.45*(1-a/T);col[i*3]=c[0]*f;col[i*3+1]=c[1]*f;col[i*3+2]=c[2]*f}}
+    for(let j=0;j<NPP;j++){const i=k*NPP+j;age[i]+=d;if(age[i]>T)age[i]-=T*(1+Math.random()*.1);const a=age[i];const y=v*a-4.9*a*a;pos[i*3]=NX[k][0]+sd[i*2]*a;pos[i*3+1]=W.y+.2+Math.max(0,y);pos[i*3+2]=NX[k][1]+sd[i*2+1]*a;const f=(.3+.3*(1-a/T));col[i*3]=c[0]*f;col[i*3+1]=c[1]*f;col[i*3+2]=c[2]*f}}
    g.attributes.position.needsUpdate=true;g.attributes.color.needsUpdate=true};for(let w=0;w<20;w++)ftTick(.08,w*.08)}
  /* ---------- ㉒ 은하수 길: 큰길 바닥 위로 별빛 알갱이가 철당간 쪽으로 흘러감 ---------- */
  const SW2=o.starway;let swTick=()=>{};if(SW2){const N=1500,L=SW2.z1-SW2.z0;const pos=new Float32Array(N*3),col=new Float32Array(N*3),ph0=new Float32Array(N);const PAL=[[1.3,1,.55],[.6,.95,1.4],[1.4,.6,1],[.7,1.4,.9],[1.3,1.3,1.3]];
