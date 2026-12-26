@@ -106,13 +106,14 @@ export function festFX(G,o={}){
     else{br=.3+.7*Math.pow(Math.max(0,Math.sin(b[2]*.05+tt*2)),2);c=RP[Math.floor((b[2]-RD.z0)/40+tt*.5)%5]}/* 빛깔 물결 */
     BI.setColorAt(i,cc.setRGB(c[0]*br*1.4,c[1]*br*1.4,c[2]*br*1.4))}BI.instanceColor.needsUpdate=true}}
  /* ---------- ⑨ 망선루 조명 쇼: 앞마당 바닥 조명 여섯이 누각을 비춤, 빛깔이 차례로 바뀌고 박자에 두근 ---------- */
- const HL=o.hall;let hTick=()=>{};if(HL){const ug=new THREE.CylinderGeometry(2.6,.18,10,16,1,true);ug.translate(0,5,0);const U=[];
-  for(let i=0;i<6;i++){const m=new THREE.MeshBasicMaterial({color:0xffffff,alphaMap:at,transparent:true,opacity:.22,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false,fog:false});const b=new THREE.Mesh(ug,m);b.position.set(HL.x-HL.w/2+i*HL.w/5,.1,HL.z+HL.d/2+2.2);b.rotation.x=-.38;F.add(b);
+ const mkHall=(HL)=>{let hTick=()=>{};{const ug=new THREE.CylinderGeometry(2.6,.18,10,16,1,true);ug.translate(0,5,0);const U=[];
+  for(let i=0;i<6;i++){const m=new THREE.MeshBasicMaterial({color:0xffffff,alphaMap:at,transparent:true,opacity:.22,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false,fog:false});const b=new THREE.Mesh(ug,m);const sd=HL.side||1;b.position.set(HL.x-HL.w/2+i*HL.w/5,.1,HL.z+sd*(HL.d/2+2.2));b.rotation.x=-.38*sd;F.add(b);
    const f=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(),color:0xffffff,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));f.scale.setScalar(1.4);f.position.set(b.position.x,.35,b.position.z);F.add(f);U.push({b,m,f,i})}
   const HP=[[1,.75,.3],[1,.3,.3],[.3,1,.75],[.35,.55,1],[1,.45,.85],[1,1,1]];
   hTick=(d,tt)=>{const beat=Math.pow(Math.max(0,Math.sin(tt*Math.PI*2*1.1)),5),mode=Math.floor(tt/7)%3;for(const u of U){let c,op;
    if(mode===0){c=HP[(Math.floor(tt/1.8))%5];op=.18+.1*Math.sin(tt*2+u.i)}else if(mode===1){c=HP[(u.i+Math.floor(tt*2))%5];op=.12+.3*((u.i+Math.floor(tt*4))%6===0?1:.2)}else{c=HP[u.i%5];op=.12+.28*beat}
-   u.m.color.setRGB(c[0],c[1],c[2]);u.m.opacity=op;u.f.material.color.copy(u.m.color)}}}
+   u.m.color.setRGB(c[0],c[1],c[2]);u.m.opacity=op;u.f.material.color.copy(u.m.color)}}}return hTick};
+ const HTS=[o.hall,...(o.halls||[])].filter(Boolean).map(mkHall);const hTick=(d,tt)=>{for(const f of HTS)f(d,tt)};
  /* ---------- ⑩ 드론 쇼: 하늘의 빛 400개가 「청주 야행」·2027·망선루·철당간·하트로 차례로 바뀜 ---------- */
  const DR=o.drone;let dTick=()=>{};if(DR){const ND=750,W0=DR.w,H0=DR.h;
   const fromCanvas=(fn)=>{const c=document.createElement('canvas');c.width=200;c.height=100;const q=c.getContext('2d');q.fillStyle='#000';q.fillRect(0,0,200,100);q.fillStyle='#fff';q.strokeStyle='#fff';fn(q);const im=q.getImageData(0,0,200,100).data;const pts=[];for(let y=0;y<100;y+=2)for(let x=0;x<200;x+=2)if(im[(y*200+x)*4]>128)pts.push([x/200-.5,.5-y/100]);
