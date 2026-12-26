@@ -115,12 +115,62 @@ export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.G
   {const lanM=[glow(0x2a5ad8,1.6),glow(0xd83a2a,1.8)],pole=M(0x4a3a2a);const line=(x0,z0,x1,z1,step=7)=>{const L=Math.hypot(x1-x0,z1-z0),n=Math.max(1,Math.round(L/step));for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,z=z0+(z1-z0)*i/n;const pl=box(.1,3.2,.1,pole);pl.position.set(x,1.6,z);G.add(pl);if(i<n){const xm=x+(x1-x0)/n/2,zm=z+(z1-z0)/n/2;const c=new THREE.Group();c.position.set(xm,2.55,zm);const tp=new THREE.Mesh(new THREE.CylinderGeometry(.17,.19,.22,10),lanM[0]);tp.position.y=.12;const bt=new THREE.Mesh(new THREE.CylinderGeometry(.19,.16,.26,10),lanM[1]);bt.position.y=-.12;c.add(tp,bt);G.add(c);YH.lan.push(c);const cb=new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,Math.hypot(x1-x0,z1-z0)/n,3),pole);cb.position.set(xm,3.1,zm);cb.rotation.z=Math.PI/2;cb.rotation.y=-Math.atan2(z1-z0,x1-x0);G.add(cb)}}};
    line(-50.5,60,-50.5,0);line(-56.5,60,-56.5,0);line(-16,-11,44,-11);line(-16,-18,44,-18);line(48,58,48,-8);line(87,58,87,-8);line(141,-66,141,66,8);line(151,-66,151,24,8)}
  }
+ /* ================= 움직이는 그림(해리포터식): 옛 공간 곳곳의 족자·병풍·깃발 속 그림이 살아 움직임, 성벽 너머 지금 청주가 안개처럼 비침 =================
+    버튼으로 바꾸지 않고 한 화면에 과거와 지금이 함께 있음(허범 12/26). 그림은 먹선 수묵풍, 내용은 기록 있는 이야기만 */
+ const ANIM=[];
+ if(!mini){
+  const panel=(w,h,pw,ph2,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const q=c.getContext('2d');const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const m=new THREE.MeshStandardMaterial({map:t,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.45,roughness:.9,side:THREE.DoubleSide});const me=new THREE.Mesh(new THREE.PlaneGeometry(pw,ph2),m);me.userData.noBatch=true;const A={t,q,w,h,draw,acc:0,k:0};ANIM.push(A);draw(q,w,h,0);t.needsUpdate=true;return me};
+  const paper=(q,w,h)=>{q.fillStyle='#ece0c4';q.fillRect(0,0,w,h);q.fillStyle='rgba(120,90,50,.06)';for(let i=0;i<30;i++)q.fillRect((i*53)%w,(i*97)%h,40,3);
+   /* 수묵 먼 산 두 겹 */for(const[a,yb,amp]of[[.12,.42,40],[.22,.55,30]]){q.fillStyle=`rgba(40,36,30,${a})`;q.beginPath();q.moveTo(0,h);for(let x=0;x<=w;x+=6)q.lineTo(x,h*yb-amp*(.5+.5*Math.sin(x*.021+yb*9))-12*Math.sin(x*.07));q.lineTo(w,h);q.fill()}};
+  const ink=a=>`rgba(28,22,16,${a})`;
+  /* 걷는 사람(먹선): x,y 발 위치, s 크기, ph 걸음, load 짐 종류 */
+  const walker=(q,x,y,s,ph,load)=>{const sw=Math.sin(ph)*.35;q.strokeStyle=ink(.9);q.fillStyle=ink(.85);q.lineWidth=2.2*s;q.lineCap='round';
+   q.beginPath();q.moveTo(x,y-14*s);q.lineTo(x+sw*10*s,y);q.moveTo(x,y-14*s);q.lineTo(x-sw*10*s,y);q.stroke();
+   q.beginPath();q.moveTo(x,y-14*s);q.lineTo(x+1*s,y-30*s);q.stroke();q.beginPath();q.arc(x+1.5*s,y-35*s,4.2*s,0,7);q.fill();
+   q.beginPath();q.moveTo(x-4*s,y-38*s);q.lineTo(x+7*s,y-38*s);q.stroke();/* 갓/모자 챙 */
+   if(load==='beam'){q.fillStyle='#6a4a2a';q.fillRect(x-22*s,y-34*s,44*s,4*s)}else if(load==='stone'){q.fillStyle='#8a8478';q.fillRect(x-6*s,y-46*s,12*s,8*s);q.strokeStyle=ink(.6);q.lineWidth=1;q.strokeRect(x-6*s,y-46*s,12*s,8*s)}else if(load==='lamp'){q.fillStyle='#d84a30';q.beginPath();q.ellipse(x+9*s,y-26*s,4*s,5*s,0,0,7);q.fill();q.fillStyle='#3a6ad8';q.fillRect(x+5*s,y-32*s,8*s,3*s)}};
+  /* (가) 1923 망선루 옮기기: 시민들이 기둥·보를 메고 줄지어 감, 끝에 누각이 한 칸씩 섬 */
+  const drA=(q,w,h,T)=>{paper(q,w,h);q.fillStyle=ink(.8);q.font='bold 17px "Malgun Gothic",serif';q.fillText('1923 시민이',14,28);q.fillText('망선루를 옮기다',14,50);
+   const prog=(T*.08)%1;/* 누각 서는 정도 */const bx=w*.25,by=h*.5;q.strokeStyle=ink(.85);q.lineWidth=3;const cols=Math.min(6,Math.floor(prog*8));const sp=(w*.5)/5;for(let i=0;i<cols;i++){q.beginPath();q.moveTo(bx+i*sp,by);q.lineTo(bx+i*sp,by-60);q.stroke()}if(cols>=3){q.beginPath();q.moveTo(bx-6,by-32);q.lineTo(bx+(cols-1)*sp+6,by-32);q.stroke()}if(prog>.75){q.fillStyle=ink(.85);q.beginPath();q.moveTo(bx-30,by-60);q.quadraticCurveTo(bx+w*.25,by-82,bx+w*.5+30,by-60);q.lineTo(bx+w*.5+40,by-52);q.lineTo(bx-40,by-52);q.fill()}
+   for(let i=0;i<3;i++){const x=((T*22+i*w/3)%(w+60))-30;walker(q,x,h-40,2.3,T*5+i*2,'beam')}
+   q.strokeStyle=ink(.3);q.lineWidth=1;q.beginPath();q.moveTo(0,h-34);q.lineTo(w,h-34);q.stroke()};
+  /* (나) 2013 성돌 찾기: 집집에서 성돌을 들고 와 성벽이 한 단씩 쌓임 */
+  const drB=(q,w,h,T)=>{paper(q,w,h);q.fillStyle=ink(.8);q.font='bold 17px "Malgun Gothic",serif';q.fillText('2013 흩어진 성돌을',14,28);q.fillText('시민이 찾아오다',14,50);
+   const n=Math.floor((T*1.5)%36);for(let i=0;i<n;i++){const r0=Math.floor(i/6),c0=i%6;q.fillStyle=['#9a9488','#8a8478','#a8a294'][i%3];q.fillRect(w*.12+c0*(w*.13)+(r0%2)*w*.06,h*.62-r0*26,w*.12,22);q.strokeStyle=ink(.4);q.lineWidth=1;q.strokeRect(w*.12+c0*(w*.13)+(r0%2)*w*.06,h*.62-r0*26,w*.12,22)}
+   for(let i=0;i<3;i++){const x=((T*20+i*w/3)%(w+60))-30;walker(q,x,h-40,2.3,T*5+i*1.7,'stone')}
+   q.strokeStyle=ink(.3);q.lineWidth=1;q.beginPath();q.moveTo(0,h-34);q.lineTo(w,h-34);q.stroke()};
+  /* (다) 야행 밤: 초롱 든 사람들, 하늘로 오르는 소원 등불 */
+  const drC=(q,w,h,T)=>{const g=q.createLinearGradient(0,0,0,h);g.addColorStop(0,'#1a2240');g.addColorStop(1,'#3a3040');q.fillStyle=g;q.fillRect(0,0,w,h);
+   for(let i=0;i<14;i++){const y=h-((T*18+i*37)%(h+40));const x=(i*71)%w+Math.sin(T+i)*8;q.fillStyle=`rgba(255,190,90,${.5+.4*Math.sin(T*3+i)})`;q.beginPath();q.ellipse(x,y,5,7,0,0,7);q.fill()}
+   q.fillStyle='rgba(255,230,190,.9)';q.font='bold 18px "Malgun Gothic",serif';q.fillText('청주 야행 · 밤의 소원',14,26);
+   q.fillStyle='rgba(30,26,40,.9)';q.beginPath();q.moveTo(w*.1,h*.72);q.lineTo(w*.5,h*.62);q.lineTo(w*.9,h*.72);q.lineTo(w*.9,h*.74);q.lineTo(w*.1,h*.74);q.fill();for(let i=0;i<4;i++){const x=((T*18+i*w/4)%(w+60))-30;q.save();walker(q,x,h-30,2,T*5+i,'lamp');q.restore()}};
+  /* (라) 철당간: 남은 스무 단 위로 빛의 열 단이 차례로 올라감 */
+  const drD=(q,w,h,T)=>{q.fillStyle='#8a2a20';q.fillRect(0,0,w,h);q.strokeStyle='#e8b84a';q.lineWidth=6;q.strokeRect(6,6,w-12,h-12);
+   const n=20+Math.floor((T*1.2)%11);for(let i=0;i<n;i++){const y=h-30-i*((h-80)/30);q.fillStyle=i<20?'#3a2a20':`rgba(255,${200+i},120,${.9})`;q.fillRect(w/2-14,y-((h-80)/30)+2,28,(h-80)/30-2)}
+   q.fillStyle='#f6e6c0';q.font='bold 22px "Malgun Gothic",serif';q.textAlign='center';q.fillText(n+'단',w/2,40);q.textAlign='left'};
+  /* 족자(세로 두루마리): 비단 테두리 + 위아래 축, 나무 걸이대에 매닮. 그림이 테두리 안에서 움직임 */
+  const framed=draw=>(q,w,h,T)=>{q.fillStyle='#2f5a5a';q.fillRect(0,0,w,h);q.fillStyle='rgba(220,200,140,.35)';for(let y=6;y<h;y+=14)for(let x=(y/14%2)*7;x<w;x+=14)q.fillRect(x,y,3,3);const bx=20,by=46,iw=w-40,ih=h-92;q.save();q.translate(bx,by);q.beginPath();q.rect(0,0,iw,ih);q.clip();draw(q,iw,ih,T);q.restore();q.strokeStyle='#c8a860';q.lineWidth=2;q.strokeRect(bx-2,by-2,iw+4,ih+4)};
+  const stand=(x,z,ry,pw,ph2,draw,cw=300,chh=520)=>{const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;const wd=M(0x4a3424,{roughness:.8});const H2=ph2+1.2;
+   for(const sx of[-1,1]){const p=box(.1,H2,.1,wd);p.position.set(sx*(pw/2+.25),H2/2,-.12);g.add(p);const ft=box(.5,.08,.5,wd);ft.position.set(sx*(pw/2+.25),.04,-.12);g.add(ft)}const tb=box(pw+.7,.1,.1,wd);tb.position.set(0,H2-.05,-.12);g.add(tb);
+   const pn=panel(cw,chh,pw,ph2,framed(draw));pn.position.set(0,H2-.25-ph2/2,0);g.add(pn);const R=M(0x2a1a10);for(const yy of[H2-.22,H2-.28-ph2]){const rod=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,pw+.18,8),R);rod.rotation.z=Math.PI/2;rod.position.set(0,yy,.02);g.add(rod)}
+   G.add(g);solids.push({cx:x,cz:z,r:pw/2,y0:0,y1:3});return g};
+  stand(8,-38,.6,1.5,2.6,drA);stand(10.6,-36.5,.6,1.5,2.6,drC);/* 망선루 잔디마당 들머리: 옛 이야기와 지금 야행이 나란히 */
+  stand(-97,1,Math.PI/2,1.5,2.6,drB);stand(-97,7,Math.PI/2,1.5,2.6,drA);/* 성돌 서벽 앞 */
+  stand(-38.8,-24,0,1.5,2.6,drC);stand(-35.2,-24,0,1.5,2.6,drB);/* 부스 광장 가운데 */
+  {const bn=panel(128,512,1.1,5.6,drD);bn.position.set(DX+.75,13.4-2.8,DZ);bn.rotation.y=Math.PI/2;G.add(bn);const bar=box(1.8,.08,.08,M(0x3b2a1c,{metalness:.4}));bar.position.set(DX+.6,13.5,DZ);G.add(bar)}/* 철당간 깃발 */
+  spots.push({x:8+1.2,y:0,z:-38+2,r:2,t:'움직이는 족자',g:'자료',gs:'1923 시민 이건, 2013 성돌 찾기는 기록. 그림은 수묵풍 상상',h:'족자 속 사람들이 움직여요. 1923년 망선루를 옮겨 지킨 시민, 2013년 성돌을 찾아온 시민, 지금 야행을 걷는 사람들이 한 공원에 함께 있어요.'});
+  /* 성벽·숲 너머 지금 청주(안개처럼 비침): 건물 윤곽과 창 불빛, 숨 쉬듯 옅어졌다 짙어짐 */
+  const CITY=tex(1024,256,(q,w,h)=>{q.clearRect(0,0,w,h);let x=0;while(x<w){const bw=30+Math.random()*70,bh=60+Math.random()*170;q.fillStyle='rgba(150,170,200,.95)';q.fillRect(x,h-bh,bw-4,bh);q.fillStyle='rgba(255,236,180,.95)';for(let yy=h-bh+8;yy<h-6;yy+=12)for(let xx=x+5;xx<x+bw-10;xx+=9)if(Math.random()<.45)q.fillRect(xx,yy,4,6);x+=bw}});
+  const cm=new THREE.MeshBasicMaterial({map:CITY,transparent:true,opacity:.3,depthWrite:false,fog:true});const CM=[];
+  for(const[x,z,ry,w2]of[[-125,0,Math.PI/2,180],[20,-85,0,280],[178,0,-Math.PI/2,200],[20,90,Math.PI,280]]){const pl=new THREE.Mesh(new THREE.PlaneGeometry(w2,38),cm);pl.position.set(x,17,z);pl.rotation.y=ry;pl.renderOrder=-1;pl.userData.noBatch=true;G.add(pl)}
+  ANIM.city=cm}
  /* ---------- 나무: 공원 둘레 숲(항공사진 「나무 많음」 자리), 길과 마당은 비움 ---------- */
  if(!mini){const free=(x,z)=>!(x>-58&&x<-16&&z>-46&&z<-1)&&!(Math.abs(x+53.5)<5&&z>-2)&&!(z>-19&&z<-10&&x>-18&&x<46)&&!(x>44&&x<91&&z>-11&&z<59)&&!(x>3&&x<40&&z>-63&&z<-33)&&!(x>49&&x<77&&z>-47&&z<-21)&&!(Math.abs(x-PX0-3)<4&&z>-15&&z<23);
   const TL=[];for(let i=0;i<600&&TL.length<150;i++){const x=PX0+4+r()*(PX1-PX0-8),z=PZ0+4+r()*(PZ1-PZ0-8);if(!free(x,z))continue;if(TL.some(t=>Math.hypot(t[0]-x,t[2]-z)<6.5))continue;TL.push([x,0,z,1.1+r()*.6,2.6+r()*.8,[0x5e7a34,0x6e8a3a,0x55703a][i%3]])}
   plantBroad(G,TL,{solids})}
 
- let tt=0;const tick=(P,dt)=>{const d=dt||.016;tt+=d;if(tt<10)DARK();/* LED 화면 천천히 흐름, 초롱 살랑 */for(let i=0;i<YH.led.length;i++){YH.led[i].offset.x=Math.sin(tt*.15+i)*.02}for(let i=0;i<YH.lan.length;i++)YH.lan[i].rotation.z=Math.sin(tt*1.3+i*.7)*.06};/* 늦게 붙는 지붕 부품도 어둡게 */
+ let tt=0;const tick=(P,dt)=>{const d=dt||.016;tt+=d;if(tt<10)DARK();/* LED 화면 천천히 흐름, 초롱 살랑 */for(let i=0;i<YH.led.length;i++){YH.led[i].offset.x=Math.sin(tt*.15+i)*.02}for(let i=0;i<YH.lan.length;i++)YH.lan[i].rotation.z=Math.sin(tt*1.3+i*.7)*.06;
+  /* 움직이는 그림: 1초에 열 번 다시 그림 */for(const A of ANIM){A.acc+=d;if(A.acc>.1){A.acc=0;A.draw(A.q,A.w,A.h,tt);A.t.needsUpdate=true}}if(ANIM.city)ANIM.city.opacity=.26+.1*Math.sin(tt*.35)};/* 늦게 붙는 지붕 부품도 어둡게 */
  const meta={quest:{t:'청주 야행 둘러보기',d:'망선루에서 철당간까지.',steps:[['망선루','망선루'],['압각수','압각수'],['병마절도사 영문','영문'],['철당간','철당간']]},
   title:'청주 야행',hint:'망선루, 압각수, 영문, 철당간을 둘러봐요.',
   ibl:true,env:{plaza:null,beds:false,trees:false,treeAvoid:()=>true,sign:{x:-50,z:60,lines:['청주 야행','중앙공원과 철당간']}},
