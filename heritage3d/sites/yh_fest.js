@@ -9,7 +9,7 @@ export function festFX(G,o={}){
  const NB=8,NP=260,N=NB*NP;const pos=new Float32Array(N*3),col=new Float32Array(N*3),vel=new Float32Array(N*3),life=new Float32Array(N),l0=new Float32Array(N),base=new Float32Array(N*3);pos.fill(-9999);
  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));pg.setAttribute('color',new THREE.BufferAttribute(col,3));pg.boundingSphere=new THREE.Sphere(new THREE.Vector3(60,60,0),400);
  const pm=new THREE.PointsMaterial({size:o.touch?5:4.2,map:glowTex(),vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false,sizeAttenuation:true,toneMapped:false});
- const pts=new THREE.Points(pg,pm);pts.frustumCulled=false;F.add(pts);
+ const pts=new THREE.Points(pg,pm);pts.frustumCulled=false;F.add(pts);/* 꼬리: 조금 전 자리 두 벌을 흐리게 그려 불꽃 알갱이가 빛 줄을 끌게 */const TR=[1,2].map(k=>{const p2=new Float32Array(N*3).fill(-9999),c2=new Float32Array(N*3);const g2=new THREE.BufferGeometry();g2.setAttribute('position',new THREE.BufferAttribute(p2,3));g2.setAttribute('color',new THREE.BufferAttribute(c2,3));const m2=pm.clone();m2.size=pm.size*(1-.22*k);const o2=new THREE.Points(g2,m2);o2.frustumCulled=false;F.add(o2);return{p2,c2,g2,k}});let trT=0;
  /* 하늘을 잠깐 밝히는 빛(불 없이 큰 점 하나) */const fl=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(),color:0xffd8a0,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,fog:false,toneMapped:false}));fl.scale.setScalar(160);F.add(fl);let flA=0;
  /* 색: 금·주홍·옥빛·흰빛·연분홍(단청과 청사초롱 빛깔에 맞춤) */const PAL=[[1,.78,.35],[1,.35,.2],[.35,1,.75],[1,.95,.85],[1,.55,.7],[.45,.65,1]];
  const B=[];for(let b=0;b<NB;b++)B.push({st:0,t:0});/* st 0 쉼, 1 올라감, 2 터짐 */
@@ -24,6 +24,7 @@ export function festFX(G,o={}){
   for(let b=0;b<NB;b++){const bb=B[b],i0=b*NP;if(bb.st===1){bb.t+=d;bb.y+=bb.vy*d;bb.vy=Math.max(8,bb.vy-12*d);pos[i0*3+1]=bb.y;pos[i0*3]=bb.x+Math.sin(bb.t*9)*.15;if(bb.y>=bb.top)burst(bb)}
    else if(bb.st===2){bb.t+=d;let alive=0;const g=bb.kind===2?5:7,drag=Math.pow(bb.kind===2?.35:.25,d);for(let k=0;k<NP;k++){const i=i0+k;if(life[i]<=0){col[i*3]=col[i*3+1]=col[i*3+2]=0;continue}alive++;life[i]-=d;vel[i*3]*=drag;vel[i*3+1]=vel[i*3+1]*drag-g*d;vel[i*3+2]*=drag;pos[i*3]+=vel[i*3]*d;pos[i*3+1]+=vel[i*3+1]*d;pos[i*3+2]+=vel[i*3+2]*d;
      const u=life[i]/l0[i],tw=u<.35?(Math.sin((bb.t+k)*40)>0?1:.3):1;/* 끝 무렵 반짝반짝 */const br=Math.min(1,u*1.6)*tw*(bb.t<.12?2:1);col[i*3]=base[i*3]*br;col[i*3+1]=base[i*3+1]*br;col[i*3+2]=base[i*3+2]*br}if(!alive){bb.st=0;for(let k=0;k<NP;k++)pos[(i0+k)*3+1]=-9999}}}
+  trT+=d;if(trT>.045){trT=0;/* 꼬리 한 칸씩 밀기: 2번째←1번째←지금 */const[A,Bt]=TR;Bt.p2.set(A.p2);for(let i=0;i<N*3;i++)Bt.c2[i]=A.c2[i]*.6;A.p2.set(pos);for(let i=0;i<N*3;i++)A.c2[i]=col[i]*.55;for(const T of TR){T.g2.attributes.position.needsUpdate=true;T.g2.attributes.color.needsUpdate=true}}
   flA=Math.max(0,flA-d*2.4);fl.material.opacity=flA*.5;pg.attributes.position.needsUpdate=true;pg.attributes.color.needsUpdate=true};
  /* ---------- ② 풍등: 공원 곳곳에서 떠올라 하늘로 ---------- */
  const NL=o.nLan||70;const lg=new THREE.CylinderGeometry(.42,.3,.95,8,1,true);lg.translate(0,.48,0);
