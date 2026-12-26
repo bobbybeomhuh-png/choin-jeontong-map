@@ -148,6 +148,12 @@ export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.G
   {const lanM=[glow(0x2a5ad8,1.6),glow(0xd83a2a,1.8)],pole=M(0x4a3a2a);const line=(x0,z0,x1,z1,step=7)=>{const L=Math.hypot(x1-x0,z1-z0),n=Math.max(1,Math.round(L/step));for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,z=z0+(z1-z0)*i/n;const pl=box(.1,3.2,.1,pole);pl.position.set(x,1.6,z);G.add(pl);if(i<n){const xm=x+(x1-x0)/n/2,zm=z+(z1-z0)/n/2;const c=new THREE.Group();c.position.set(xm,2.55,zm);const tp=new THREE.Mesh(new THREE.CylinderGeometry(.17,.19,.22,10),lanM[0]);tp.position.y=.12;const bt=new THREE.Mesh(new THREE.CylinderGeometry(.19,.16,.26,10),lanM[1]);bt.position.y=-.12;c.add(tp,bt);G.add(c);YH.lan.push(c);const cb=new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,Math.hypot(x1-x0,z1-z0)/n,3),pole);cb.position.set(xm,3.1,zm);cb.rotation.z=Math.PI/2;cb.rotation.y=-Math.atan2(z1-z0,x1-x0);G.add(cb)}}};
    line(-50.5,60,-50.5,0);line(-56.5,60,-56.5,0);line(-16,-11,44,-11);line(-16,-18,44,-18);line(48,58,48,-8);line(87,58,87,-8);line(141,-66,141,66,8);line(151,-66,151,24,8)}
  }
+ /* ================= 12/26 성안 큰길 가게 밤 불빛: 가게 안 벽에 따뜻한 등잔빛, 처마 밑 종이등(밤에만 켜짐) ================= */
+ const SHOPL=[];
+ if(!mini){const GT=tex(256,128,(q,w,h)=>{q.clearRect(0,0,w,h);for(const cx of[64,192]){const g=q.createRadialGradient(cx,h*.55,4,cx,h*.55,70);g.addColorStop(0,'rgba(255,190,110,.95)');g.addColorStop(.45,'rgba(255,150,70,.45)');g.addColorStop(1,'rgba(255,120,40,0)');q.fillStyle=g;q.fillRect(0,0,w,h)}});const wm=new THREE.MeshBasicMaterial({map:GT,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});wm.emissiveIntensity=0;SHOPL.push(wm);
+  const lm=new THREE.MeshStandardMaterial({color:0x6a5040,emissive:0xffc070,emissiveIntensity:0,roughness:.8});SHOPL.push(lm);
+  for(const[xw,face,xl]of[[136.46,1,140.3],[155.64,-1,151.7]]){for(let z=-64;z<=64;z+=8){if(face<0&&z>=24&&z<=56)continue;const gw=new THREE.Mesh(new THREE.PlaneGeometry(7.4,2.4),wm);gw.position.set(xw,1.5,z);gw.rotation.y=face>0?Math.PI/2:-Math.PI/2;gw.userData.noBatch=true;G.add(gw);
+    for(const dz of[-2,2]){const l=new THREE.Mesh(new THREE.CylinderGeometry(.13,.15,.32,8),lm);l.position.set(xl,2.35,z+dz);l.userData.noBatch=true;G.add(l);const st=new THREE.Mesh(new THREE.CylinderGeometry(.005,.005,.3,3),M(0x222222));st.position.set(xl,2.66,z+dz);G.add(st)}}}}
  /* ================= 압각수 소원 줄·영문 앞 달 포토존 (지금의 야행) =================
     2026 야행 반응 좋았던 「은행잎에 소원 쓰기」를 압각수 동쪽 줄에, 영문 비켜선 자리에 둥근 달 문 포토존(유산을 가리지 않게) */
  const WISH=[];
@@ -289,7 +295,7 @@ export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.G
   plantBroad(G,TL,{solids})}
 
  let tt=0;const tick=(P,dt)=>{const d=dt||.016;tt+=d;if(tt<10)DARK();/* LED 화면 천천히 흐름, 초롱 살랑 */for(let i=0;i<YH.lan.length;i++)YH.lan[i].rotation.z=Math.sin(tt*1.3+i*.7)*.06;
-  /* 움직이는 그림: 1초에 열 번 다시 그림 */for(const A of ANIM){A.acc+=d;if(A.acc>.1){A.acc=0;A.draw(A.q,A.w,A.h,tt);A.t.needsUpdate=true}}if(ANIM.city){const nt=window.__WX&&window.__WX.night;ANIM.city.opacity=nt?.06+.035*Math.sin(tt*.35):.12+.05*Math.sin(tt*.35)}for(const P of PEO)walkP(P,d);for(let k=0;k<WISH.length;k+=1)WISH[k].rotation.z=Math.sin(tt*1.6+k)*.18;if(window.__WX&&window.__WX.night)nightOn()};/* 늦게 붙는 지붕 부품도 어둡게 */
+  /* 움직이는 그림: 1초에 열 번 다시 그림 */for(const A of ANIM){A.acc+=d;if(A.acc>.1){A.acc=0;A.draw(A.q,A.w,A.h,tt);A.t.needsUpdate=true}}if(ANIM.city){const nt=window.__WX&&window.__WX.night;ANIM.city.opacity=nt?.03+.02*Math.sin(tt*.35):.12+.05*Math.sin(tt*.35)}for(const P of PEO)walkP(P,d);for(let k=0;k<WISH.length;k+=1)WISH[k].rotation.z=Math.sin(tt*1.6+k)*.18;if(window.__WX&&window.__WX.night){nightOn();if(SHOPL.length&&SHOPL[0].emissiveIntensity===0){SHOPL[0].emissiveIntensity=1;SHOPL[0].opacity=.75;SHOPL[1].emissiveIntensity=1.5}}};/* 늦게 붙는 지붕 부품도 어둡게 */
  const meta={quest:{t:'청주 야행 둘러보기',d:'망선루에서 철당간까지.',steps:[['망선루','망선루'],['압각수','압각수'],['병마절도사 영문','영문'],['철당간','철당간']]},
   title:'청주 야행',hint:'망선루, 압각수, 영문, 철당간을 둘러봐요.',
   nightLights:true,ibl:true,env:{plaza:null,beds:false,trees:false,treeAvoid:()=>true,sign:{x:-50,z:60,lines:['청주 야행','중앙공원과 철당간']}},
