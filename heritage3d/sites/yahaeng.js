@@ -10,6 +10,8 @@ import {getModel} from './hanokkit.js';
 import {plantBroad} from './treekit.js';
 import {buildApgaksu} from './apgaksu.js';
 import {buildMarket} from './market.js';
+import {stonePagoda} from './stonekit.js';
+import {curvedRoof} from './hallkit.js';
 export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.Group();const solids=[],cam=[],spots=[];const r=mulb(2027);const TOUCH=matchMedia('(pointer:coarse)').matches;
  const tl=new THREE.TextureLoader();
  const ph=(f,rx,ry)=>{const t=tl.load(new URL('../textures/photo/'+f,import.meta.url).href);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;t.repeat.set(rx,ry);return t};
@@ -185,12 +187,32 @@ export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.G
   stand(-97,1,Math.PI/2,1.5,2.6,drB);stand(-97,7,Math.PI/2,1.5,2.6,drA);/* 성돌 서벽 앞 */
   stand(-38.8,-24,0,1.5,2.6,drC);stand(-35.2,-24,0,1.5,2.6,drB);/* 부스 광장 가운데 */
   {const bn=panel(128,512,1.1,5.6,drD);bn.position.set(DX+.75,13.4-2.8,DZ);bn.rotation.y=Math.PI/2;G.add(bn);const bar=box(1.8,.08,.08,M(0x3b2a1c,{metalness:.4}));bar.position.set(DX+.6,13.5,DZ);G.add(bar)}/* 철당간 깃발 */
+  const drE=(q,w,h,T)=>{paper(q,w,h);q.fillStyle=ink(.8);q.font='bold 17px "Malgun Gothic",serif';q.fillText('962 김예종이',14,28);q.fillText('쇠통 서른 단을 붓다',14,50);
+   const n=Math.floor((T*1.4)%31);const cx=w*.66;for(let i=0;i<Math.min(n,30);i++){q.fillStyle=i<20?'#3a2e26':'#a07040';q.fillRect(cx-9,h-40-i*((h-120)/30),18,(h-120)/30-1.5)}
+   q.fillStyle='#4a3a30';q.beginPath();q.moveTo(w*.12,h-40);q.lineTo(w*.2,h-110);q.lineTo(w*.32,h-110);q.lineTo(w*.4,h-40);q.fill();q.fillStyle=`rgba(255,${120+60*Math.sin(T*6)|0},40,.9)`;q.beginPath();q.arc(w*.26,h-112,8+3*Math.sin(T*5),0,7);q.fill();
+   walker(q,w*.45+Math.sin(T)*6,h-40,2,T*4,null)};
+  stand(DX-4.5,DZ+6.5,-Math.PI/2,1.5,2.6,drE);
   spots.push({x:8+1.2,y:0,z:-38+2,r:2,t:'움직이는 족자',g:'자료',gs:'1923 시민 이건, 2013 성돌 찾기는 기록. 그림은 수묵풍 상상',h:'족자 속 사람들이 움직여요. 1923년 망선루를 옮겨 지킨 시민, 2013년 성돌을 찾아온 시민, 지금 야행을 걷는 사람들이 한 공원에 함께 있어요.'});
   /* 성벽·숲 너머 지금 청주(안개처럼 비침): 건물 윤곽과 창 불빛, 숨 쉬듯 옅어졌다 짙어짐 */
   const CITY=tex(1024,256,(q,w,h)=>{q.clearRect(0,0,w,h);let x=0;while(x<w){const bw=30+Math.random()*70,bh=60+Math.random()*170;q.fillStyle='rgba(150,170,200,.95)';q.fillRect(x,h-bh,bw-4,bh);q.fillStyle='rgba(255,236,180,.95)';for(let yy=h-bh+8;yy<h-6;yy+=12)for(let xx=x+5;xx<x+bw-10;xx+=9)if(Math.random()<.45)q.fillRect(xx,yy,4,6);x+=bw}});
   const cm=new THREE.MeshBasicMaterial({map:CITY,transparent:true,opacity:.3,depthWrite:false,fog:true});const CM=[];
-  for(const[x,z,ry,w2]of[[-135,0,Math.PI/2,200],[20,-95,0,300],[195,0,-Math.PI/2,220],[20,100,Math.PI,300]]){const pl=new THREE.Mesh(new THREE.PlaneGeometry(w2,38),cm);pl.position.set(x,17,z);pl.rotation.y=ry;pl.renderOrder=-1;pl.userData.noBatch=true;G.add(pl)}
+  for(const[x,z,ry,w2]of[[-135,0,Math.PI/2,200],[20,-95,0,300],[235,0,-Math.PI/2,220],[20,100,Math.PI,300]]){const pl=new THREE.Mesh(new THREE.PlaneGeometry(w2,38),cm);pl.position.set(x,17,z);pl.rotation.y=ry;pl.renderOrder=-1;pl.userData.noBatch=true;G.add(pl)}
   ANIM.city=cm}
+ /* ================= 고려 용두사(962, 상상 복원): 철당간이 원래 서 있던 절. 허범 12/26 「과거 기준으로 만들어 놓을 것」(현대 전환은 나중에) =================
+    허범 12/26 「이 안으로 지어」. 배치는 고려 절의 흔한 짜임(당간→중문→석탑→금당, 회랑)을 따른 추정. 용두사는 거란·몽골 침입 무렵 없어진 것으로 봄. 철당간만 실측 */
+ const GH={mats:[],k:-1};
+ if(!mini){const T=new THREE.Group();G.add(T);const gmap=new Map();
+  const ghost=root=>root.traverse(o=>{if(!o.isMesh)return;o.userData.noBatch=true;o.castShadow=false;o.receiveShadow=false;const f=m=>{if(gmap.has(m))return gmap.get(m);const n=m.clone();n.transparent=true;n.opacity=.1;n.depthWrite=false;if(n.emissive){n.emissive.set(0xb8c8ff);n.emissiveIntensity=.18}gmap.set(m,n);GH.mats.push(n);return n};o.material=Array.isArray(o.material)?o.material.map(f):f(o.material);o.renderOrder=2});
+  const AX=DX+6;/* 절 축: 철당간 동쪽으로 */
+  const jm=buildHall({x:AX+6,z:DZ,ry:-Math.PI/2,W:9,D:5,nx:3,nz:2,FY:.6,PH:3.2,roof:'hip',name:null,pillar:0x8e3a2a,bracket:'jusim',front:'open',back:'open',left:'wall',right:'wall',stairs:'front',solids,light:false,mini}).group;T.add(jm);/* 중문 */
+  /* 절 마당: 회랑 안은 흙 마당, 당간→중문→탑→금당 돌길 */{const yd=new THREE.Mesh(new THREE.PlaneGeometry(27.5,24),DIRT);yd.rotation.x=-Math.PI/2;yd.position.set(AX+24.25,.03,DZ);yd.receiveShadow=true;T.add(yd);const sp=new THREE.Mesh(new THREE.PlaneGeometry(26,2.2),M(0xb8b0a0,{map:ph('gidan.jpg',8,1)}));sp.rotation.x=-Math.PI/2;sp.position.set(AX+13,.05,DZ);T.add(sp)}
+  const tp=stonePagoda(7.5,5);tp.position.set(AX+18,0,DZ);T.add(tp);/* 고려 오층석탑 */
+  const gd=buildHall({x:AX+31,z:DZ,ry:-Math.PI/2,W:15,D:10,nx:5,nz:3,FY:1.1,PH:4.6,roof:'hip',name:'龍頭寺',pillar:0x8e3a2a,bracket:'dapo',front:'door',back:'wall',left:'window',right:'window',stairs:'front',solids,light:false,mini}).group;T.add(gd);/* 금당 */
+  /* 회랑: 중문 양옆에서 금당까지 ㅁ자 */const RM=M(0x8e3a2a),RW=M(0xe8dcc0);const gal=(x0,z0,x1,z1)=>{const L=Math.hypot(x1-x0,z1-z0),n=Math.max(2,Math.round(L/3.2));const ang=Math.atan2(z1-z0,x1-x0);for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,z=z0+(z1-z0)*i/n;const c=new THREE.Mesh(new THREE.CylinderGeometry(.16,.18,2.8,8),RM);c.position.set(x,1.4+.3,z);T.add(c)}const bs=box(L,.3,3.2,M(0xb0a898));bs.position.set((x0+x1)/2,.15,(z0+z1)/2);bs.rotation.y=-ang;T.add(bs);const rr=curvedRoof(T,(x0+x1)/2,3.1,(z0+z1)/2,L+1.2,4.2,1.1,{ry:-ang});};
+  gal(AX+10.5,DZ-12,AX+10.5,DZ-4.5);gal(AX+10.5,DZ+4.5,AX+10.5,DZ+12);gal(AX+10.5,DZ-12,AX+38,DZ-12);gal(AX+10.5,DZ+12,AX+38,DZ+12);
+  /* 철당간 남은 스무 단 위로 사라진 열 단 + 용머리 */const IM=M(0x5a4a3e,{metalness:.5,roughness:.5});for(let i=0;i<10;i++){const c=new THREE.Mesh(new THREE.CylinderGeometry(.21,.22,.62,14),IM);c.position.set(DX,13.8+i*.64,DZ);T.add(c);const bd=new THREE.Mesh(new THREE.TorusGeometry(.225,.03,4,14),IM);bd.rotation.x=Math.PI/2;bd.position.set(DX,13.5+i*.64,DZ);T.add(bd)}
+  {const hd=new THREE.Group();hd.position.set(DX,20.4,DZ);const gm2=M(0xc8a040,{metalness:.7,roughness:.35});const nk=new THREE.Mesh(new THREE.CylinderGeometry(.12,.2,.8,10),gm2);nk.rotation.z=-.5;nk.position.set(.18,.3,0);hd.add(nk);const hh=new THREE.Mesh(new THREE.SphereGeometry(.26,12,10),gm2);hh.scale.set(1.5,.9,.9);hh.position.set(.55,.62,0);hd.add(hh);const ho=new THREE.Mesh(new THREE.ConeGeometry(.06,.3,6),gm2);ho.position.set(.5,.95,0);ho.rotation.z=-.4;hd.add(ho);const ar=box(1.6,.05,.05,gm2);ar.position.set(.6,.2,0);hd.add(ar);T.add(hd)}
+  spots.push({x:AX+3,y:0,z:DZ+6,r:3,t:'용두사',g:'추정',gs:'962년 철당간을 세운 절 용두사가 있었다는 것은 명문 기록. 절 배치·건물 모양은 고려 절을 본떠 상상한 것(추정)',h:'철당간은 원래 용두사라는 절 앞에 선 깃대였어요. 962년 용두사 모습을 상상해 다시 세웠어요. 지금은 절이 사라지고 철당간만 천 년을 남았어요.'})}
  /* ================= 사람: 옛 차림(흰 도포·갓, 치마저고리)과 지금 관람객(점퍼·청바지, 손에 휴대폰·초롱)이 같은 길을 걸음 ================= */
  const PEO=[];
  if(!mini){const lam=new THREE.MeshStandardMaterial({color:0x111111,emissive:0xffd28a,emissiveIntensity:1.6});const ph1=new THREE.MeshStandardMaterial({color:0x111111,emissive:0xbfe0ff,emissiveIntensity:1.8});
@@ -238,6 +260,6 @@ export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.G
  const meta={quest:{t:'청주 야행 둘러보기',d:'망선루에서 철당간까지.',steps:[['망선루','망선루'],['압각수','압각수'],['병마절도사 영문','영문'],['철당간','철당간']]},
   title:'청주 야행',hint:'망선루, 압각수, 영문, 철당간을 둘러봐요.',
   nightLights:true,ibl:true,env:{plaza:null,beds:false,trees:false,treeAvoid:()=>true,sign:{x:-50,z:60,lines:['청주 야행','중앙공원과 철당간']}},
-  npc:[['science',[[14,-30],[30,-30],[30,-24],[14,-24]]],['painter',[[-46,-12],[-28,-12],[-28,-4],[-46,-4]]],['carpenter',[[140,10],[140,-10]]]],bounds:[-120,170,-75,80],level:()=>'청주 야행',camCap:()=>Infinity,fillAvoid:()=>true,tick,
+  npc:[['science',[[14,-30],[30,-30],[30,-24],[14,-24]]],['painter',[[-46,-12],[-28,-12],[-28,-4],[-46,-4]]],['carpenter',[[140,10],[140,-10]]]],bounds:[-120,205,-75,80],level:()=>'청주 야행',camCap:()=>Infinity,fillAvoid:()=>true,tick,
   mini:{S:1,ox:-25,oz:0,draw(g,X,Z,S){g.fillStyle='#7a944a';g.fillRect(0,0,300,300);g.fillStyle='#b8a888';g.fillRect(X(-120),Z(62),290*S,10*S);g.fillRect(X(140),Z(-75),12*S,150*S);g.fillStyle='#c0a890';g.fillRect(X(-57),Z(-45),40*S,43*S);g.fillStyle='#5a3a26';g.fillRect(X(MX-7),Z(MZ-4),14*S,8*S);g.fillRect(X(YX-5),Z(YZ-3),10*S,6*S);g.fillStyle='#d8b830';g.beginPath();g.arc(X(67),Z(10),6,0,7);g.fill();g.fillStyle='#333';g.fillRect(X(DX-2),Z(DZ-2),4,4)}}};
  return Object.assign({group:G,solids,cam,spots,spawn:{x:21.5,z:-24,yaw:Math.PI},size:{}},meta)}
