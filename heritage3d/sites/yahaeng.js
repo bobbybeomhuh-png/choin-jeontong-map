@@ -278,7 +278,10 @@ export function buildYahaeng(opts={}){const mini=!!opts.mini;const BOL={m:null};
  let NS=null;{const OX=146,OZ=109;const NSG=new THREE.Group();NSG.position.set(OX,0,OZ);G.add(NSG);const nS=[],nSp=[];NS=buildNamseok(NSG,nS,nSp,{TOUCH,mini,ox:OX,oz:OZ,gate:false});
   for(const o of nS){if(o.x0!=null){o.x0+=OX;o.x1+=OX;o.z0+=OZ;o.z1+=OZ}if(o.cx!=null){o.cx+=OX;o.cz+=OZ}solids.push(o)}for(const sp of nSp){sp.x+=OX;sp.z+=OZ;spots.push(sp)}
   flat(420,180,20,250,M(0x6e8048,{map:ph('grass.jpg',60,18)}),0);
-  if(!mini)buildMarket(G,solids,[],[{x:138.5,z0:240,z1:264,face:1,k:3},{x:153.5,z0:240,z1:264,face:-1,k:3}],{seed:1530,mini});
+  if(!mini)buildMarket(G,solids,[],[{x:138.5,z0:232,z1:292,face:1,k:3},{x:153.5,z0:232,z1:292,face:-1,k:7}]/* 12/27 장터 길이 24m → 60m */,{seed:1530,mini});
+  /* 12/27 장터 길 위 청사초롱 줄(밤 장터, 흔들림 없이 합쳐 그림) */if(!mini){flat(8.6,66,146,262,M(0x8a7458,{map:ph('yard.jpg',2,14)}),.025);/* 장터 길 흙바닥 끝까지 */const g2=(c,k)=>new THREE.MeshStandardMaterial({color:0x111111,emissive:c,emissiveIntensity:k,roughness:.6});const LB=g2(0x2a5ad8,1.6),LR=g2(0xd83a2a,1.8),PM=M(0x4a3a2a),lg=new THREE.CylinderGeometry(.16,.16,.24,10);
+   for(const x of[141.6,150.4]){for(const z of[230,294]){const p0=box(.1,3.6,.1,PM);p0.position.set(x,1.8,z);G.add(p0)}const cb=new THREE.Mesh(new THREE.CylinderGeometry(.01,.01,64,3),PM);cb.rotation.x=Math.PI/2;cb.position.set(x,3.45,262);G.add(cb);
+    for(let z=233;z<=291;z+=3.4){const sag=.25*Math.sin(((z-230)%13.6)/13.6*Math.PI);const t1=new THREE.Mesh(lg,LB);t1.position.set(x,3.15-sag+.12,z);const t2=new THREE.Mesh(lg,LR);t2.position.set(x,3.15-sag-.12,z);G.add(t1,t2)}}}
   spots.push({x:146,y:0,z:246,r:3,t:'남문 밖 장터',g:'추정',gs:'청주 장이 남문 밖에서 서서 남석교가 중요한 길목이었다는 것은 역사지리 연구(장터 자리는 남문 밖·서문 밖 기록이 엇갈림). 장옥 모양·줄은 추정',h:'조선 때 청주 장은 성 안이 아니라 남문 밖에서 섰어요. 장 보러 온 사람들이 남석교를 건너 드나들었어요.'})}
  /* ================= 12/26 2013 시민 복원 성벽(서벽 35m)을 진짜 돌 사진 결로 구분 + 성돌 찾기 놀이(핵심 유산 「성돌」, 1911 헐림 → 2013 시민이 되찾음) ================= */
  if(!mini){const RX=PX0+2.25,RZ0=-13.5,RZ1=21.5,RL=RZ1-RZ0,RC=(RZ0+RZ1)/2;
