@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>청주 야행 현장 AR · 철당간 서른 단</title>
+<!-- 2026-12-27 「라」 현장 AR 시제품. 앱 설치 없이 폰 브라우저 카메라 위에 옛 모습을 겹침. 새 라이브러리 없음(엔진과 같은 three.js).
+     쓰는 법: 철당간 앞 표지판 QR → 이 주소 → 카메라 켜기 → 진짜 당간 꼭대기를 금빛 선에 맞추고 「맞췄어요」 → 사라진 열 단이 위로 차오름.
+     폰을 위로 들면 기울기 센서로 따라감. 시험용: ?bg=그림주소 (카메라 대신 그림) -->
+<style>
+ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#fff4dc;-webkit-user-select:none;user-select:none}
+ #v,#bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover}
+ #c{position:fixed;inset:0;width:100%;height:100%}
+ .ui{position:fixed;left:0;right:0;text-align:center;pointer-events:none}
+ .btn{pointer-events:auto;display:inline-block;padding:13px 26px;border-radius:30px;border:2px solid #f2d27a;background:rgba(30,20,12,.78);color:#fff4dc;font-size:18px;font-weight:700}
+ #start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(#2a1d12,#0b0806);gap:14px;padding:24px;text-align:center}
+ #start h1{margin:0;font-size:28px} #start p{margin:0;opacity:.85;line-height:1.6;font-size:15px}
+ #guide{position:fixed;left:0;right:0;pointer-events:none}
+ #gl{position:absolute;left:50%;transform:translateX(-50%);border-top:3px dashed #f2d27a;width:42%}
+ #gw{position:absolute;left:50%;transform:translateX(-50%);border-left:2px dashed rgba(242,210,122,.7);border-right:2px dashed rgba(242,210,122,.7)}
+ #tip{top:calc(14px + env(safe-area-inset-top));font-size:16px;text-shadow:0 2px 8px #000}
+ #card{bottom:calc(96px + env(safe-area-inset-bottom));display:none}
+ #card div{display:inline-block;max-width:86%;background:rgba(20,14,8,.8);border:1px solid #c8a050;border-radius:14px;padding:12px 16px;font-size:15px;line-height:1.55;text-align:left}
+ #bar{bottom:calc(22px + env(safe-area-inset-bottom))}
+ #sz{pointer-events:auto;width:56%;accent-color:#f2d27a}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head><body>
+<video id="v" playsinline muted autoplay></video>
+<img id="bg" alt="" hidden>
+<canvas id="c"></canvas>
+<div id="guide"><div id="gw"></div><div id="gl"></div></div>
+<div class="ui" id="tip">진짜 철당간 꼭대기를 금빛 선에, 굵기를 두 점선 사이에 맞춰요</div>
+<div class="ui" id="card"><div><b>962년, 처음엔 서른 단</b><br>고려 광종 13년 김예종이 돌림병에 걸렸다가 나은 뒤, 사촌형 희일과 함께 쇠통 서른 단을 이어 높이 60자로 세웠어요. 지금은 스무 단이 남았어요.<br><span style="opacity:.7;font-size:13px">기록: 셋째 쇠통 명문. 사라진 열 단 모양은 남은 쇠통을 본뜬 것</span></div></div>
+<div class="ui" id="bar"><input id="sz" type="range" min="40" max="160" value="100" aria-label="굵기 맞추기"><br><span class="btn" id="ok">맞췄어요</span></div>
+<div id="start"><div style="font-size:14px;letter-spacing:.3em;color:#f2d27a">2027 청주 국가유산 야행 · 현장 AR</div><h1>철당간, 서른 단으로</h1><p>폰 카메라로 진짜 철당간을 비추면<br>사라진 열 단이 그 위로 다시 올라가요</p><span class="btn" id="go">카메라 켜기</span><p style="font-size:12px;opacity:.6">카메라 화면은 폰 안에서만 쓰고 어디에도 보내지 않아요</p></div>
+<script type="module">
+import * as THREE from 'three';
+const qs=new URLSearchParams(location.search),$=s=>document.querySelector(s);
+const R=new THREE.WebGLRenderer({canvas:$('#c'),alpha:true,antialias:true});R.setPixelRatio(Math.min(2,devicePixelRatio));R.outputColorSpace=THREE.SRGBColorSpace;
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(60,1,.1,500);S.add(new THREE.HemisphereLight(0xfff1d8,0x30261c,1.1));const sun=new THREE.DirectionalLight(0xffe0b0,1.4);sun.position.set(3,6,4);S.add(sun);
+/* 진짜 당간 지름 약 0.45m, 한 단 높이 약 0.62m(스무 단 남은 높이로 셈). 거리는 굵기 맞추기로 정함 */
+const DIAM=.45,TH=.62,G=new THREE.Group();S.add(G);
+const iron=new THREE.MeshStandardMaterial({color:0x6a5240,roughness:.55,metalness:.6,emissive:0xffa040,emissiveIntensity:.0,transparent:true,opacity:0});
+const band=new THREE.MeshStandardMaterial({color:0x8a6a48,roughness:.4,metalness:.7,emissive:0xffc060,emissiveIntensity:.0,transparent:true,opacity:0});
+const tiers=[];for(let i=0;i<10;i++){const t=new THREE.Group();const b=new THREE.Mesh(new THREE.CylinderGeometry(DIAM/2*.97,DIAM/2,TH-.04,28,1,true),iron);b.position.y=TH/2;const r=new THREE.Mesh(new THREE.TorusGeometry(DIAM/2+.012,.022,8,28),band);r.rotation.x=Math.PI/2;r.position.y=TH-.02;t.add(b,r);t.position.y=i*TH;t.scale.y=.001;G.add(t);tiers.push(t)}
+/* 꼭대기 용머리 자리 + 깃발(추정) */const top=new THREE.Group();top.position.y=10*TH;G.add(top);const cap=new THREE.Mesh(new THREE.SphereGeometry(DIAM*.42,20,12),band);cap.position.y=.12;top.add(cap);
+const fl=document.createElement('canvas');fl.width=128;fl.height=512;{const q=fl.getContext('2d');const g=q.createLinearGradient(0,0,0,512);g.addColorStop(0,'#f6e2b0');g.addColorStop(1,'#d8b878');q.fillStyle=g;q.fillRect(0,0,128,512);q.fillStyle='#7a2a1c';q.font='bold 64px serif';q.textAlign='center';['龍','頭','寺'].forEach((c,i)=>q.fillText(c,64,120+i*120))}
+const flagM=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(fl),side:THREE.DoubleSide,transparent:true,opacity:0});flagM.map.colorSpace=THREE.SRGBColorSpace;const flag=new THREE.Mesh(new THREE.PlaneGeometry(.9,3.4,1,12),flagM);flag.position.set(.5,-1.6,0);top.add(flag);
+const glow=new THREE.Mesh(new THREE.CylinderGeometry(DIAM*.9,DIAM*.9,10*TH,24,1,true),new THREE.MeshBasicMaterial({color:0xffc870,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));glow.position.y=5*TH;G.add(glow);
+/* 화면 맞추기: 꼭대기 선 높이(화면 위에서 34%), 굵기 = 화면 폭의 sz% × 10% */
+let lineY=+(qs.get('ly')||.34),wFrac=+(qs.get('wf')||.10),placed=false,t0=0,ori0=null,ori=null;
+const layout=()=>{const w=innerWidth,h=innerHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();const px=w*wFrac*(+$('#sz').value/100);$('#gl').style.top=(h*lineY)+'px';$('#gw').style.top=(h*lineY)+'px';$('#gw').style.height=(h*.3)+'px';$('#gw').style.width=px+'px';
+ /* 굵기 px가 DIAM이 되는 거리 */const vh=2*Math.tan(THREE.MathUtils.degToRad(C.fov/2)),wpx=DIAM/(px/h);const D=wpx/vh;const yN=1-2*lineY;G.position.set(0,yN*D*vh/2*1,-D);G.userData.D=D};
+addEventListener('resize',layout);$('#sz').oninput=layout;
+const onOri=e=>{ori={a:e.alpha||0,b:e.beta||0,g:e.gamma||0}};
+$('#go').onclick=async()=>{try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission().catch(()=>{})}catch(_){}addEventListener('deviceorientation',onOri);
+ if(qs.get('bg')){$('#bg').src=qs.get('bg');$('#bg').hidden=false;$('#v').hidden=true}else{try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280}},audio:false});$('#v').srcObject=st}catch(e){$('#tip').textContent='카메라를 켤 수 없어요. 브라우저 설정에서 카메라를 허락해 주세요'}}
+ $('#start').style.display='none';layout()};
+$('#ok').onclick=()=>{placed=true;t0=performance.now();ori0=ori?{...ori}:null;$('#guide').style.display='none';$('#bar').style.display='none';$('#tip').textContent='폰을 위로 들어 꼭대기까지 봐요';setTimeout(()=>{$('#card').style.display='block'},10*450+600)};
+const loop=()=>{requestAnimationFrame(loop);const now=performance.now();
+ if(placed){const t=(now-t0)/1000;tiers.forEach((tr,i)=>{const u=Math.min(1,Math.max(0,(t-i*.45)/.5));tr.scale.y=Math.max(.001,u*u*(3-2*u))});const all=Math.min(1,Math.max(0,(t-10*.45)/.8));iron.opacity=Math.min(1,t*2)*.92;band.opacity=Math.min(1,t*2);iron.emissiveIntensity=.18+.12*Math.sin(now/500);band.emissiveIntensity=.35+.2*Math.sin(now/500);flagM.opacity=all*.95;cap.visible=all>0;glow.material.opacity=.10+.05*Math.sin(now/700);
+  flag.rotation.y=Math.sin(now/900)*.25;
+  /* 기울기 센서: 맞춘 순간에서 앞뒤로 든 만큼 화면을 따라 내림(위를 보면 가상 카메라도 위로) */if(ori&&ori0){const db=THREE.MathUtils.degToRad((ori.b-ori0.b)),da=THREE.MathUtils.degToRad(((ori.a-ori0.a+540)%360)-180);C.rotation.set(db*.9,da*.9,0,'YXZ')}
+  if(qs.get('tilt'))C.rotation.x=THREE.MathUtils.degToRad(+qs.get('tilt'))}
+ R.render(S,C)};loop();
+if(qs.get('auto')){$('#go').click();setTimeout(()=>$('#ok').click(),800)}
+</script>
+</body></html>
