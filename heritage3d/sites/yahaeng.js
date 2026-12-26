@@ -10,7 +10,7 @@ import {getModel} from './hanokkit.js';
 import {plantBroad} from './treekit.js';
 import {buildApgaksu} from './apgaksu.js';
 import {buildMarket} from './market.js';
-import {stonePagoda} from './stonekit.js';
+import {stonePagoda,stoneLantern} from './stonekit.js';
 import {curvedRoof} from './hallkit.js';
 export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.Group();const solids=[],cam=[],spots=[];const r=mulb(2027);const TOUCH=matchMedia('(pointer:coarse)').matches;
  const tl=new THREE.TextureLoader();
@@ -210,7 +210,7 @@ export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.G
   stand(8,-38,.6,1.5,2.6,drA);stand(10.6,-36.5,.6,1.5,2.6,drC);/* 망선루 잔디마당 들머리: 옛 이야기와 지금 야행이 나란히 */
   stand(-97,1,Math.PI/2,1.5,2.6,drB);stand(-97,7,Math.PI/2,1.5,2.6,drA);/* 성돌 서벽 앞 */
   stand(-38.8,-24,0,1.5,2.6,drC);stand(-35.2,-24,0,1.5,2.6,drB);/* 부스 광장 가운데 */
-  {const bn=panel(128,512,1.1,5.6,drD);bn.position.set(DX+.75,13.4-2.8,DZ);bn.rotation.y=Math.PI/2;G.add(bn);const bar=box(1.8,.08,.08,M(0x3b2a1c,{metalness:.4}));bar.position.set(DX+.6,13.5,DZ);G.add(bar)}/* 철당간 깃발 */
+  {const bn=panel(128,512,1.1,5.6,drD);bn.position.set(DX+.95,20.25-2.8,DZ);bn.rotation.y=Math.PI/2;G.add(bn);YH.bn=bn;const bar=box(1.8,.08,.08,M(0x3b2a1c,{metalness:.4}));bar.position.set(DX+.8,20.35,DZ);G.add(bar)}/* 12/26 서른 단 꼭대기 용머리에서 늘어뜨림 *//* 철당간 깃발 */
   const drE=(q,w,h,T)=>{paper(q,w,h);q.fillStyle=ink(.8);q.font='bold 17px "Malgun Gothic",serif';q.fillText('962 김예종이',14,28);q.fillText('쇠통 서른 단을 붓다',14,50);
    const n=Math.floor((T*1.4)%31);const cx=w*.66;for(let i=0;i<Math.min(n,30);i++){q.fillStyle=i<20?'#3a2e26':'#a07040';q.fillRect(cx-9,h-40-i*((h-120)/30),18,(h-120)/30-1.5)}
    q.fillStyle='#4a3a30';q.beginPath();q.moveTo(w*.12,h-40);q.lineTo(w*.2,h-110);q.lineTo(w*.32,h-110);q.lineTo(w*.4,h-40);q.fill();q.fillStyle=`rgba(255,${120+60*Math.sin(T*6)|0},40,.9)`;q.beginPath();q.arc(w*.26,h-112,8+3*Math.sin(T*5),0,7);q.fill();
@@ -249,6 +249,7 @@ export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.G
    for(const dz of[-1.8,1.8]){const c=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.25,6),M(0xf0e8d0));c.position.set(GX-1,FY+1.03,DZ+dz);T.add(c);const fl=new THREE.Mesh(new THREE.SphereGeometry(.05,6,5),new THREE.MeshStandardMaterial({color:0x111111,emissive:0xffb040,emissiveIntensity:3}));fl.position.set(GX-1,FY+1.2,DZ+dz);T.add(fl)}
    const YC=[0xd84a3a,0xe8b040,0xd86a8a,0x6aa05a,0xe89a60,0xf0e8d0];for(let rw=0;rw<4;rw++){const z=DZ-9+rw*6;const rp=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,26,3),M(0x3a2a1a));rp.rotation.z=Math.PI/2;rp.position.set(AX+24,3.4,z);T.add(rp);
     for(let k=0;k<22;k++){const m=new THREE.MeshStandardMaterial({color:0x111111,emissive:YC[(k+rw)%6],emissiveIntensity:.85,roughness:.8});const yd=new THREE.Mesh(new THREE.SphereGeometry(.18,10,8),m);yd.scale.set(1,.72,1);yd.position.set(AX+12+k*1.15,3.1,z);yd.userData.noBatch=true;T.add(yd);const tl=new THREE.Mesh(new THREE.CylinderGeometry(.01,.01,.3,3),M(0xf0e0b0));tl.position.set(AX+12+k*1.15,2.8,z);T.add(tl)}}}
+  /* 12/26 탑과 금당 사이 석등(밤에 불창이 빛남) */{const sl=stoneLantern(2.6);sl.position.set(AX+25,0,DZ);T.add(sl);const fi=new THREE.Mesh(new THREE.BoxGeometry(.34,.3,.34),new THREE.MeshStandardMaterial({color:0x111111,emissive:0xffa040,emissiveIntensity:1.6}));fi.position.set(AX+25,1.75,DZ);T.add(fi)}
   /* 철당간 남은 스무 단 위로 사라진 열 단 + 용머리 */const IM=M(0x5a4a3e,{metalness:.5,roughness:.5});for(let i=0;i<10;i++){const c=new THREE.Mesh(new THREE.CylinderGeometry(.21,.22,.62,14),IM);c.position.set(DX,13.8+i*.64,DZ);T.add(c);const bd=new THREE.Mesh(new THREE.TorusGeometry(.225,.03,4,14),IM);bd.rotation.x=Math.PI/2;bd.position.set(DX,13.5+i*.64,DZ);T.add(bd)}
   {const hd=new THREE.Group();hd.position.set(DX,20.4,DZ);const gm2=M(0xc8a040,{metalness:.7,roughness:.35});const nk=new THREE.Mesh(new THREE.CylinderGeometry(.12,.2,.8,10),gm2);nk.rotation.z=-.5;nk.position.set(.18,.3,0);hd.add(nk);const hh=new THREE.Mesh(new THREE.SphereGeometry(.26,12,10),gm2);hh.scale.set(1.5,.9,.9);hh.position.set(.55,.62,0);hd.add(hh);const ho=new THREE.Mesh(new THREE.ConeGeometry(.06,.3,6),gm2);ho.position.set(.5,.95,0);ho.rotation.z=-.4;hd.add(ho);const ar=box(1.6,.05,.05,gm2);ar.position.set(.6,.2,0);hd.add(ar);T.add(hd)}
   spots.push({x:AX+3,y:0,z:DZ+6,r:3,t:'용두사',g:'추정',gs:'962년 철당간을 세운 절 용두사가 있었다는 것은 명문 기록. 절 배치·건물 모양은 고려 절을 본떠 상상한 것(추정)',h:'철당간은 원래 용두사라는 절 앞에 선 깃대였어요. 962년 용두사 모습을 상상해 다시 세웠어요. 지금은 절이 사라지고 철당간만 천 년을 남았어요.'})}
@@ -302,7 +303,7 @@ export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.G
   plantBroad(G,TL,{solids})}
 
  let tt=0;const tick=(P,dt)=>{const d=dt||.016;tt+=d;if(tt<10)DARK();/* LED 화면 천천히 흐름, 초롱 살랑 */for(let i=0;i<YH.lan.length;i++)YH.lan[i].rotation.z=Math.sin(tt*1.3+i*.7)*.06;
-  /* 움직이는 그림: 1초에 열 번 다시 그림 */for(const A of ANIM){A.acc+=d;if(A.acc>.1){A.acc=0;A.draw(A.q,A.w,A.h,tt);A.t.needsUpdate=true}}if(ANIM.city){const nt=window.__WX&&window.__WX.night;ANIM.city.opacity=nt?.03+.02*Math.sin(tt*.35):.12+.05*Math.sin(tt*.35)}for(const P of PEO)walkP(P,d);idleS(d);for(let k=0;k<WISH.length;k+=1)WISH[k].rotation.z=Math.sin(tt*1.6+k)*.18;if(window.__WX&&window.__WX.night){nightOn();if(SHOPL.length&&SHOPL[0].emissiveIntensity===0){SHOPL[0].emissiveIntensity=1;SHOPL[0].opacity=.75;SHOPL[1].emissiveIntensity=1.5}}};/* 늦게 붙는 지붕 부품도 어둡게 */
+  /* 움직이는 그림: 1초에 열 번 다시 그림 */for(const A of ANIM){A.acc+=d;if(A.acc>.1){A.acc=0;A.draw(A.q,A.w,A.h,tt);A.t.needsUpdate=true}}if(YH.bn)YH.bn.rotation.z=Math.sin(tt*1.3)*.05;if(ANIM.city){const nt=window.__WX&&window.__WX.night;ANIM.city.opacity=nt?.03+.02*Math.sin(tt*.35):.12+.05*Math.sin(tt*.35)}for(const P of PEO)walkP(P,d);idleS(d);for(let k=0;k<WISH.length;k+=1)WISH[k].rotation.z=Math.sin(tt*1.6+k)*.18;if(window.__WX&&window.__WX.night){nightOn();if(SHOPL.length&&SHOPL[0].emissiveIntensity===0){SHOPL[0].emissiveIntensity=1;SHOPL[0].opacity=.75;SHOPL[1].emissiveIntensity=1.5}}};/* 늦게 붙는 지붕 부품도 어둡게 */
  const meta={quest:{t:'청주 야행 둘러보기',d:'망선루에서 철당간까지.',steps:[['망선루','망선루'],['압각수','압각수'],['병마절도사 영문','영문'],['철당간','철당간']]},
   title:'청주 야행',hint:'망선루, 압각수, 영문, 철당간을 둘러봐요.',
   nightLights:true,ibl:true,env:{plaza:null,beds:false,trees:false,treeAvoid:()=>true,sign:{x:-50,z:60,lines:['청주 야행','중앙공원과 철당간']}},
