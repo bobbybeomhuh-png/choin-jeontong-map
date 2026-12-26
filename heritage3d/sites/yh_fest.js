@@ -61,7 +61,7 @@ export function festFX(G,o={}){
    if(FIN){tx=Math.sin(tt*2.4)*.7;tz=Math.cos(tt*1.9+k*.4)*.3;op=.5}B.b.rotation.set(tz,0,tx);if(Math.floor(tt/8)!==B.cc){B.cc=Math.floor(tt/8);B.m.color.setHex(BCOL[(k+B.cc)%BCOL.length]);B.h.material.color.copy(B.m.color)}
    if(FIN){B.m.color.setRGB(1,.95,.85);B.cc=-1}const fade=FIN?1:Math.min(1,u/.6,(8-u)/.6);let near=1;if(P){const dd=Math.hypot(P.x-B.x,P.z-B.z);near=Math.min(1,Math.max(0,(dd-6)/14))}/* 빛기둥 바로 옆에선 화면이 한 빛으로 덮이지 않게 흐리게 */B.m.opacity=op*(.4+.6*fade)*near;B.h.scale.setScalar(4+3*beat)}};
  /* ---------- ⑤ 성벽 미디어 파사드: 성벽 면에 빛 그림이 흐름(6초마다 바뀜: 빛 물결·단청 무늬 켜짐·별비·글·성돌 윤곽) ---------- */
- const WL=o.wall;let wTick=()=>{};if(WL){const cw=1024,ch=128,c=document.createElement('canvas');c.width=cw;c.height=ch;const q=c.getContext('2d');const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.userData.live=true;
+ const mkWall=(WL)=>{let wTick=()=>{};{const cw=1024,ch=128,c=document.createElement('canvas');c.width=cw;c.height=ch;const q=c.getContext('2d');const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.userData.live=true;
   const wm=new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false,fog:false,polygonOffset:true,polygonOffsetFactor:-2});
   const pl=new THREE.Mesh(new THREE.PlaneGeometry(WL.len,WL.h),wm);pl.position.set(WL.x,WL.y0+WL.h/2,WL.z);pl.rotation.y=WL.ry;F.add(pl);
   const ST=[];{let y=0;let sd=5;const rr=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};while(y<ch){const h=18+rr()*14;let x=-rr()*30;while(x<cw){const w=h*(1.2+rr()*1.4);ST.push([x,y,w,h,rr()]);x+=w}y+=h}}
@@ -73,7 +73,8 @@ export function festFX(G,o={}){
    else if(sc===3){/* 글: 위대한 사수, 빛나는 유산 */q.globalAlpha=Math.min(1,u*4,(1-u)*4);q.font='bold 74px "Malgun Gothic",sans-serif';q.textAlign='center';q.textBaseline='middle';const g=q.createLinearGradient(0,0,cw,0);g.addColorStop(0,'#ff7050');g.addColorStop(.5,'#ffe090');g.addColorStop(1,'#60ffd0');q.fillStyle=g;q.fillText('위대한 사수, 빛나는 유산',cw/2,ch/2+4);q.globalAlpha*=.5;q.fillRect(cw*.1,ch-10,cw*.8*u,3)}
    else{/* 성돌 윤곽: 돌마다 차례로 금빛 */for(const[x,y,w,h,o2]of ST){const on=Math.max(0,Math.sin((tt*2.2-x/90-o2*2)));if(on<.05)continue;q.globalAlpha=on;q.strokeStyle=HUE[((x/120)|0)%5];q.lineWidth=2.5;q.strokeRect(x+2,y+2,w-4,h-4);q.globalAlpha=on*.25;q.fillStyle=q.strokeStyle;q.fillRect(x+2,y+2,w-4,h-4)}}
    q.globalAlpha=1;t.needsUpdate=true};
-  wTick=(d,tt)=>{acc+=d;if(acc>1/15){acc=0;draw(tt)}};draw(0)}
+  wTick=(d,tt)=>{acc+=d;if(acc>1/15){acc=0;draw(tt)}};draw(0)}return wTick};
+ const WTS=[o.wall,...(o.walls||[])].filter(Boolean).map(mkWall);const wTick=(d,tt)=>{for(const f of WTS)f(d,tt)};
  /* ---------- ⑥ 무대 레이저·무빙 라이트: 무대 뒤에서 부채꼴 레이저가 흔들리고, 트러스 위 조명 넷이 무대와 관객을 비춤 ---------- */
  const ST=o.stage;let sTick=()=>{};if(ST){const NLZ=16;const lzg=new THREE.CylinderGeometry(.09,.09,1,5,1,true);lzg.translate(0,.5,0);const lzm=new THREE.MeshBasicMaterial({transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false,fog:false});const LZ=new THREE.InstancedMesh(lzg,lzm,NLZ);LZ.frustumCulled=false;F.add(LZ);const lzc=new THREE.Color(),UP=new THREE.Vector3(0,1,0),DIR=new THREE.Vector3();for(let i=0;i<NLZ;i++)LZ.setColorAt(i,lzc.setRGB(1,1,1));
   const mg=new THREE.CylinderGeometry(1.6,.12,9,14,1,true);mg.translate(0,-4.5,0);const MH=[];for(let i=0;i<4;i++){const m=new THREE.MeshBasicMaterial({color:0xffffff,alphaMap:at,transparent:true,opacity:.3,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false,fog:false});
