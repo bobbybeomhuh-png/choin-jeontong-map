@@ -290,7 +290,7 @@ export function buildYahaeng(opts={}){const mini=!!opts.mini;const BOL={m:null};
  /* ================= 12/26 남문 밖: 옛 장이 서던 길(초가 장옥·멍석 좌판)과 무심천 옛 물줄기를 건너던 남석교(기록 수치 그대로 만든 namseok 부품을 청남문 밖으로 옮김) ================= */
  let NS=null;{const OX=146,OZ=109;const NSG=new THREE.Group();NSG.position.set(OX,0,OZ);G.add(NSG);const nS=[],nSp=[];NS=buildNamseok(NSG,nS,nSp,{TOUCH,mini,ox:OX,oz:OZ,gate:false});
   for(const o of nS){if(o.x0!=null){o.x0+=OX;o.x1+=OX;o.z0+=OZ;o.z1+=OZ}if(o.cx!=null){o.cx+=OX;o.cz+=OZ}solids.push(o)}for(const sp of nSp){sp.x+=OX;sp.z+=OZ;spots.push(sp)}
-  flat(420,180,20,250,M(0x6e8048,{map:ph('grass.jpg',60,18)}),0);
+  flat(420,124,20,280,M(0x6e8048,{map:ph('grass.jpg',60,12)}),0);/* 12/27 무심천 옛 물줄기를 덮던 잔디판을 물 남쪽부터로 */
   if(!mini)buildMarket(G,solids,[],[{x:138.5,z0:232,z1:292,face:1,k:3},{x:153.5,z0:232,z1:292,face:-1,k:7}]/* 12/27 장터 길이 24m → 60m */,{seed:1530,mini});
   /* 12/27 장터 길 위 청사초롱 줄(밤 장터, 흔들림 없이 합쳐 그림) */if(!mini){flat(8.6,66,146,262,M(0x8a7458,{map:ph('yard.jpg',2,14)}),.025);/* 장터 길 흙바닥 끝까지 */const g2=(c,k)=>new THREE.MeshStandardMaterial({color:0x111111,emissive:c,emissiveIntensity:k,roughness:.6});const LB=g2(0x2a5ad8,1.6),LR=g2(0xd83a2a,1.8),PM=M(0x4a3a2a),lg=new THREE.CylinderGeometry(.16,.16,.24,10);
    for(const x of[141.6,150.4]){for(const z of[230,294]){const p0=box(.1,3.6,.1,PM);p0.position.set(x,1.8,z);G.add(p0)}const cb=new THREE.Mesh(new THREE.CylinderGeometry(.01,.01,64,3),PM);cb.rotation.x=Math.PI/2;cb.position.set(x,3.45,262);G.add(cb);
