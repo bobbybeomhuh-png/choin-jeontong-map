@@ -9,6 +9,7 @@ import {buildHall} from './hallkit.js';
 import {getModel} from './hanokkit.js';
 import {plantBroad} from './treekit.js';
 import {buildApgaksu} from './apgaksu.js';
+import {buildMarket} from './market.js';
 export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.Group();const solids=[],cam=[],spots=[];const r=mulb(2027);const TOUCH=matchMedia('(pointer:coarse)').matches;
  const tl=new THREE.TextureLoader();
  const ph=(f,rx,ry)=>{const t=tl.load(new URL('../textures/photo/'+f,import.meta.url).href);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;t.repeat.set(rx,ry);return t};
@@ -23,7 +24,7 @@ export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.G
  flat(420,320,20,0,M(0x6e8048,{map:ph('grass.jpg',60,46)}),0);
  const DIRT=M(0xb8a888,{map:ph('yard.jpg',10,10)}),ROAD=M(0xa89878,{map:ph('yard2.jpg',30,3)}),BR=M(0xc0a890,{map:ph('brick.jpg',10,10)});
  flat(300,10,20,67,ROAD,.03);/* 남사로(옛 큰길) */
- flat(12,220,146,0,ROAD,.031);/* 철당간 큰길(지금 성안길 쪽, 남북) */
+ flat(12,220,146,0,M(0xa89878,{map:ph('yard2.jpg',2,36)}),.031);/* 철당간 큰길(지금 성안길 쪽, 남북) */
  flat(40,43,-37,-23.5,BR,.04);/* 벽돌 광장 */
  flat(7,62,-53.5,31,DIRT,.035);/* 서쪽 남북 길 */
  flat(62,7,14,-14.5,DIRT,.035);/* 동서 길 */
@@ -63,9 +64,13 @@ export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.G
  const DX=152,DZ=40;
  {const base=box(4.6,.5,4.6,M(0x9a9284,{map:ph('gidan.jpg',1,1)}));base.position.set(DX,.25,DZ);G.add(base);S(DX-2.3,DX+2.3,-9,.5,DZ-2.3,DZ+2.3);
   place('cheongju/cheoldanggan',{x:DX,y:.5,z:DZ,h:13.3});solids.push({cx:DX,cz:DZ,r:1.4,y0:0,y1:16});
-  flat(22,22,DX,DZ,M(0xa8a090,{map:ph('gidan.jpg',5,5)}),.04);
+  flat(14,14,DX,DZ,M(0xa8a090,{map:ph('gidan.jpg',3.5,3.5)}),.04);
   spots.push({x:DX-4.6,y:0,z:DZ+3.4,r:2.6,t:'철당간',g:'실측',gs:'철당간 모양은 실측 스캔. 공원에서 떨어진 거리는 추정',h:'고려 광종 13년(962)에 세운 쇠 당간이에요(국보). 처음엔 쇠통 서른 단이었고 지금은 스무 단이 남았어요.'})}
 
+ /* ---------- 철당간 큰길(지금 성안길 자리, 옛 성안 남북 큰길): 길 양쪽 가게 줄(시전 행랑·차일·좌판) ----------
+    옛 상권은 성 밖이 컸지만 성안 큰길에도 가게가 섰음. 가게 모양은 조선 시장 거리 부품(본떠 지은 연출, 추정) */
+ buildMarket(G,solids,[],[{x:138.5,z0:-70,z1:-32,face:1,k:3},{x:138.5,z0:-26,z1:22,face:1,k:3},{x:138.5,z0:28,z1:72,face:1,k:3},{x:153.5,z0:-70,z1:-32,face:-1,k:3},{x:153.5,z0:-26,z1:28,face:-1,k:3},{x:153.5,z0:53,z1:72,face:-1,k:3}],{seed:962,mini});
+ spots.push({x:146,y:0,z:0,r:3,t:'성안 큰길',g:'추정',gs:'남문과 북문을 잇던 큰길(지금 성안길)은 기록. 가게 모양과 줄은 상상해 지음',h:'읍성 남문과 북문을 잇던 큰길이에요. 일제 때 본정통, 1994년부터 성안길이라 불러요. 지금도 청주에서 가장 붐비는 거리예요.'});
  /* ---------- 나무: 공원 둘레 숲(항공사진 「나무 많음」 자리), 길과 마당은 비움 ---------- */
  if(!mini){const free=(x,z)=>!(x>-58&&x<-16&&z>-46&&z<-1)&&!(Math.abs(x+53.5)<5&&z>-2)&&!(z>-19&&z<-10&&x>-18&&x<46)&&!(x>44&&x<91&&z>-11&&z<59)&&!(x>3&&x<40&&z>-63&&z<-33)&&!(x>49&&x<77&&z>-47&&z<-21)&&!(Math.abs(x-PX0-3)<4&&z>-15&&z<23);
   const TL=[];for(let i=0;i<600&&TL.length<150;i++){const x=PX0+4+r()*(PX1-PX0-8),z=PZ0+4+r()*(PZ1-PZ0-8);if(!free(x,z))continue;if(TL.some(t=>Math.hypot(t[0]-x,t[2]-z)<6.5))continue;TL.push([x,0,z,1.1+r()*.6,2.6+r()*.8,[0x5e7a34,0x6e8a3a,0x55703a][i%3]])}
