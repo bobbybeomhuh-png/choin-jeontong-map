@@ -310,7 +310,7 @@ export function festFX(G,o={}){let cfBurst=null;const TLP=[];
  let bcTick=()=>{};if(o.fans){const FN=o.fans,nf=FN.n||7,nr=12,R=FN.r||1.5,th=Math.PI/nr;
   const c=document.createElement('canvas');c.width=c.height=256;const q=c.getContext('2d');const gr=q.createRadialGradient(128,128,4,128,128,128);gr.addColorStop(0,'#fff8e0');gr.addColorStop(.25,'#ffe0a0');gr.addColorStop(.55,'#ff7aa0');gr.addColorStop(.86,'#e8203c');gr.addColorStop(.9,'#fff4f4');gr.addColorStop(1,'rgba(255,240,240,0)');q.fillStyle=gr;q.fillRect(0,0,256,256);
   const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;
-  const wg=new THREE.CircleGeometry(R,3,Math.PI/2-th*.55,th*1.1);const IM=new THREE.InstancedMesh(wg,new THREE.MeshBasicMaterial({map:tx,transparent:true,side:THREE.DoubleSide,toneMapped:false,depthWrite:false}),nf*nr);IM.frustumCulled=false;F.add(IM);
+  const wg=new THREE.CircleGeometry(R,3,Math.PI/2-th*.55,th*1.1);const IM=new THREE.InstancedMesh(wg,new THREE.MeshBasicMaterial({map:tx,alphaTest:.45,side:THREE.DoubleSide,toneMapped:false}),nf*nr);IM.frustumCulled=false;F.add(IM);
   const tint=[[1,1,1],[1,.85,.95],[1,1,1],[1,.92,.8],[1,1,1],[1,.85,.95],[1,1,1]];const cf=new THREE.Color();for(let f=0;f<nf;f++)for(let j=0;j<nr;j++)IM.setColorAt(f*nr+j,cf.setRGB(...tint[f%7]));IM.instanceColor.needsUpdate=true;
   const m4=new THREE.Matrix4(),qq=new THREE.Quaternion(),ez=new THREE.Euler(),pv=new THREE.Vector3(),sc1=new THREE.Vector3(1,1,1);let fr3=0;
   bcTick=(d,tt)=>{if(++fr3%2)return;const mode=Math.floor(tt/12)%3;for(let f=0;f<nf;f++){const u=nf>1?f/(nf-1):.5;let sp,rz,yo=0;
