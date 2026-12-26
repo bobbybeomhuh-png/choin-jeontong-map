@@ -36,9 +36,9 @@ export function festFX(G,o={}){let cfBurst=null;const TLP=[];
  const LAN=[];const AREA=o.lanArea||[-70,70,-55,55];const spawnL=(L,hi)=>{L.x=AREA[0]+r()*(AREA[1]-AREA[0]);L.z=AREA[2]+r()*(AREA[3]-AREA[2]);L.y=hi?3+r()*150:2.5;L.v=.9+r()*.8;L.ph=r()*6;L.s=1.5+r()*.8};
  for(let i=0;i<NL;i++){const L={};spawnL(L,true);LAN.push(L)}
  const M4=new THREE.Matrix4(),Q=new THREE.Quaternion(),E=new THREE.Euler(),V=new THREE.Vector3(),SC=new THREE.Vector3();let lf=0;
- const lanTick=(d,tt)=>{lf++;for(let i=0;i<NL;i++){const L=LAN[i];L.y+=L.v*d*(L.y<12?.7:1);L.x+=(.6+Math.sin(tt*.2+L.ph)*.5)*d;L.z+=Math.cos(tt*.17+L.ph)*.35*d;if(L.y>170)spawnL(L,false);
+ const lanTick=(d,tt)=>{lf++;for(let i=0;i<NL;i++){const L=LAN[i];L.y+=L.v*d*(L.y<12?.7:1)*(FIN?2.2:1);L.x+=(.6+Math.sin(tt*.2+L.ph)*.5)*d;L.z+=Math.cos(tt*.17+L.ph)*.35*d;if(L.y>170)spawnL(L,false);
    const fl=.9+.1*Math.sin(tt*7+L.ph*3);if(lf%2===0||i<8){E.set(Math.sin(tt*.9+L.ph)*.08,0,Math.cos(tt*.8+L.ph)*.08);Q.setFromEuler(E);V.set(L.x,L.y,L.z);SC.set(L.s,L.s,L.s);M4.compose(V,Q,SC);LI.setMatrixAt(i,M4)}lgp[i*3]=L.x;lgp[i*3+1]=L.y+.4*L.s;lgp[i*3+2]=L.z}
-  LI.instanceMatrix.needsUpdate=true;lgg.attributes.position.needsUpdate=true;lgm.opacity=.55+.1*Math.sin(tt*5)};
+  LI.instanceMatrix.needsUpdate=true;lgg.attributes.position.needsUpdate=true;lgm.opacity=FIN?.85+.1*Math.sin(tt*9):.55+.1*Math.sin(tt*5)};
  /* ---------- ③ 무심천 유등: 물 위에 떠 천천히 흘러감(연꽃·청사초롱 모양 둘) ---------- */
  const UPY=new THREE.Vector3(0,1,0);const W=o.water;let URf=null,UI=null,UG=null,ugp=null,UD=[];if(W){const NU=W.n||46;/* 연꽃 등: 꽃잎 여덟 장이 벌어진 모양(꽃잎 끝이 뾰족하게 위로) */const ug=(()=>{const pr=[];for(const[x,y]of[[0,0],[.42,.02],[.62,.12],[.78,.3],[.66,.42],[.52,.5],[.4,.62]])pr.push(new THREE.Vector2(x,y));const g=new THREE.LatheGeometry(pr,16);const P=g.attributes.position;for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),a=Math.atan2(z,x);const k=Math.pow(Math.abs(Math.cos(a*4)),3);P.setY(i,y*(1+.7*k*(y/.62)));const s2=1+.12*k;P.setX(i,x*s2);P.setZ(i,z*s2)}g.computeVertexNormals();return g})();
   const um=new THREE.MeshBasicMaterial({color:0xffffff,fog:true,toneMapped:false,side:THREE.DoubleSide});UI=new THREE.InstancedMesh(ug,um,NU);UI.frustumCulled=false;F.add(UI);const cA=new THREE.Color(0xff9ab8),cB=new THREE.Color(0xffd0dc),cC=new THREE.Color(0xffc070);
