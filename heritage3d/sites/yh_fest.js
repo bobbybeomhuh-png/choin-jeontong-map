@@ -47,7 +47,7 @@ export function festFX(G,o={}){
  const at=(()=>{const c=document.createElement('canvas');c.width=4;c.height=128;const q=c.getContext('2d');const g=q.createLinearGradient(0,0,0,128);g.addColorStop(0,'#000');g.addColorStop(.55,'#333');g.addColorStop(.92,'#fff');g.addColorStop(1,'#fff');q.fillStyle=g;q.fillRect(0,0,4,128);const t=new THREE.CanvasTexture(c);return t})();
  const bgeo=new THREE.CylinderGeometry(6,.35,170,18,1,true);bgeo.translate(0,85,0);
  const BPOS=o.beams||[[142,-70],[157,-70],[142,10],[157,10],[142,80],[157,80],[-20,68],[60,68],[110,68]];/* 철당간 큰길 양옆·남사로(트인 길)에서 쏨 */const BCOL=[0xffc860,0xff4a3a,0x3affc0,0x4a8cff,0xff70c0,0xffffff];
- const BM=BPOS.map(([x,z],i)=>{const m=new THREE.MeshBasicMaterial({color:BCOL[i%BCOL.length],alphaMap:at,transparent:true,opacity:.0,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending,fog:false,toneMapped:false});const b=new THREE.Mesh(bgeo,m);b.position.set(x,.5,z);b.frustumCulled=false;F.add(b);
+ const BM=BPOS.map(([x,z],i)=>{const m=new THREE.MeshBasicMaterial({color:BCOL[i%BCOL.length],alphaMap:at,transparent:true,opacity:.0,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending,fog:false,toneMapped:false});const b=new THREE.Mesh(bgeo,m);b.position.set(x,.5,z);F.add(b);
   const h=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(),color:m.color,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));h.scale.setScalar(5);h.position.set(x,1.2,z);F.add(h);return {b,m,h,x,z,i}});
  const beamTick=(d,tt,P)=>{const prog=Math.floor(tt/8)%4,u=tt%8,beat=Math.pow(Math.max(0,Math.sin(tt*Math.PI*2*1.1)),6);
   for(const B of BM){const k=B.i,ang=Math.atan2(-B.z,-B.x);let tx,tz,op=.32;
@@ -89,7 +89,31 @@ export function festFX(G,o={}){
   const h=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(),color:0xff9a40,transparent:true,opacity:.4,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false,fog:false}));h.scale.setScalar(3.6);h.position.y=.9;g.add(h);
   g.position.set(P.x,(P.y||0)+1.2,P.z);F.add(g);MY.push({g,t:0,ph:Math.random()*6,sp});return w};
  const myTick=(d,tt)=>{for(let i=MY.length-1;i>=0;i--){const m=MY[i];m.t+=d;m.g.position.y+=d*(m.t<4?.3:m.t<6?.9:1.5);m.g.position.x+=Math.sin(tt*.4+m.ph)*.4*d;if(m.t>8)m.sp.material.opacity=Math.max(0,1-(m.t-8)/3);if(m.t>70){F.remove(m.g);MY.splice(i,1)}}};
+ /* ---------- ⑧ 큰길 축제 전구줄: 길을 가로지르는 지그재그 전구줄 + 빛 대문 두 곳, 빛이 길 따라 달려감 ---------- */
+ const RD=o.road;let rTick=()=>{};if(RD){const BP=[];const nS=Math.floor((RD.z1-RD.z0)/RD.step);
+  for(let k=0;k<=nS;k++){const z0=RD.z0+k*RD.step,z1=z0+RD.step*.5,xa=k%2?RD.x0:RD.x1,xb=k%2?RD.x1:RD.x0;const n=22;for(let j=0;j<=n;j++){const u=j/n;BP.push([xa+(xb-xa)*u,RD.h-1.1*Math.sin(Math.PI*u),z0+(z1-z0)*u,0])}}
+  for(const[ax,az]of(o.arches||[])){const R=(RD.x1-RD.x0)/2+.4;for(let j=0;j<=46;j++){const a=Math.PI*j/46;BP.push([ax+Math.cos(a)*R,Math.sin(a)*R*1.05+.6,az,1]);BP.push([ax+Math.cos(a)*(R-.7),Math.sin(a)*(R-.7)*1.05+.6,az,1])}
+   /* 문 이름판 */const c=document.createElement('canvas');c.width=512;c.height=96;const q=c.getContext('2d');q.fillStyle='rgba(60,18,10,.92)';q.fillRect(0,0,512,96);q.strokeStyle='#f2d27a';q.lineWidth=5;q.strokeRect(5,5,502,86);q.font='bold 44px "Malgun Gothic",sans-serif';q.textAlign='center';q.textBaseline='middle';q.fillStyle='#ffe2a0';q.fillText('2027 청주 국가유산 야행',256,50);const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;
+   const sgm=new THREE.MeshBasicMaterial({map:tx,toneMapped:false});for(const ry of[0,Math.PI]){const sg=new THREE.Mesh(new THREE.PlaneGeometry(9,1.7),sgm);sg.rotation.y=ry;sg.position.set(ax,R*1.05+.6+.2,az+(ry?-.02:.02));F.add(sg)}}
+  const bg=new THREE.SphereGeometry(.14,6,4),bm=new THREE.MeshBasicMaterial({toneMapped:false});const BI=new THREE.InstancedMesh(bg,bm,BP.length);BI.frustumCulled=false;const cc=new THREE.Color();
+  BP.forEach((b,i)=>{V.set(b[0],b[1],b[2]);SC.set(1,1,1);Q.identity();M4.compose(V,Q,SC);BI.setMatrixAt(i,M4);BI.setColorAt(i,cc.setRGB(1,.8,.4))});F.add(BI);
+  const RP=[[1,.78,.35],[1,.3,.25],[.3,1,.7],[.4,.6,1],[1,.5,.85]];let fr=0;
+  rTick=(d,tt)=>{if(++fr%2)return;const mode=Math.floor(tt/10)%3;for(let i=0;i<BP.length;i++){const b=BP[i];let br,c;
+    if(b[3]){/* 빛 대문: 아래서 위로 빛이 차오름 */const h=b[1]/9;br=.3+.7*Math.pow(Math.max(0,Math.sin(h*4-tt*3)),2);c=RP[(Math.floor(tt*1.5)+(i>>3))%5]}
+    else if(mode===0){br=.25+.75*Math.pow(Math.max(0,Math.sin(b[2]*.12-tt*5)),3);c=RP[0]}/* 금빛이 길 따라 달림 */
+    else if(mode===1){br=.4+.6*((i+Math.floor(tt*6))%3===0?1:.15);c=RP[(i>>1)%5]}/* 오색 반짝 */
+    else{br=.3+.7*Math.pow(Math.max(0,Math.sin(b[2]*.05+tt*2)),2);c=RP[Math.floor((b[2]-RD.z0)/40+tt*.5)%5]}/* 빛깔 물결 */
+    BI.setColorAt(i,cc.setRGB(c[0]*br*1.4,c[1]*br*1.4,c[2]*br*1.4))}BI.instanceColor.needsUpdate=true}}
+ /* ---------- ⑨ 망선루 조명 쇼: 앞마당 바닥 조명 여섯이 누각을 비춤, 빛깔이 차례로 바뀌고 박자에 두근 ---------- */
+ const HL=o.hall;let hTick=()=>{};if(HL){const ug=new THREE.CylinderGeometry(2.6,.18,10,16,1,true);ug.translate(0,5,0);const U=[];
+  for(let i=0;i<6;i++){const m=new THREE.MeshBasicMaterial({color:0xffffff,alphaMap:at,transparent:true,opacity:.22,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false,fog:false});const b=new THREE.Mesh(ug,m);b.position.set(HL.x-HL.w/2+i*HL.w/5,.1,HL.z+HL.d/2+2.2);b.rotation.x=-.38;F.add(b);
+   const f=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(),color:0xffffff,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));f.scale.setScalar(1.4);f.position.set(b.position.x,.35,b.position.z);F.add(f);U.push({b,m,f,i})}
+  const HP=[[1,.75,.3],[1,.3,.3],[.3,1,.75],[.35,.55,1],[1,.45,.85],[1,1,1]];
+  hTick=(d,tt)=>{const beat=Math.pow(Math.max(0,Math.sin(tt*Math.PI*2*1.1)),5),mode=Math.floor(tt/7)%3;for(const u of U){let c,op;
+   if(mode===0){c=HP[(Math.floor(tt/1.8))%5];op=.18+.1*Math.sin(tt*2+u.i)}else if(mode===1){c=HP[(u.i+Math.floor(tt*2))%5];op=.12+.3*((u.i+Math.floor(tt*4))%6===0?1:.2)}else{c=HP[u.i%5];op=.12+.28*beat}
+   u.m.color.setRGB(c[0],c[1],c[2]);u.m.opacity=op;u.f.material.color.copy(u.m.color)}}}
+ /* 시험용 끄기: ?fxoff=fw,lan,beam,road */const OFF={};try{for(const k of(new URLSearchParams(location.search).get('fxoff')||'').split(','))if(k)OFF[k]=1}catch(e){}if(OFF.beam)for(const B of BM){B.b.visible=false;B.h.visible=false}
  let vis=null,warm=0;
- const tick=(d,tt,night,P)=>{if(night!==vis){vis=night;F.visible=night}if(!night)return;d=Math.min(d,.05);if(o.fwtest&&!warm){warm=1;/* 시험 사진용: 몇 초 미리 돌려 불꽃이 하늘에 떠 있게 */for(let i=0;i<64;i++)fwTick(.05,true)}fwTick(d,true);lanTick(d,tt);uTick(d,tt);beamTick(d,tt,P);wTick(d,tt);sTick(d,tt,P);myTick(d,tt)};
+ const tick=(d,tt,night,P)=>{if(night!==vis){vis=night;F.visible=night}if(!night)return;d=Math.min(d,.05);if(o.fwtest&&!warm){warm=1;/* 시험 사진용: 몇 초 미리 돌려 불꽃이 하늘에 떠 있게 */for(let i=0;i<64;i++)fwTick(.05,true)}const X=OFF;if(!X.fw)fwTick(d,true);if(!X.lan)lanTick(d,tt);uTick(d,tt);if(!X.beam)beamTick(d,tt,P);wTick(d,tt);sTick(d,tt,P);myTick(d,tt);if(!X.road)rTick(d,tt);hTick(d,tt)};
  return {group:F,tick,launch,myLan,get st(){return {nextT,shots,vis,b:B.map(x=>x.st).join("")}}};
 }
