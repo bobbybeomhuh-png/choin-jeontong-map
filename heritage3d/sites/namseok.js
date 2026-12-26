@@ -144,7 +144,7 @@ export function buildNamseok(G,S,spots,{TOUCH=false,mini=false,ox=0,oz=0,gate=tr
  /* 바깥 숲·바위가 강바닥과 둑 위에 나지 않게: 처음 몇 초 동안 이 구역의 들러리 물체를 걷어 냄 */
  const inZ=(x,z)=>{x-=ox;z-=oz;return x>X0-5&&x<X1+5&&z>35.6&&z<Z1+6};let tt=0,pass=0;
  const clear=()=>{const sc=NG.parent&&NG.parent.parent;if(!sc)return;const m4=new THREE.Matrix4(),p=new THREE.Vector3(),q4=new THREE.Quaternion(),s=new THREE.Vector3(),wp=new THREE.Vector3();
-  sc.traverse(o=>{let a=o;while(a){if(a===NG||a===G)return;a=a.parent}
+  sc.traverse(o=>{let a=o;while(a){if(a===NG||a===G||(a.userData&&a.userData.keepNS))return;a=a.parent}/* 12/26 keepNS: 다리 위 답교 사람들은 숨기지 않음 */
    if(o.isInstancedMesh){for(let i=0;i<o.count;i++){o.getMatrixAt(i,m4);m4.decompose(p,q4,s);p.applyMatrix4(o.matrixWorld);if(inZ(p.x,p.z)&&p.y<8){s.set(0,0,0);m4.compose(p.applyMatrix4(new THREE.Matrix4().copy(o.matrixWorld).invert()),q4,s);o.setMatrixAt(i,m4);o.instanceMatrix.needsUpdate=true}}}
    else if(o.isMesh&&!o.isSkinnedMesh&&o.geometry){if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();if(o.geometry.boundingSphere.radius>14)return;o.getWorldPosition(wp);if(inZ(wp.x,wp.z)&&wp.y<10)o.visible=false}})};
  const tick=(dt,P)=>{try{lanTick(dt,P)}catch(e){}try{stepTick(dt,P)}catch(e){}if(NG.userData.water)NG.userData.water.offset.x+=dt*.012;if(pass<3){tt+=dt;if(tt>[1,4,9][pass]){pass++;try{clear()}catch(e){}}}};
