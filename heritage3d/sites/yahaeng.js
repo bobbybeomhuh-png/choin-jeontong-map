@@ -320,14 +320,14 @@ export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.G
   const skin=M(0xe0b896,{roughness:.8}),blk=M(0x18161a,{roughness:.7});
   /* 12/26 사람 다듬기: 원뿔 도포·막대 다리 → 선반 깎기(Lathe) 도포·치마, 넓은 소매, 갓 챙·모자, 팔 흔듦, 관람객은 몸통·팔·다리·신발·머리칼 */
   const lathe=(pts,m,seg=14)=>new THREE.Mesh(new THREE.LatheGeometry(pts.map(([x,y])=>new THREE.Vector2(x,y)),seg),m);
-  const arm=(len,rad,m)=>{const g=new THREE.Group();const a=new THREE.Mesh(new THREE.CylinderGeometry(rad,rad*.85,len,8),m);a.position.y=-len/2;g.add(a);return g};
+  const arm=(len,rad,m)=>{const g=new THREE.Group();const a=new THREE.Mesh(new THREE.CylinderGeometry(rad,rad*.8,len,12),m);a.position.y=-len/2;g.add(a);const sh=new THREE.Mesh(new THREE.SphereGeometry(rad*1.08,12,8),m);g.add(sh);/* 12/26 어깨 둥글게(각진 원통 끝 가림) */return g};
   const EYEG=new THREE.SphereGeometry(.013,6,5),BROWG=new THREE.BoxGeometry(.034,.007,.006);
   const mk=(old,i)=>{const g=new THREE.Group();const H=1.58+r()*.16;const arms=[];let legs=null;
    if(old){const female=i%3===0;
     if(!female){const robe=M([0xd8d2c2,0xcfc8b6,0xb8c4c8,0xc8c0ae][i%4],{roughness:.95,side:THREE.DoubleSide});
      const rb=lathe([[0,H*.02],[.27,H*.02],[.25,H*.2],[.2,H*.45],[.17,H*.62],[.19,H*.72],[.12,H*.76],[0,H*.77]],robe);g.add(rb);
      const bt=new THREE.Mesh(new THREE.TorusGeometry(.18,.012,4,16),M(0x8a2a2a));bt.rotation.x=Math.PI/2;bt.position.y=H*.55;g.add(bt);/* 세조대 */
-     for(const sx of[-1,1]){const A=arm(H*.34,.075,robe);A.position.set(sx*.2,H*.72,0);const cf=new THREE.Mesh(new THREE.CylinderGeometry(.1,.13,.22,8),robe);cf.position.y=-H*.3;A.add(cf);const hn=new THREE.Mesh(new THREE.SphereGeometry(.042,8,6),skin);hn.position.y=-H*.42;A.add(hn);g.add(A);arms.push(A)}
+     for(const sx of[-1,1]){const A=arm(H*.34,.075,robe);A.position.set(sx*.2,H*.72,0);const cf=lathe([[.06,.1],[.1,.02],[.125,-.1],[.118,-.13]],robe,14);cf.position.y=-H*.27;/* 12/26 도포 소매: 통 상자 → 아래로 넓게 퍼지는 소매 */A.add(cf);const hn=new THREE.Mesh(new THREE.SphereGeometry(.042,8,6),skin);hn.position.y=-H*.42;A.add(hn);g.add(A);arms.push(A)}
      const hd=new THREE.Mesh(new THREE.SphereGeometry(.1,14,12),skin);hd.scale.set(1,1.12,1);hd.position.y=H*.84;g.add(hd);
      const gm=new THREE.MeshStandardMaterial({color:0x0e0c10,roughness:.5,transparent:true,opacity:.82});const br=new THREE.Mesh(new THREE.CylinderGeometry(.27,.27,.008,24),gm);br.position.y=H*.9;g.add(br);const cr=lathe([[0,0],[.075,0],[.07,.13],[.05,.16],[0,.165]],gm,12);cr.position.y=H*.9;g.add(cr);
      const bd=new THREE.Mesh(new THREE.CylinderGeometry(.004,.004,.2,3),blk);bd.position.set(.07,H*.82,.04);g.add(bd)/* 갓끈 */}
@@ -353,7 +353,7 @@ export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.G
    for(let k=0;k<12;k++)put(MX-6+(k%6)*2.2+(r()-.5)*.8,-33.6+Math.floor(k/6)*1.4+(r()-.5)*.5,Math.PI+(r()-.5)*.4)}
   /* 12/26 성안길 풍물패: 흰 옷·고깔, 북·장구·꽹과리를 들고 둥글게 돌며 들썩임, 둘레에 구경꾼 */
   {const FX=146,FZ=-4,RR=3.2;const red=M(0xc83a2a),blu=M(0x2a5ab8),ylw=M(0xe8c040),drumS=M(0xe8dcc0),drumB=M(0x8a2a20);
-   for(let k=0;k<8;k++){const P=mk(true,3*k+1);const g=P.g;const gk=new THREE.Mesh(new THREE.ConeGeometry(.16,.42,8),[red,blu,ylw][k%3]);gk.position.y=1.62;g.add(gk);
+   for(let k=0;k<8;k++){const P=mk(true,3*k+1);const g=P.g;const hy=(g.children.find(o=>o.geometry&&o.geometry.type==='SphereGeometry'&&o.position.y>1.1)||{position:{y:1.36}}).position.y;const gk=new THREE.Mesh(new THREE.ConeGeometry(.115,.3,16,1,true),M(0xf4f0e6,{side:THREE.DoubleSide,roughness:.95}));gk.position.y=hy+.2;g.add(gk);for(let f=0;f<7;f++){const a=f/7*6.283,fl=new THREE.Mesh(new THREE.SphereGeometry(.045,8,6),[red,blu,ylw,M(0xe86aa0)][f%4]);fl.scale.y=.7;fl.position.set(Math.cos(a)*.1,hy+.08+(f%2)*.05,Math.sin(a)*.1);g.add(fl)}/* 12/26 고깔: 머리 위 흰 고깔+종이꽃(떠 있던 큰 원뿔 고침) */
     for(const c of[red,ylw,blu]){}const sash=new THREE.Mesh(new THREE.TorusGeometry(.2,.03,4,12),[blu,red,ylw][k%3]);sash.rotation.x=Math.PI/2;sash.rotation.y=.6;sash.position.y=1.0;g.add(sash);
     let ins;if(k%4===0){ins=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.32,14),[drumS,drumB,drumS]);ins.rotation.x=Math.PI/2}else if(k%4===1){ins=new THREE.Group();for(const sx of[-1,1]){const h=new THREE.Mesh(new THREE.CylinderGeometry(.17,.12,.22,12),drumB);h.rotation.z=Math.PI/2;h.position.x=sx*.18;ins.add(h)}}else{ins=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.03,14),M(0xc8a050,{metalness:.8,roughness:.3}));ins.rotation.x=Math.PI/2}
     ins.position.set(0,.95,.25);g.add(ins);g.traverse(o=>{if(o.isMesh)o.userData.noBatch=true});FUNG.push({P,a:k/8*6.283,FX,FZ,RR})}
