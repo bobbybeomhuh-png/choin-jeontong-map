@@ -13,7 +13,7 @@ import {mulb,materials} from './sungnyemun.js';
 import {buildHall} from './hallkit.js';
 import {plantWillow} from './treekit.js';
 
-export function buildNamseok(G,S,spots,{TOUCH=false,mini=false}={}){
+export function buildNamseok(G,S,spots,{TOUCH=false,mini=false,ox=0,oz=0,gate=true}={}){/* 12/26 ox,oz: 다른 마당에 옮겨 놓을 때 둘레 정리(clear) 자리도 같이 옮김 */
  const r=mulb(77),NG=new THREE.Group();NG.userData.grade='자료';G.add(NG);
  const L=80.85,W=4.1,N=26,SP=L/(N-1),Z0=41,Z1=Z0+L,TOP=1.9,X0=-170,X1=170;
  /* 땅 높이(제방 단면): 남문(z36) 밖 둑을 올라 다리 머리, 강바닥 0, 건너편 둑 */
@@ -98,7 +98,7 @@ export function buildNamseok(G,S,spots,{TOUCH=false,mini=false}={}){
  {const yt=ph('yard.jpg',1,1);const ym=mat(yt,[1.45,1.33,1.1]);yt.repeat.set(3.4/2.4,30/2.4);const pth=add(new THREE.PlaneGeometry(3.4,30).rotateX(-Math.PI/2),ym,{cast:false,grade:'-'});pth.position.set(0,.02,Z1+5.2+15);
   if(!mini){placeHanok(NG,S,'choga1',-11,Z1+15,Math.PI/2,{TOUCH});placeHanok(NG,S,'sarang',12,Z1+17,-Math.PI/2,{TOUCH});placeHanok(NG,S,'choga1',-9.5,Z1+29,Math.PI/2,{TOUCH})}}
  /* ---------- 청남문(淸南門): 청주읍성 남문. 남석교는 이 문 밖에서 시작. 1911년 무렵 성과 함께 헐려 모습은 다른 읍성 남문(해미읍성 진남문 등)을 본떠 지음 ---------- */
- {const GW=12,GD=5.2,AW=3.6,AH=3.1,TOPY=4.3,zf=36.0;const ft=ph('fortwall.jpg',1/3.2,1/3.2);const fm=mat(ft,[1.0,1.0,1.02],{roughness:.95});
+ if(gate){const GW=12,GD=5.2,AW=3.6,AH=3.1,TOPY=4.3,zf=36.0;const ft=ph('fortwall.jpg',1/3.2,1/3.2);const fm=mat(ft,[1.0,1.0,1.02],{roughness:.95});
   const sh=new THREE.Shape();sh.moveTo(-GW/2,0);sh.lineTo(-AW/2,0);sh.lineTo(-AW/2,AH);sh.absarc(0,AH,AW/2,Math.PI,0,true);sh.lineTo(AW/2,0);sh.lineTo(GW/2,0);sh.lineTo(GW/2-.25,TOPY);sh.lineTo(-GW/2+.25,TOPY);sh.closePath();
   const geo=new THREE.ExtrudeGeometry(sh,{depth:GD,bevelEnabled:false,curveSegments:28});geo.translate(0,0,zf-GD);const gm=add(geo,fm,{grade:'추정'});
   const tm=new THREE.MeshStandardMaterial({color:0x8d877c,roughness:.95});const tp=new THREE.Mesh(new THREE.BoxGeometry(GW-.5,.14,GD),tm);tp.position.set(0,TOPY+.07,zf-GD/2);tp.userData.grade='추정';NG.add(tp);
@@ -142,7 +142,7 @@ export function buildNamseok(G,S,spots,{TOUCH=false,mini=false}={}){
  spots.push({x:W/2+1.4,y:TOP,z:Z0-2.2,r:1.8,t:'고려견',g:'추정',gs:'다리 머리 양쪽 2기씩 4기라는 자리는 기록대로. 모습은 남은 세 기를 본뜬 작품 속 고려견을 깎아 지음',
   h:'남석교 다리 머리 양쪽에 두 마리씩, 모두 네 마리가 서 있던 돌 개예요. 정식 이름은 「남석교 석조견상」, 흔히 "고려견"이라 불러요. 다리 난간 끝 돌기둥(법수) 위에서 다리를 건너는 사람들을 지켰지요. 지금은 세 마리가 남아 있어요. 충북대박물관에 한 마리(윗부분이 깨짐), 청주대 용암사에 두 마리가 있어요. (출처: 디지털청주문화대전)'});
  /* 바깥 숲·바위가 강바닥과 둑 위에 나지 않게: 처음 몇 초 동안 이 구역의 들러리 물체를 걷어 냄 */
- const inZ=(x,z)=>x>X0-5&&x<X1+5&&z>35.6&&z<Z1+6;let tt=0,pass=0;
+ const inZ=(x,z)=>{x-=ox;z-=oz;return x>X0-5&&x<X1+5&&z>35.6&&z<Z1+6};let tt=0,pass=0;
  const clear=()=>{const sc=NG.parent&&NG.parent.parent;if(!sc)return;const m4=new THREE.Matrix4(),p=new THREE.Vector3(),q4=new THREE.Quaternion(),s=new THREE.Vector3(),wp=new THREE.Vector3();
   sc.traverse(o=>{let a=o;while(a){if(a===NG||a===G)return;a=a.parent}
    if(o.isInstancedMesh){for(let i=0;i<o.count;i++){o.getMatrixAt(i,m4);m4.decompose(p,q4,s);p.applyMatrix4(o.matrixWorld);if(inZ(p.x,p.z)&&p.y<8){s.set(0,0,0);m4.compose(p.applyMatrix4(new THREE.Matrix4().copy(o.matrixWorld).invert()),q4,s);o.setMatrixAt(i,m4);o.instanceMatrix.needsUpdate=true}}}

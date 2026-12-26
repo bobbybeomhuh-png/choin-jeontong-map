@@ -13,6 +13,7 @@ import {buildMarket} from './market.js';
 import {stonePagoda,stoneLantern} from './stonekit.js';
 import {curvedRoof} from './hallkit.js';
 import {fortWall,archGate} from './seongkit.js';
+import {buildNamseok} from './namseok.js';
 export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.Group();const solids=[],cam=[],spots=[];const r=mulb(2027);const TOUCH=matchMedia('(pointer:coarse)').matches;
  const tl=new THREE.TextureLoader();
  const ph=(f,rx,ry)=>{const t=tl.load(new URL('../textures/photo/'+f,import.meta.url).href);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;t.repeat.set(rx,ry);return t};
@@ -192,7 +193,7 @@ export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.G
   fortWall(G,solids,[[GX+GW/2-.3,WZ,0],[214,WZ,0]],{H:WH,T:4,batter:.3,par:true,out:-1});
   const ag=archGate(G,solids,GX,WZ,0,{W:GW,H:WH+.6,T:6,aw:3.8,ah:4.2,par:false,door:true});ag.group.traverse(e=>{if(e.isMesh){e.castShadow=true;cam.push(e)}});
   const n0=solids.length;const h=buildHall({mini,solids,light:false,x:GX,z:WZ,ry:0,W:10.2,D:5.4,nx:3,nz:2,FY:.3,PH:3,roof:'hip',name:'淸南門',pillar:0x8a3a26,bracket:'ik',front:'open',back:'open',left:'open',right:'open',rail:true,stairs:'none',roofScale:1});h.group.position.y+=ag.top;G.add(h.group);h.group.traverse(e=>{if(e.isMesh)cam.push(e)});for(let i=n0;i<solids.length;i++){const o=solids[i];if(o.y0!=null){o.y0+=ag.top;o.y1+=ag.top}}
-  flat(12,30,GX,WZ+18,M(0xa89878,{map:ph('yard2.jpg',2,5)}),.03);/* 문 밖으로 이어지는 길(옛 장터 쪽) */
+  /* 문 밖 길은 남석교 둑으로 바로 이어짐 */
   spots.push({x:GX,y:0,z:WZ-7,r:3.2,t:'청남문',g:'추정',gs:'읍성 남문 자리(성안 큰길 남쪽 끝)와 성 높이 4~5m는 기록(청주읍성도·1913 지적원도). 문루·홍예 모양은 다른 읍성 남문을 참고해 지음',h:'청주읍성의 남문, 청남문이에요. 문을 나서면 장이 서던 남문 밖 장터와 남석교로 이어졌어요. 1911년 무렵 성벽과 함께 헐렸어요.'});
   spots.push({x:PX0+8,y:0,z:50,r:3,t:'읍성 서벽',g:'추정',gs:'성벽 선은 1913 지적원도의 긴 네모꼴과 2013 복원 구간 자리를 따름. 돌 쌓은 결은 다른 읍성 참고',h:'청주읍성 서쪽 성벽이에요. 둘레 약 1.7km 성벽이 지금 성안길 일대를 둘러쌌어요.'})}
  /* ================= 12/26 성 안 관아와 민가: 청주목 동헌 청녕각(지금도 남은 건물, 정면 6칸·측면 4칸 팔작지붕)을 담장·대문과 함께 성안길 동북쪽에, 큰길 뒤편에 기와·초가 민가.
@@ -208,6 +209,12 @@ export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.G
   spots.push({x:CX,y:0,z:CZ+14,r:3.4,t:'청녕각',g:'추정',gs:'청주목 동헌 청녕각은 지금도 남은 건물(정면 6칸·측면 4칸 팔작지붕). 마당 안 자리는 어림, 담장·대문은 다른 관아 참고',h:'청주 목사가 일을 보던 동헌, 청녕각이에요. 성 안 관아 건물 가운데 지금까지 남은 귀한 건물이에요.'});
   for(const[k2,x,z,ry]of[['nongga',112,-62,0],['choga2',112,-40,0],['nongga',128,-50,Math.PI/2],['choga2',202,-8,Math.PI/2],['sarang',200,-70,0]])placeHanok(G,solids,k2,x,z,ry,{TOUCH,s:.85});
   spots.push({x:120,y:0,z:-30,r:3,t:'성 안 민가',g:'추정',gs:'조선 때 성 안에 관아와 함께 민가가 있었다는 것은 기록, 집 모양과 자리는 추정',h:'성 안에는 관아 둘레로 기와집과 초가가 모여 있었어요. 장은 성 밖에서 섰고요.'})}
+ /* ================= 12/26 남문 밖: 옛 장이 서던 길(초가 장옥·멍석 좌판)과 무심천 옛 물줄기를 건너던 남석교(기록 수치 그대로 만든 namseok 부품을 청남문 밖으로 옮김) ================= */
+ let NS=null;{const OX=146,OZ=59;const NSG=new THREE.Group();NSG.position.set(OX,0,OZ);G.add(NSG);const nS=[],nSp=[];NS=buildNamseok(NSG,nS,nSp,{TOUCH,mini,ox:OX,oz:OZ,gate:false});
+  for(const o of nS){if(o.x0!=null){o.x0+=OX;o.x1+=OX;o.z0+=OZ;o.z1+=OZ}solids.push(o)}for(const sp of nSp){sp.x+=OX;sp.z+=OZ;spots.push(sp)}
+  flat(420,130,20,224,M(0x6e8048,{map:ph('grass.jpg',60,18)}),0);
+  if(!mini)buildMarket(G,solids,[],[{x:138.5,z0:190,z1:214,face:1,k:3},{x:153.5,z0:190,z1:214,face:-1,k:3}],{seed:1530,mini});
+  spots.push({x:146,y:0,z:196,r:3,t:'남문 밖 장터',g:'추정',gs:'청주 장이 남문 밖에서 서서 남석교가 중요한 길목이었다는 것은 역사지리 연구(장터 자리는 남문 밖·서문 밖 기록이 엇갈림). 장옥 모양·줄은 추정',h:'조선 때 청주 장은 성 안이 아니라 남문 밖에서 섰어요. 장 보러 온 사람들이 남석교를 건너 드나들었어요.'})}
  /* ================= 압각수 소원 줄·영문 앞 달 포토존 (지금의 야행) =================
     2026 야행 반응 좋았던 「은행잎에 소원 쓰기」를 압각수 동쪽 줄에, 영문 비켜선 자리에 둥근 달 문 포토존(유산을 가리지 않게) */
  const WISH=[];
@@ -363,11 +370,11 @@ export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.G
   const TL=[];for(let i=0;i<600&&TL.length<150;i++){const x=PX0+4+r()*(PX1-PX0-8),z=PZ0+4+r()*(PZ1-PZ0-8);if(!free(x,z))continue;if(TL.some(t=>Math.hypot(t[0]-x,t[2]-z)<6.5))continue;TL.push([x,0,z,1.1+r()*.6,2.6+r()*.8,[0x5e7a34,0x6e8a3a,0x55703a][i%3]])}
   plantBroad(G,TL,{solids})}
 
- let tt=0;const tick=(P,dt)=>{const d=dt||.016;tt+=d;if(tt<10)DARK();/* LED 화면 천천히 흐름, 초롱 살랑 */for(let i=0;i<YH.lan.length;i++)YH.lan[i].rotation.z=Math.sin(tt*1.3+i*.7)*.06;
+ let tt=0;const tick=(P,dt)=>{const d=dt||.016;tt+=d;if(NS&&NS.tick&&P)try{NS.tick(d,{x:P.x-146,y:P.y,z:P.z-59})}catch(e){}if(tt<10)DARK();/* LED 화면 천천히 흐름, 초롱 살랑 */for(let i=0;i<YH.lan.length;i++)YH.lan[i].rotation.z=Math.sin(tt*1.3+i*.7)*.06;
   /* 움직이는 그림: 1초에 열 번 다시 그림 */for(const A of ANIM){A.acc+=d;if(A.acc>.1){A.acc=0;A.draw(A.q,A.w,A.h,tt);A.t.needsUpdate=true}}if(!YH.gOpen&&tt>1){let n=0;G.traverse(o=>{if(o.isMesh&&/Oedaemun_Mat_Gate(01|Handle01)/.test(o.name)){o.getWorldPosition(_gv);if(Math.abs(_gv.x-180)<8&&Math.abs(_gv.z+26)<6){o.visible=false;n++}}});if(n)YH.gOpen=1}/* 12/26 청녕각 대문 문짝 열어 둠 */if(YH.bn)YH.bn.rotation.z=Math.sin(tt*1.3)*.05;if(ANIM.city){const nt=window.__WX&&window.__WX.night;ANIM.city.opacity=nt?.03+.02*Math.sin(tt*.35):.12+.05*Math.sin(tt*.35)}for(const P of PEO)walkP(P,d);idleS(d);for(const F of FUNG){F.a+=d*.35;const g=F.P.g;g.position.set(F.FX+Math.cos(F.a)*F.RR,Math.abs(Math.sin(tt*6+F.a*3))*.12,F.FZ+Math.sin(F.a)*F.RR);g.rotation.y=Math.atan2(-Math.sin(F.a),Math.cos(F.a));if(F.P.arms)for(const A of F.P.arms)A.rotation.x=-.6+Math.sin(tt*8+F.a)*.35}for(let k=0;k<WISH.length;k+=1)WISH[k].rotation.z=Math.sin(tt*1.6+k)*.18;if(window.__WX&&window.__WX.night){nightOn();if(SHOPL.length&&SHOPL[0].emissiveIntensity===0){SHOPL[0].emissiveIntensity=1;SHOPL[0].opacity=.75;SHOPL[1].emissiveIntensity=1.5;if(SHOPL[2]){SHOPL[2].emissiveIntensity=1.4;SHOPL[3].opacity=1}}}};/* 늦게 붙는 지붕 부품도 어둡게 */
  const meta={quest:{t:'청주 야행 둘러보기',d:'망선루에서 철당간까지.',steps:[['망선루','망선루'],['압각수','압각수'],['병마절도사 영문','영문'],['철당간','철당간']]},
   title:'청주 야행',hint:'망선루, 압각수, 영문, 철당간을 둘러봐요.',
   nightLights:true,ibl:true,env:{plaza:null,beds:false,trees:false,treeAvoid:()=>true,sign:{x:-50,z:60,lines:['청주 야행','중앙공원과 철당간']}},
-  npc:[['science',[[14,-30],[30,-30],[30,-24],[14,-24]]],['painter',[[-46,-12],[-28,-12],[-28,-4],[-46,-4]]],['carpenter',[[140,10],[140,-10]]]],bounds:[-120,215,-75,100],level:()=>'청주 야행',camCap:()=>Infinity,fillAvoid:()=>true,tick,
+  npc:[['science',[[14,-30],[30,-30],[30,-24],[14,-24]]],['painter',[[-46,-12],[-28,-12],[-28,-4],[-46,-4]]],['carpenter',[[140,10],[140,-10]]]],bounds:[-120,215,-75,215],level:()=>'청주 야행',camCap:()=>Infinity,fillAvoid:()=>true,tick,
   mini:{S:1,ox:-25,oz:0,draw(g,X,Z,S){g.fillStyle='#7a944a';g.fillRect(0,0,300,300);g.fillStyle='#b8a888';g.fillRect(X(-120),Z(62),290*S,10*S);g.fillRect(X(140),Z(-75),12*S,150*S);g.fillStyle='#c0a890';g.fillRect(X(-57),Z(-45),40*S,43*S);g.fillStyle='#5a3a26';g.fillRect(X(MX-7),Z(MZ-4),14*S,8*S);g.fillRect(X(YX-5),Z(YZ-3),10*S,6*S);g.fillStyle='#d8b830';g.beginPath();g.arc(X(67),Z(10),6,0,7);g.fill();g.fillStyle='#333';g.fillRect(X(DX-2),Z(DZ-2),4,4)}}};
  return Object.assign({group:G,solids,cam,spots,spawn:{x:21.5,z:-24,yaw:Math.PI},size:{}},meta)}
