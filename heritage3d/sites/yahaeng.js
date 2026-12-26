@@ -43,8 +43,13 @@ export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.G
 
  /* ---------- 충청도병마절도사영 영문: 병영 정문, 2층 누문(1988년까지 청녕각으로 잘못 알려짐) ---------- */
  const YX=61,YZ=46;
- G.add(buildHall({x:YX,z:YZ,W:9.6,D:4.8,nx:3,nz:1,FY:.5,PH:2.6,loft:{h:3,stone:false},roof:'hip',name:'湖西雄府',pillar:0x8e3a2a,bracket:'ik',front:'open',back:'open',left:'wall',right:'wall',rail:true,stairs:'none',mini,solids,light:false}).group);
- spots.push({x:YX,y:0,z:YZ+4.6,r:2.6,t:'병마절도사 영문',g:'자료',gs:'2층 누문은 기록. 현판 글씨·치수는 사진 어림(추정)',h:'충청도 병마절도사가 있던 병영의 정문이에요. 지금 중앙공원 자리 전체가 옛 병영이었어요. 오래도록 청녕각으로 잘못 알려졌다가 1988년에 제 이름을 찾았어요.'});
+ G.add(buildHall({x:YX,z:YZ,W:9.6,D:5.4,nx:3,nz:2,FY:.3,PH:2.5,loft:{h:3.2,stone:false},roof:'hip',name:'正鵠樓',pillar:0x8e3a2a,bracket:'ik',front:'open',back:'open',left:'open',right:'open',rail:true,stairs:'none',mini,solids,light:false}).group);
+ /* 기록(국가유산 해설): 정면 3칸·측면 2칸 이익공 팔작, 네모진 높은 주춧돌 위 2층 누문, 아래층 가운데 칸에 문, 위층 우물마루·계자난간 */
+ {const SM=M(0xd8d2c4,{map:ph("gidan.jpg",.4,.6),roughness:.95});for(let i=0;i<=3;i++)for(let j=0;j<=2;j++){if(j===1&&i>0&&i<3)continue;const x=YX-4.8+i*3.2,z=YZ-2.7+j*2.7;const p=box(.62,.95,.62,SM);p.position.set(x,.3+.47,z);G.add(p)}
+  /* 가운데 칸 판문 두 짝(붉은 널문, 띠장·문고리), 반쯤 열림 */const PM=M(0x7a2e22,{roughness:.8}),IR=M(0x2a2420,{metalness:.5,roughness:.5});const dw=1.45,dh=2.6;
+  for(const sx of[-1,1]){const lf=new THREE.Group();lf.position.set(YX+sx*1.6,.3,YZ+2.7);lf.rotation.y=sx*-.55;const pl=box(dw,dh,.09,PM);pl.position.set(-sx*dw/2,dh/2+.05,0);lf.add(pl);for(const y of[.5,1.35,2.2]){const t=box(dw*.96,.1,.05,M(0x5e2218));t.position.set(-sx*dw/2,y,.07);lf.add(t)}const rg=new THREE.Mesh(new THREE.TorusGeometry(.08,.015,6,12),IR);rg.position.set(-sx*(dw-.18),1.3,.1);lf.add(rg);G.add(lf)}
+  const lin=box(3.3,.22,.25,M(0x8e3a2a));lin.position.set(YX,3.0,YZ+2.7);G.add(lin);const th=box(3.1,.14,.3,M(0x8a8478));th.position.set(YX,.37,YZ+2.7);G.add(th)}
+ spots.push({x:YX,y:0,z:YZ+4.6,r:2.6,t:'병마절도사 영문',g:'자료',gs:'정면 3칸·측면 2칸 2층 누문, 아래층 가운데 문, 위층 계자난간은 기록. 현판 正鵠樓는 기사 이름, 치수는 어림(추정)',h:'충청도 병마절도사가 있던 병영의 정문이에요. 지금 중앙공원 자리 전체가 옛 병영이었어요. 오래도록 청녕각으로 잘못 알려졌다가 1988년에 제 이름을 찾았어요.'});
 
  /* ---------- 압각수: 기존 부품(높이 23.5m) ---------- */
  buildApgaksu(G,solids,spots,{AX:67,AZ:10,TOUCH,mini});
