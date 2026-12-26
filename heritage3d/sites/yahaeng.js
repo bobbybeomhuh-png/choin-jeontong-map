@@ -37,7 +37,7 @@ export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.G
  const MX=21.5,MZ=-55;
  const MSL=buildHall({x:MX,z:MZ,W:14.4,D:7.2,nx:5,nz:3,FY:.45,PH:2.7,loft:{h:2.7,stone:false},roof:'hip',name:'望仙樓',pillar:0x4a3424,bare:true,bae:false,bracket:'ik',front:'open',back:'open',left:'open',right:'open',rail:true,stairs:'none',inner:true,mini,solids,light:false}).group;G.add(MSL);
  /* 현장 사진 대조: 망선루 나무는 오래 기름 먹인 짙은 고동색(거의 흑갈색) → 나무 재질만 복제해 어둡게(공용 재질은 그대로) */
- {const H=new THREE.Color(),hs={},done=new Map();MSL.traverse(o=>{if(!o.isMesh)return;const f=m=>{if(!m||!m.color)return m;if(done.has(m))return done.get(m);m.color.getHSL(hs);let n=m;if(hs.h>.02&&hs.h<.13&&hs.s>.18){n=m.clone();n.color.multiplyScalar(.5);n.color.offsetHSL(0,-.12,0)}done.set(m,n);return n};o.material=Array.isArray(o.material)?o.material.map(f):f(o.material)})}
+ const OUTM=new WeakSet();const DARK=()=>{const hs={},done=DARK.done||(DARK.done=new Map());MSL.traverse(o=>{if(!o.isMesh)return;o.userData.noBatch=true;const f=m=>{if(!m||!m.color||OUTM.has(m))return m;if(done.has(m))return done.get(m);m.color.getHSL(hs);let n=m;if(hs.h>.02&&hs.h<.13&&hs.s>.18){n=m.clone();n.color.multiplyScalar(.5);n.color.offsetHSL(0,-.12,0)}else if(m.map&&m.emissive&&m.emissiveIntensity>0){/* 서까래·개판(그림 재질+자체광) */n=m.clone();n.color.multiplyScalar(.36);n.emissiveIntensity*=.2}else if(m.isMeshBasicMaterial&&hs.l>.5){n=m.clone();n.color.multiplyScalar(.4)}else if(hs.l>.42&&hs.s<.25){/* 흰 용마루·밝은 기단 → 현장처럼 짙은 회색 */n=m.clone();n.color.multiplyScalar(m.map?.6:.42)}done.set(m,n);OUTM.add(n);return n};o.material=Array.isArray(o.material)?o.material.map(f):f(o.material);/* 지붕 위 밝은 용마루·마루(현장: 짙은 회색) */const m=o.material;if(!Array.isArray(m)&&m.color&&!m.map&&!m.userData.rdg){m.color.getHSL(hs);if(hs.s<.2&&hs.l>.24){const wp=new THREE.Vector3();o.getWorldPosition(wp);if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();const yb=o.geometry.boundingBox.min.y+wp.y;if(yb>6.4){const n=m.clone();n.color.set(0x3c3d40);n.userData.rdg=1;OUTM.add(n);o.material=n}}}})};DARK();
  /* 옆 나무 계단(동쪽, 앞에서 뒤로 오름) */if(!mini){const wm=M(0x4e3826,{roughness:.85});const n=14,H=3.15;for(let i=0;i<n;i++){const s=box(1.3,.06,.34,wm);s.position.set(MX+7.2+1.1,.45+H*(i+1)/n,MZ+4.4-i*.3);G.add(s)}for(const dx of[-.68,.68]){const L=Math.hypot(n*.3,H);const sb=box(.1,.3,L,wm);sb.position.set(MX+8.3+dx,.45+H/2,MZ+4.4-n*.15);sb.rotation.x=Math.atan2(H,n*.3);G.add(sb)}}
  spots.push({x:MX,y:0,z:MZ+6.2,r:2.8,t:'망선루',g:'자료',gs:'정면 5칸·측면 3칸 2층 팔작지붕(국가유산 기록). 치수는 현장 사진 어림',h:'옛 이름은 취경루, 청주 객사 동쪽에 있던 누각이에요. 1923년 헐릴 뻔했을 때 청주 시민들이 제일교회로 옮겨 지켰고, 2000년에 이 자리로 옮겨 다시 세웠어요. 2027 야행 「위대한 사수」의 주인공이에요.'});
 
@@ -66,7 +66,7 @@ export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.G
   const TL=[];for(let i=0;i<600&&TL.length<150;i++){const x=PX0+4+r()*(PX1-PX0-8),z=PZ0+4+r()*(PZ1-PZ0-8);if(!free(x,z))continue;if(TL.some(t=>Math.hypot(t[0]-x,t[2]-z)<6.5))continue;TL.push([x,0,z,1.1+r()*.6,2.6+r()*.8,[0x5e7a34,0x6e8a3a,0x55703a][i%3]])}
   plantBroad(G,TL,{solids})}
 
- const tick=()=>{};
+ let tt=0;const tick=(P,dt)=>{tt+=dt||.016;if(tt<10)DARK()};/* 늦게 붙는 지붕 부품도 어둡게 */
  const meta={quest:{t:'청주 야행 둘러보기',d:'망선루에서 철당간까지.',steps:[['망선루','망선루'],['압각수','압각수'],['병마절도사 영문','영문'],['철당간','철당간']]},
   title:'청주 야행',hint:'망선루, 압각수, 영문, 철당간을 둘러봐요.',
   ibl:true,env:{plaza:null,beds:false,trees:false,treeAvoid:()=>true,sign:{x:-50,z:60,lines:['청주 야행','중앙공원과 철당간']}},
