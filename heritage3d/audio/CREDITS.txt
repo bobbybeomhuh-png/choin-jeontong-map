@@ -1,0 +1,4 @@
+heritage3d 소리 출처 (2026-12-26)
+footstep_*.ogg: Kenney (kenney.nl) RPG Audio / Impact Sounds, CC0
+amb_wind.ogg, amb_birds.ogg: OpenGameArt park-ambiences, CC0
+bgm_*.ogg: ACE-Step 1.5 XL(로컬 ComfyUI, 무료 라이선스)로 직접 만든 연주
