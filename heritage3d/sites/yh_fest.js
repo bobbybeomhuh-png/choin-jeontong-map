@@ -125,7 +125,10 @@ export function festFX(G,o={}){
    {p:fromCanvas(q=>{q.lineWidth=5;q.beginPath();q.moveTo(20,48);q.quadraticCurveTo(100,28,180,48);q.lineTo(150,30);q.lineTo(50,30);q.closePath();q.stroke();q.beginPath();q.moveTo(60,30);q.lineTo(140,30);q.lineTo(120,18);q.lineTo(80,18);q.closePath();q.stroke();for(let i=0;i<6;i++){q.fillRect(44+i*22,50,5,40)}q.fillRect(36,68,128,4);q.fillRect(30,90,140,5)}),c:[1,.55,.3]},/* 망선루 */
    {p:fromCanvas(q=>{for(let i=0;i<10;i++){q.fillRect(92,8+i*8.4,16,6.4)}q.fillRect(80,90,40,8);q.fillRect(118,10,4,30)}),c:[1,.9,.6]},/* 철당간 */
    {p:fromCanvas(q=>{q.beginPath();q.moveTo(100,90);q.bezierCurveTo(20,50,40,5,100,30);q.bezierCurveTo(160,5,180,50,100,90);q.fill()}),c:[1,.35,.5]},/* 하트 */
-   {p:fromCanvas(txt('빛나는 유산',40)),c:[.5,1,.8]}];
+   {p:fromCanvas(txt('빛나는 유산',40)),c:[.5,1,.8]},
+   {p:fromCanvas(q=>{q.font='900 92px "Malgun Gothic",serif';q.textAlign='center';q.textBaseline='middle';q.fillText('福',100,54)}),c:[1,.4,.25]},/* 복 */
+   {p:fromCanvas(q=>{q.lineCap='round';q.lineWidth=9;q.beginPath();for(let x=22;x<=170;x+=2){const y=52+18*Math.sin((x-22)*.055);x===22?q.moveTo(x,y):q.lineTo(x,y)}q.stroke();q.lineWidth=4;for(let x=30;x<165;x+=12){const y=52+18*Math.sin((x-22)*.055);q.beginPath();q.moveTo(x,y-5);q.lineTo(x+4,y-14);q.stroke()}q.beginPath();q.ellipse(176,40,14,10,-.3,0,7);q.fill();q.beginPath();q.moveTo(182,32);q.lineTo(192,16);q.moveTo(174,31);q.lineTo(178,14);q.stroke();q.beginPath();q.arc(196,58,5,0,7);q.fill()}),c:[.4,1,.65]},/* 용 */
+   {p:fromCanvas(txt('위대한 사수',40)),c:[1,.85,.5]}];
   const dp=new Float32Array(ND*3),dc=new Float32Array(ND*3),cur=new Float32Array(ND*3);for(let i=0;i<ND;i++){cur[i*3]=DR.x+(Math.random()-.5)*W0;cur[i*3+1]=DR.y;cur[i*3+2]=DR.z+(Math.random()-.5)*20}
   const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.BufferAttribute(dp,3));dg.setAttribute('color',new THREE.BufferAttribute(dc,3));dg.boundingSphere=new THREE.Sphere(new THREE.Vector3(DR.x,DR.y+H0/2,DR.z),W0);
   const dm=new THREE.PointsMaterial({size:2.1,map:glowTex(),vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false,toneMapped:false});const DP=new THREE.Points(dg,dm);F.add(DP);
