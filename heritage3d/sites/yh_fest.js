@@ -15,7 +15,7 @@ export function festFX(G,o={}){
  const B=[];for(let b=0;b<NB;b++)B.push({st:0,t:0});/* st 0 쉼, 1 올라감, 2 터짐 */
  const SITES=o.sites||[[10,-20],[60,-40],[147,-60],[147,20],[100,-90],[-30,-40],[147,100]];
  let nextT=2,shots=0;
- const launch=()=>{const b=B.findIndex(x=>x.st===0);if(b<0)return;const s=SITES[(r()*SITES.length)|0];const X=s[0]+(r()-.5)*30,Z=s[1]+(r()-.5)*30;const bb=B[b];bb.st=1;bb.t=0;bb.x=X;bb.z=Z;bb.y=2;bb.vy=55+r()*10;bb.top=72+r()*30;bb.kind=(r()*4)|0;bb.c1=PAL[(r()*PAL.length)|0];bb.c2=PAL[(r()*PAL.length)|0];
+ const launch=(at)=>{const b=B.findIndex(x=>x.st===0);if(b<0)return;const s=at||SITES[(r()*SITES.length)|0];const X=s[0]+(r()-.5)*30,Z=s[1]+(r()-.5)*30;const bb=B[b];bb.st=1;bb.t=0;bb.x=X;bb.z=Z;bb.y=2;bb.vy=55+r()*10;bb.top=72+r()*30;bb.kind=(r()*4)|0;bb.c1=PAL[(r()*PAL.length)|0];bb.c2=PAL[(r()*PAL.length)|0];
   /* 올라가는 꼬리: 첫 알 하나만 씀 */const i=b*NP;pos[i*3]=X;pos[i*3+1]=2;pos[i*3+2]=Z;col.set([1,.8,.5],i*3);for(let k=1;k<NP;k++){pos[(i+k)*3+1]=-9999;life[i+k]=0}};
  const burst=bb=>{const b=B.indexOf(bb),i0=b*NP;bb.st=2;bb.t=0;const sp=bb.kind===2?18:27+r()*9;flA=1;fl.position.set(bb.x,bb.y,bb.z);fl.material.color.setRGB(bb.c1[0],bb.c1[1],bb.c1[2]);
   for(let k=0;k<NP;k++){const i=i0+k;let vx,vy,vz;if(bb.kind===1){/* 고리 */const a=k/NP*Math.PI*2;vx=Math.cos(a);vy=Math.sin(a)*.25+(r()-.5)*.08;vz=Math.sin(a);}else{const u=r()*2-1,a=r()*Math.PI*2,s=Math.sqrt(1-u*u);vx=s*Math.cos(a);vy=u;vz=s*Math.sin(a)}const m=sp*(bb.kind===1?1:.75+r()*.35);
@@ -130,8 +130,17 @@ export function festFX(G,o={}){
   dTick=(d,tt)=>{const per=9,k=Math.floor(tt/per)%SH.length,S0=SH[k],u=(tt%per);const twk=u<2?1:0;for(let i=0;i<ND;i++){const p=S0.p[i];const tx=DR.x+p[0]*W0,ty=DR.y+H0/2+p[1]*H0,tz=DR.z+Math.sin(i*1.7)*.6;const f=1-Math.pow(.05,d);cur[i*3]+=(tx-cur[i*3])*f*1.4;cur[i*3+1]+=(ty-cur[i*3+1])*f*1.4;cur[i*3+2]+=(tz-cur[i*3+2])*f*1.4;
     dp[i*3]=cur[i*3]+Math.sin(tt*2+i)*.08;dp[i*3+1]=cur[i*3+1]+Math.cos(tt*1.7+i)*.08;dp[i*3+2]=cur[i*3+2];const tw=1.25+.3*Math.sin(tt*6+i*3.1);const c=S0.c;dc[i*3]=c[0]*tw;dc[i*3+1]=c[1]*tw;dc[i*3+2]=c[2]*tw}
    dg.attributes.position.needsUpdate=true;dg.attributes.color.needsUpdate=true}}
+ /* ---------- ⑪ 철당간 빛 나선: 두 줄 빛 알갱이가 당간을 감고 하늘로 오르고, 발밑에 빛 고리가 퍼짐 ---------- */
+ const DG=o.dang;let gTick=()=>{};if(DG){const NG=180,gp=new Float32Array(NG*3),gc=new Float32Array(NG*3);const gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.BufferAttribute(gp,3));gg.setAttribute('color',new THREE.BufferAttribute(gc,3));gg.boundingSphere=new THREE.Sphere(new THREE.Vector3(DG.x,DG.h/2,DG.z),DG.h);
+  const gm=new THREE.PointsMaterial({size:.7,map:glowTex(),vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false});F.add(new THREE.Points(gg,gm));
+  const rg=new THREE.RingGeometry(.9,1.25,48);rg.rotateX(-Math.PI/2);const RM=[];for(let i=0;i<3;i++){const m=new THREE.MeshBasicMaterial({color:0xffc060,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false,side:THREE.DoubleSide});const r0=new THREE.Mesh(rg,m);r0.position.set(DG.x,.06,DG.z);F.add(r0);RM.push(r0)}
+  gTick=(d,tt)=>{for(let i=0;i<NG;i++){const s2=i%2,u=((i>>1)/(NG/2)+tt*.12)%1,y=u*DG.h*1.15,a=u*Math.PI*14+s2*Math.PI+tt*1.5,rr=.75+.2*Math.sin(u*9);gp[i*3]=DG.x+Math.cos(a)*rr;gp[i*3+1]=y;gp[i*3+2]=DG.z+Math.sin(a)*rr;const br=Math.min(1,(1-u)*3)*(1.1+.3*Math.sin(tt*8+i));gc[i*3]=br;gc[i*3+1]=br*(s2?.5:.78);gc[i*3+2]=br*(s2?.25:.35)}gg.attributes.position.needsUpdate=true;gg.attributes.color.needsUpdate=true;
+   for(let i=0;i<3;i++){const u=((tt*.45)+i/3)%1;RM[i].scale.setScalar(1+u*9);RM[i].material.opacity=(1-u)*.6}}}
+ /* ---------- ⑫ 다가가면 반응: 빛 대문을 지나거나 철당간·무대 앞에 서면 바로 위에서 불꽃이 연달아 터짐 ---------- */
+ const TRIG=[...(o.arches||[]).map(([x,z])=>({x,z,r:6,msg:'빛 대문을 지났어요! 청주 야행에 오신 걸 환영해요.'})),...(DG?[{x:DG.x,z:DG.z,r:9,msg:'철당간 위로 축하 불꽃이 올라가요.'}]:[]),...(ST?[{x:ST.x,z:ST.z+6,r:7,msg:'무대 앞이에요. 불꽃과 레이저가 함께 춤춰요.'}]:[])];
+ const trTick=(d,P)=>{if(!P)return;for(const T of TRIG){T.cd=(T.cd||0)-d;const inn=Math.hypot(P.x-T.x,P.z-T.z)<T.r;if(inn&&!T.in&&T.cd<=0){T.cd=25;let k=0;const fire=()=>{launch([T.x+(r()-.5)*24,T.z-18+(r()-.5)*16]);if(++k<4)setTimeout(fire,350)};fire();if(window.__HINT)window.__HINT(T.msg,3500)}T.in=inn}};
  /* 시험용 끄기: ?fxoff=fw,lan,beam,road */const OFF={};try{for(const k of(new URLSearchParams(location.search).get('fxoff')||'').split(','))if(k)OFF[k]=1}catch(e){}if(OFF.beam)for(const B of BM){B.b.visible=false;B.h.visible=false}
  let vis=null,warm=0;
- const tick=(d,tt,night,P)=>{if(night!==vis){vis=night;F.visible=night}if(!night)return;d=Math.min(d,.05);if(o.fwtest&&!warm){warm=1;/* 시험 사진용: 몇 초 미리 돌려 불꽃이 하늘에 떠 있게 */for(let i=0;i<64;i++)fwTick(.05,true);for(let i=0;i<90;i++)dTick(.05,i*.05)}const X=OFF;if(!X.fw)fwTick(d,true);if(!X.lan)lanTick(d,tt);uTick(d,tt);if(!X.beam)beamTick(d,tt,P);wTick(d,tt);sTick(d,tt,P);myTick(d,tt);if(!X.road)rTick(d,tt);hTick(d,tt);dTick(d,tt)};
+ const tick=(d,tt,night,P)=>{if(night!==vis){vis=night;F.visible=night}if(!night)return;d=Math.min(d,.05);if(o.fwtest&&!warm){warm=1;/* 시험 사진용: 몇 초 미리 돌려 불꽃이 하늘에 떠 있게 */for(let i=0;i<64;i++)fwTick(.05,true);for(let i=0;i<90;i++)dTick(.05,i*.05)}const X=OFF;if(!X.fw)fwTick(d,true);if(!X.lan)lanTick(d,tt);uTick(d,tt);if(!X.beam)beamTick(d,tt,P);wTick(d,tt);sTick(d,tt,P);myTick(d,tt);if(!X.road)rTick(d,tt);hTick(d,tt);dTick(d,tt);gTick(d,tt);trTick(d,P)};
  return {group:F,tick,launch,myLan,get st(){return {nextT,shots,vis,b:B.map(x=>x.st).join("")}}};
 }
