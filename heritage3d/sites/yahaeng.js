@@ -12,6 +12,7 @@ import {buildApgaksu} from './apgaksu.js';
 import {buildMarket} from './market.js';
 import {stonePagoda,stoneLantern} from './stonekit.js';
 import {curvedRoof} from './hallkit.js';
+import {fortWall,archGate} from './seongkit.js';
 export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.Group();const solids=[],cam=[],spots=[];const r=mulb(2027);const TOUCH=matchMedia('(pointer:coarse)').matches;
  const tl=new THREE.TextureLoader();
  const ph=(f,rx,ry)=>{const t=tl.load(new URL('../textures/photo/'+f,import.meta.url).href);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;t.repeat.set(rx,ry);return t};
@@ -59,7 +60,7 @@ export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.G
  buildApgaksu(G,solids,spots,{AX:67,AZ:10,TOUCH,mini});
 
  /* ---------- 청주읍성 서벽(2013 시민이 찾은 성돌로 복원 35m, 공원 서쪽) ---------- */
- {const FT=ph('fortwall.jpg',7,1);const fw=box(1.2,3.6,35,M(0xb0a898,{map:FT}));fw.position.set(PX0+3,1.8,4);G.add(fw);S(PX0+2.3,PX0+3.7,-9,3.6,-13.5,21.5);
+ {const FT=ph('fortwall.jpg',7,1);const fw=box(1.2,3.6,35,M(0xb0a898,{map:FT}));fw.position.set(PX0+3,1.8,4);/* 12/26 읍성 서벽이 같은 선을 지나 옛 판 성벽은 뺌 */
   const cap=box(1.5,.25,35.2,M(0x9a9284));cap.position.set(PX0+3,3.72,4);G.add(cap);
   spots.push({x:PX0+6,y:0,z:4,r:2.6,t:'읍성 성돌',g:'자료',gs:'2013년 시민 성돌 찾기, 중앙공원 서쪽 35m 복원(당시 기사)',h:'1911년 읍성이 헐리며 성돌은 하수구와 집 담장으로 흩어졌어요. 2013년 청주 시민들이 집집마다 성돌을 찾아 와 이 성벽을 다시 쌓았어요.'})}
 
@@ -183,6 +184,17 @@ export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.G
   for(const[[x0,z0],[x1,z1]]of segs){const L=Math.hypot(x1-x0,z1-z0),ux=(x1-x0)/L,uz=(z1-z0)/L;for(let d=0;d<L;d+=.9){if(rr()<.35)continue;const sd=rr()<.5?-1:1,o=2.35+rr()*.6;pts.push([x0+ux*d-uz*sd*o,z0+uz*d+ux*sd*o])}}
   const IM=new THREE.InstancedMesh(bg,bm,pts.length*2);const m4=new THREE.Matrix4(),q4=new THREE.Quaternion(),e=new THREE.Euler(),sc=new THREE.Vector3();let n=0;
   for(const[x,z]of pts){const a0=rr()*3,s0=.7+rr()*.7;for(const da of[0,Math.PI/2]){e.set(0,a0+da,0);q4.setFromEuler(e);sc.set(s0,s0*(.8+rr()*.5),s0);m4.compose(new THREE.Vector3(x,0,z),q4,sc);IM.setMatrixAt(n++,m4)}}IM.userData.noBatch=true;G.add(IM)}
+ /* ================= 12/26 청주읍성: 남벽(z92)과 서벽(x-105, 2013 복원 성돌 자리와 같은 선), 성안길 끝에 청남문(홍예 석문+문루).
+   근거: 청주읍성도·1913 지적원도의 남북으로 긴 네모꼴, 높이 4~5m, 남문은 성안 큰길 남쪽 끝. 동벽·북벽은 마당 밖이라 짓지 않음. 문 모양은 다른 읍성 남문 참고(추정) ================= */
+ if(!mini){const WZ=92,GX=146,WH=4.6,GW=12;
+  fortWall(G,solids,[[PX0,-112,0],[PX0,WZ,0]],{H:WH,T:4,batter:.3,par:true,out:1});
+  fortWall(G,solids,[[PX0,WZ,0],[GX-GW/2+.3,WZ,0]],{H:WH,T:4,batter:.3,par:true,out:-1});
+  fortWall(G,solids,[[GX+GW/2-.3,WZ,0],[214,WZ,0]],{H:WH,T:4,batter:.3,par:true,out:-1});
+  const ag=archGate(G,solids,GX,WZ,0,{W:GW,H:WH+.6,T:6,aw:3.8,ah:4.2,par:false,door:true});ag.group.traverse(e=>{if(e.isMesh){e.castShadow=true;cam.push(e)}});
+  const n0=solids.length;const h=buildHall({mini,solids,light:false,x:GX,z:WZ,ry:0,W:10.2,D:5.4,nx:3,nz:2,FY:.3,PH:3,roof:'hip',name:'淸南門',pillar:0x8a3a26,bracket:'ik',front:'open',back:'open',left:'open',right:'open',rail:true,stairs:'none',roofScale:1});h.group.position.y+=ag.top;G.add(h.group);h.group.traverse(e=>{if(e.isMesh)cam.push(e)});for(let i=n0;i<solids.length;i++){const o=solids[i];if(o.y0!=null){o.y0+=ag.top;o.y1+=ag.top}}
+  flat(12,30,GX,WZ+18,M(0xa89878,{map:ph('yard2.jpg',2,5)}),.03);/* 문 밖으로 이어지는 길(옛 장터 쪽) */
+  spots.push({x:GX,y:0,z:WZ-7,r:3.2,t:'청남문',g:'추정',gs:'읍성 남문 자리(성안 큰길 남쪽 끝)와 성 높이 4~5m는 기록(청주읍성도·1913 지적원도). 문루·홍예 모양은 다른 읍성 남문을 참고해 지음',h:'청주읍성의 남문, 청남문이에요. 문을 나서면 장이 서던 남문 밖 장터와 남석교로 이어졌어요. 1911년 무렵 성벽과 함께 헐렸어요.'});
+  spots.push({x:PX0+8,y:0,z:50,r:3,t:'읍성 서벽',g:'추정',gs:'성벽 선은 1913 지적원도의 긴 네모꼴과 2013 복원 구간 자리를 따름. 돌 쌓은 결은 다른 읍성 참고',h:'청주읍성 서쪽 성벽이에요. 둘레 약 1.7km 성벽이 지금 성안길 일대를 둘러쌌어요.'})}
  /* ================= 압각수 소원 줄·영문 앞 달 포토존 (지금의 야행) =================
     2026 야행 반응 좋았던 「은행잎에 소원 쓰기」를 압각수 동쪽 줄에, 영문 비켜선 자리에 둥근 달 문 포토존(유산을 가리지 않게) */
  const WISH=[];
@@ -332,7 +344,7 @@ export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.G
   const idleS=(d)=>{for(const P of STAND){P.ph+=d*1.2;P.g.rotation.z=Math.sin(P.ph)*.02;if(P.arms)for(const A of P.arms)if(!A.userData.hold)A.rotation.x=Math.sin(P.ph*.7)*.05}};
  const walkP=(P,d)=>{P.u=((P.u+P.v*d)%P.L+P.L)%P.L;let u=P.u,pp=P.path;for(let k=1;k<pp.length;k++){const dx=pp[k][0]-pp[k-1][0],dz=pp[k][1]-pp[k-1][1],l=Math.hypot(dx,dz);if(u<=l||k===pp.length-1){const t=Math.min(1,u/l),nx=-dz/l,nz=dx/l;P.g.position.set(pp[k-1][0]+dx*t+nx*P.off,0,pp[k-1][1]+dz*t+nz*P.off);P.g.rotation.y=Math.atan2(dx*Math.sign(P.v),dz*Math.sign(P.v));break}u-=l}P.ph+=d*Math.abs(P.v)*5;const sw=Math.sin(P.ph);if(P.legs){P.legs[0].rotation.x=sw*.45;P.legs[1].rotation.x=-sw*.45}else P.g.rotation.z=sw*.025;for(let k=0;k<P.arms.length;k++){const A=P.arms[k];A.rotation.x=A.userData.hold?-.5:(k?sw:-sw)*(P.old?.25:.4)}P.g.position.y=Math.abs(Math.sin(P.ph))*.03};
  /* ================= 밤(야행 18~23시가 기본): 빛이 실제로 비추게 몇 곳에 등(성능 위해 8개) ================= */
- let NL=null;const nightOn=()=>{if(NL||mini)return;NL=[];for(const[x,y,z,c,i,dd]of[[MX,2,MZ+5,0x8aa8ff,26,16],[MX,5.4,-39.5,0xfff0d0,40,18],[-37,4,-23,0xffc880,30,30],[67,6,10,0xffd890,26,26],[YX,4,YZ+5,0xffb070,18,14],[146,4,-30,0xffc070,22,34],[146,4,30,0xffc070,22,34],[DX,8,DZ+2,0xffe0b0,18,16],[DX+30,3.2,DZ,0xffc070,16,18],[DX+39,3.5,DZ,0xffb050,10,9]]){const L=new THREE.PointLight(c,i,dd,1.6);L.position.set(x,y,z);G.add(L);NL.push(L)}};
+ let NL=null;const nightOn=()=>{if(NL||mini)return;NL=[];for(const[x,y,z,c,i,dd]of[[MX,2,MZ+5,0x8aa8ff,26,16],[MX,5.4,-39.5,0xfff0d0,40,18],[-37,4,-23,0xffc880,30,30],[67,6,10,0xffd890,26,26],[YX,4,YZ+5,0xffb070,18,14],[146,4,-30,0xffc070,22,34],[146,4,30,0xffc070,22,34],[DX,8,DZ+2,0xffe0b0,18,16],[DX+30,3.2,DZ,0xffc070,16,18],[DX+39,3.5,DZ,0xffb050,10,9],[146,3.2,86,0xffb060,22,16],[146,8.5,95,0xffd0a0,14,14],[146,3,99,0xffb060,14,14]]){const L=new THREE.PointLight(c,i,dd,1.6);L.position.set(x,y,z);G.add(L);NL.push(L)}};
  /* ---------- 나무: 공원 둘레 숲(항공사진 「나무 많음」 자리), 길과 마당은 비움 ---------- */
  if(!mini){const free=(x,z)=>!(x>-58&&x<-16&&z>-46&&z<-1)&&!(Math.abs(x+53.5)<5&&z>-2)&&!(z>-19&&z<-10&&x>-18&&x<46)&&!(x>44&&x<91&&z>-11&&z<59)&&!(x>3&&x<40&&z>-63&&z<-33)&&!(x>49&&x<77&&z>-47&&z<-21)&&!(Math.abs(x-PX0-3)<4&&z>-15&&z<23);
   const TL=[];for(let i=0;i<600&&TL.length<150;i++){const x=PX0+4+r()*(PX1-PX0-8),z=PZ0+4+r()*(PZ1-PZ0-8);if(!free(x,z))continue;if(TL.some(t=>Math.hypot(t[0]-x,t[2]-z)<6.5))continue;TL.push([x,0,z,1.1+r()*.6,2.6+r()*.8,[0x5e7a34,0x6e8a3a,0x55703a][i%3]])}
@@ -343,6 +355,6 @@ export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.G
  const meta={quest:{t:'청주 야행 둘러보기',d:'망선루에서 철당간까지.',steps:[['망선루','망선루'],['압각수','압각수'],['병마절도사 영문','영문'],['철당간','철당간']]},
   title:'청주 야행',hint:'망선루, 압각수, 영문, 철당간을 둘러봐요.',
   nightLights:true,ibl:true,env:{plaza:null,beds:false,trees:false,treeAvoid:()=>true,sign:{x:-50,z:60,lines:['청주 야행','중앙공원과 철당간']}},
-  npc:[['science',[[14,-30],[30,-30],[30,-24],[14,-24]]],['painter',[[-46,-12],[-28,-12],[-28,-4],[-46,-4]]],['carpenter',[[140,10],[140,-10]]]],bounds:[-120,205,-75,80],level:()=>'청주 야행',camCap:()=>Infinity,fillAvoid:()=>true,tick,
+  npc:[['science',[[14,-30],[30,-30],[30,-24],[14,-24]]],['painter',[[-46,-12],[-28,-12],[-28,-4],[-46,-4]]],['carpenter',[[140,10],[140,-10]]]],bounds:[-120,215,-75,100],level:()=>'청주 야행',camCap:()=>Infinity,fillAvoid:()=>true,tick,
   mini:{S:1,ox:-25,oz:0,draw(g,X,Z,S){g.fillStyle='#7a944a';g.fillRect(0,0,300,300);g.fillStyle='#b8a888';g.fillRect(X(-120),Z(62),290*S,10*S);g.fillRect(X(140),Z(-75),12*S,150*S);g.fillStyle='#c0a890';g.fillRect(X(-57),Z(-45),40*S,43*S);g.fillStyle='#5a3a26';g.fillRect(X(MX-7),Z(MZ-4),14*S,8*S);g.fillRect(X(YX-5),Z(YZ-3),10*S,6*S);g.fillStyle='#d8b830';g.beginPath();g.arc(X(67),Z(10),6,0,7);g.fill();g.fillStyle='#333';g.fillRect(X(DX-2),Z(DZ-2),4,4)}}};
  return Object.assign({group:G,solids,cam,spots,spawn:{x:21.5,z:-24,yaw:Math.PI},size:{}},meta)}
