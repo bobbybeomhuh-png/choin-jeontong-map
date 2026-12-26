@@ -112,8 +112,26 @@ export function festFX(G,o={}){
   hTick=(d,tt)=>{const beat=Math.pow(Math.max(0,Math.sin(tt*Math.PI*2*1.1)),5),mode=Math.floor(tt/7)%3;for(const u of U){let c,op;
    if(mode===0){c=HP[(Math.floor(tt/1.8))%5];op=.18+.1*Math.sin(tt*2+u.i)}else if(mode===1){c=HP[(u.i+Math.floor(tt*2))%5];op=.12+.3*((u.i+Math.floor(tt*4))%6===0?1:.2)}else{c=HP[u.i%5];op=.12+.28*beat}
    u.m.color.setRGB(c[0],c[1],c[2]);u.m.opacity=op;u.f.material.color.copy(u.m.color)}}}
+ /* ---------- ⑩ 드론 쇼: 하늘의 빛 400개가 「청주 야행」·2027·망선루·철당간·하트로 차례로 바뀜 ---------- */
+ const DR=o.drone;let dTick=()=>{};if(DR){const ND=750,W0=DR.w,H0=DR.h;
+  const fromCanvas=(fn)=>{const c=document.createElement('canvas');c.width=200;c.height=100;const q=c.getContext('2d');q.fillStyle='#000';q.fillRect(0,0,200,100);q.fillStyle='#fff';q.strokeStyle='#fff';fn(q);const im=q.getImageData(0,0,200,100).data;const pts=[];for(let y=0;y<100;y+=2)for(let x=0;x<200;x+=2)if(im[(y*200+x)*4]>128)pts.push([x/200-.5,.5-y/100]);
+   const out=[];for(let i=0;i<ND;i++){const p=pts.length?pts[Math.floor(i*pts.length/ND)]:[0,0];out.push(p)}return out};
+  const txt=(t,sz)=>q=>{q.font='900 '+sz+'px "Malgun Gothic",sans-serif';q.textAlign='center';q.textBaseline='middle';q.fillText(t,100,52)};
+  const SH=[
+   {p:fromCanvas(txt('청주 야행',52)),c:[1,.8,.4]},
+   {p:fromCanvas(txt('2027',76)),c:[.4,.8,1]},
+   {p:fromCanvas(q=>{q.lineWidth=5;q.beginPath();q.moveTo(20,48);q.quadraticCurveTo(100,28,180,48);q.lineTo(150,30);q.lineTo(50,30);q.closePath();q.stroke();q.beginPath();q.moveTo(60,30);q.lineTo(140,30);q.lineTo(120,18);q.lineTo(80,18);q.closePath();q.stroke();for(let i=0;i<6;i++){q.fillRect(44+i*22,50,5,40)}q.fillRect(36,68,128,4);q.fillRect(30,90,140,5)}),c:[1,.55,.3]},/* 망선루 */
+   {p:fromCanvas(q=>{for(let i=0;i<10;i++){q.fillRect(92,8+i*8.4,16,6.4)}q.fillRect(80,90,40,8);q.fillRect(118,10,4,30)}),c:[1,.9,.6]},/* 철당간 */
+   {p:fromCanvas(q=>{q.beginPath();q.moveTo(100,90);q.bezierCurveTo(20,50,40,5,100,30);q.bezierCurveTo(160,5,180,50,100,90);q.fill()}),c:[1,.35,.5]},/* 하트 */
+   {p:fromCanvas(txt('빛나는 유산',40)),c:[.5,1,.8]}];
+  const dp=new Float32Array(ND*3),dc=new Float32Array(ND*3),cur=new Float32Array(ND*3);for(let i=0;i<ND;i++){cur[i*3]=DR.x+(Math.random()-.5)*W0;cur[i*3+1]=DR.y;cur[i*3+2]=DR.z+(Math.random()-.5)*20}
+  const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.BufferAttribute(dp,3));dg.setAttribute('color',new THREE.BufferAttribute(dc,3));dg.boundingSphere=new THREE.Sphere(new THREE.Vector3(DR.x,DR.y+H0/2,DR.z),W0);
+  const dm=new THREE.PointsMaterial({size:2.1,map:glowTex(),vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false,toneMapped:false});const DP=new THREE.Points(dg,dm);F.add(DP);
+  dTick=(d,tt)=>{const per=9,k=Math.floor(tt/per)%SH.length,S0=SH[k],u=(tt%per);const twk=u<2?1:0;for(let i=0;i<ND;i++){const p=S0.p[i];const tx=DR.x+p[0]*W0,ty=DR.y+H0/2+p[1]*H0,tz=DR.z+Math.sin(i*1.7)*.6;const f=1-Math.pow(.05,d);cur[i*3]+=(tx-cur[i*3])*f*1.4;cur[i*3+1]+=(ty-cur[i*3+1])*f*1.4;cur[i*3+2]+=(tz-cur[i*3+2])*f*1.4;
+    dp[i*3]=cur[i*3]+Math.sin(tt*2+i)*.08;dp[i*3+1]=cur[i*3+1]+Math.cos(tt*1.7+i)*.08;dp[i*3+2]=cur[i*3+2];const tw=1.25+.3*Math.sin(tt*6+i*3.1);const c=S0.c;dc[i*3]=c[0]*tw;dc[i*3+1]=c[1]*tw;dc[i*3+2]=c[2]*tw}
+   dg.attributes.position.needsUpdate=true;dg.attributes.color.needsUpdate=true}}
  /* 시험용 끄기: ?fxoff=fw,lan,beam,road */const OFF={};try{for(const k of(new URLSearchParams(location.search).get('fxoff')||'').split(','))if(k)OFF[k]=1}catch(e){}if(OFF.beam)for(const B of BM){B.b.visible=false;B.h.visible=false}
  let vis=null,warm=0;
- const tick=(d,tt,night,P)=>{if(night!==vis){vis=night;F.visible=night}if(!night)return;d=Math.min(d,.05);if(o.fwtest&&!warm){warm=1;/* 시험 사진용: 몇 초 미리 돌려 불꽃이 하늘에 떠 있게 */for(let i=0;i<64;i++)fwTick(.05,true)}const X=OFF;if(!X.fw)fwTick(d,true);if(!X.lan)lanTick(d,tt);uTick(d,tt);if(!X.beam)beamTick(d,tt,P);wTick(d,tt);sTick(d,tt,P);myTick(d,tt);if(!X.road)rTick(d,tt);hTick(d,tt)};
+ const tick=(d,tt,night,P)=>{if(night!==vis){vis=night;F.visible=night}if(!night)return;d=Math.min(d,.05);if(o.fwtest&&!warm){warm=1;/* 시험 사진용: 몇 초 미리 돌려 불꽃이 하늘에 떠 있게 */for(let i=0;i<64;i++)fwTick(.05,true);for(let i=0;i<90;i++)dTick(.05,i*.05)}const X=OFF;if(!X.fw)fwTick(d,true);if(!X.lan)lanTick(d,tt);uTick(d,tt);if(!X.beam)beamTick(d,tt,P);wTick(d,tt);sTick(d,tt,P);myTick(d,tt);if(!X.road)rTick(d,tt);hTick(d,tt);dTick(d,tt)};
  return {group:F,tick,launch,myLan,get st(){return {nextT,shots,vis,b:B.map(x=>x.st).join("")}}};
 }
