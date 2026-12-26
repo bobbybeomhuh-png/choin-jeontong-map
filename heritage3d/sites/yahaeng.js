@@ -73,15 +73,28 @@ export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.G
  spots.push({x:146,y:0,z:0,r:3,t:'성안 큰길',g:'추정',gs:'남문과 북문을 잇던 큰길(지금 성안길)은 기록. 가게 모양과 줄은 상상해 지음',h:'읍성 남문과 북문을 잇던 큰길이에요. 일제 때 본정통, 1994년부터 성안길이라 불러요. 지금도 청주에서 가장 붐비는 거리예요.'});
  /* ================= 지금의 야행(2027.6.4~6) — 옛 공간 안에서 현대식으로 진행되는 모습 =================
     원칙: 옛 건물은 손대지 않고, 빛·화면·가가(차일 가게)·소품으로만 얹음. 배치는 12/22~23 재단 협의(망선루 2층 디제잉·1층 기둥 사이 LED 다섯 칸·앞 잔디 무대) */
- const YH={led:[],lan:[]};
+ const YH={led:[],lan:[]};const ANIM=[];
  if(!mini){
   const glow=(c,i=1.6)=>new THREE.MeshStandardMaterial({color:0x111111,emissive:c,emissiveIntensity:i,roughness:.6});
   /* 1) 망선루 1층 기둥 사이 LED 다섯 칸(정면): 기둥을 가리지 않게 칸 안쪽에 얇게. 화면은 움직이는 그림(밤 하늘·옛 청주·무이) */
-  const LEDT=[0,1,2,3,4].map(i=>tex(256,224,(q,w,h)=>{const g=q.createLinearGradient(0,0,0,h);g.addColorStop(0,['#0b1a3a','#1a0f30','#0a2030','#20102a','#0b1a3a'][i]);g.addColorStop(1,'#03060c');q.fillStyle=g;q.fillRect(0,0,w,h);
-    for(let k=0;k<70;k++){q.fillStyle=`rgba(255,240,200,${.2+Math.random()*.8})`;q.fillRect(Math.random()*w,Math.random()*h*.6,1.5,1.5)}
-    q.fillStyle='rgba(255,214,120,.95)';q.beginPath();q.arc(w*(.2+i*.15),h*.25,16,0,7);q.fill();
-    q.fillStyle='#0a0d14';q.beginPath();q.moveTo(0,h*.82);for(let x=0;x<=w;x+=16)q.lineTo(x,h*(.74+.06*Math.sin(x*.05+i)));q.lineTo(w,h);q.lineTo(0,h);q.fill();
-    q.strokeStyle='rgba(255,200,120,.9)';q.lineWidth=3;q.strokeRect(2,2,w-4,h-4)}));
+  /* 12/26 LED 화면 내용: 다섯 칸이 한 화면(1280x224)을 나눠 보여 줌. 무이들이 되찾는 세 장면 24초 되풀이: 망선루 세우기 → 성돌 쌓기 → 철당간 서른 단 */
+  const LC=document.createElement('canvas');LC.width=1280;LC.height=224;const LQ=LC.getContext('2d');
+  const muui=(q,x,y,s,ph,load)=>{const b=Math.abs(Math.sin(ph))*4*s;q.fillStyle='#fbf8f0';q.beginPath();q.ellipse(x,y-18*s-b,15*s,18*s,0,0,7);q.fill();q.beginPath();q.arc(x-8*s,y-34*s-b,5*s,0,7);q.arc(x+8*s,y-34*s-b,5*s,0,7);q.fill();q.fillStyle='#222';q.beginPath();q.arc(x-5*s,y-22*s-b,1.8*s,0,7);q.arc(x+5*s,y-22*s-b,1.8*s,0,7);q.fill();q.fillStyle='#f0a0a0';q.beginPath();q.arc(x-9*s,y-17*s-b,2.4*s,0,7);q.arc(x+9*s,y-17*s-b,2.4*s,0,7);q.fill();
+   if(load==='beam'){q.fillStyle='#8a5a34';q.fillRect(x-26*s,y-44*s-b,52*s,6*s)}else if(load==='stone'){q.fillStyle='#b8b0a0';q.fillRect(x-9*s,y-50*s-b,18*s,12*s)}};
+  const drawLED=T=>{const q=LQ,w=1280,h=224;const sc=Math.floor(T/8)%3,u=(T%8)/8;const g=q.createLinearGradient(0,0,0,h);g.addColorStop(0,['#0b1640','#140c34','#0a1c34'][sc]);g.addColorStop(1,'#04060e');q.fillStyle=g;q.fillRect(0,0,w,h);
+   for(let k=0;k<120;k++){q.fillStyle=`rgba(255,240,200,${.25+.6*((k*37%11)/11)*(.6+.4*Math.sin(T*2+k))})`;q.fillRect((k*97)%w,(k*53)%(h*.55),2,2)}
+   q.fillStyle='rgba(255,220,140,.95)';q.beginPath();q.arc(1120,46,22,0,7);q.fill();const gy=h-26;q.fillStyle='#0c1018';q.fillRect(0,gy,w,26);
+   q.fillStyle='rgba(255,230,180,.95)';q.font='bold 26px "Malgun Gothic",sans-serif';q.fillText(['망선루를 다시 세워요','흩어진 성돌을 모아요','철당간 서른 단을 깨워요'][sc],40,44);
+   if(sc===0){const bx=420,cols=Math.min(6,Math.floor(u*9));q.strokeStyle='#c89060';q.lineWidth=8;for(let i=0;i<cols;i++){q.beginPath();q.moveTo(bx+i*80,gy);q.lineTo(bx+i*80,gy-110);q.stroke()}if(cols>=4){q.fillStyle='#c89060';q.fillRect(bx-10,gy-70,420,10)}if(u>.7){q.fillStyle=`rgba(60,64,72,${Math.min(1,(u-.7)*4)})`;q.beginPath();q.moveTo(bx-80,gy-110);q.quadraticCurveTo(bx+200,gy-150,bx+480,gy-110);q.lineTo(bx+500,gy-98);q.lineTo(bx-100,gy-98);q.fill();q.fillStyle=`rgba(255,210,120,${(u-.7)*2})`;for(let i=0;i<5;i++)q.fillRect(bx+12+i*80,gy-64,56,40)}
+    for(let i=0;i<4;i++){const x=((T*90+i*300)%1400)-60;muui(q,x,gy,1.3,T*7+i,'beam')}}
+   else if(sc===1){const n=Math.floor(u*48);for(let i=0;i<n;i++){const r0=Math.floor(i/12),c0=i%12;const x=360+c0*46+(r0%2)*23,y=gy-22-r0*22;q.fillStyle=['#a8a294','#9a9488','#b4ae9e'][i%3];q.fillRect(x,y,44,20);q.strokeStyle='#5a5448';q.lineWidth=1.5;q.strokeRect(x,y,44,20)}
+    if(n<48){const r0=Math.floor(n/12),c0=n%12,tx=360+c0*46+(r0%2)*23,ty=gy-22-r0*22,k=(u*48)%1;q.fillStyle='#d8d2c0';q.fillRect(tx+(1-k)*-300,ty-(1-k)*(1-k)*140,44,20)}
+    for(let i=0;i<4;i++){const x=((T*80+i*330)%1400)-60;muui(q,x,gy,1.3,T*7+i,'stone')}}
+   else{const cx=640,n=20+Math.floor(u*11);for(let i=0;i<30;i++){const y=gy-i*6.2;if(i<n){q.fillStyle=i<20?'#4a3a2e':`rgba(255,${190+i*2},110,1)`;q.fillRect(cx-12,y-6,24,5.4)}}q.fillStyle='#8e8a80';q.fillRect(cx-40,gy-60,10,60);q.fillRect(cx+30,gy-60,10,60);if(n>20){q.fillStyle=`rgba(255,200,120,${.15+.1*Math.sin(T*4)})`;q.beginPath();q.arc(cx,gy-150,90,0,7);q.fill()}
+    q.fillStyle='rgba(255,230,180,.95)';q.font='bold 30px "Malgun Gothic",sans-serif';q.fillText(n+'단',cx+60,gy-120);for(let i=0;i<3;i++){const x=cx-260+i*60+Math.sin(T*2+i)*6;muui(q,x,gy,1.3,T*6+i,null);muui(q,cx+180+i*60,gy,1.3,T*6+i+2,null)}}
+   q.strokeStyle='rgba(255,200,120,.5)';q.lineWidth=2;for(let i=1;i<5;i++){q.beginPath();q.moveTo(i*256,0);q.lineTo(i*256,h);q.stroke()}};
+  drawLED(0);const LEDT=[0,1,2,3,4].map(i=>{const t=new THREE.CanvasTexture(LC);t.colorSpace=THREE.SRGBColorSpace;t.repeat.set(.2,1);t.offset.set(i*.2,0);return t});
+  ANIM.push({acc:0,draw:(q,w,h,T)=>drawLED(T),q:null,w:0,h:0,t:{set needsUpdate(v){for(const t of LEDT)t.needsUpdate=true}}});
   for(let i=0;i<5;i++){const bw=14.4/5;const x=MX-7.2+bw*(i+.5);const L=new THREE.Mesh(new THREE.PlaneGeometry(bw-.5,2.2),new THREE.MeshStandardMaterial({map:LEDT[i],emissive:0xffffff,emissiveMap:LEDT[i],emissiveIntensity:1.3,roughness:.4}));L.position.set(x,.45+.25+1.1,MZ+3.45);G.add(L);const fr=box(bw-.42,.08,.12,M(0x1a1a1a));fr.position.set(x,.45+.25+2.24,MZ+3.42);G.add(fr);const ft=box(.08,2.3,.12,M(0x1a1a1a));ft.position.set(x-(bw-.5)/2,.45+.25+1.1,MZ+3.42);G.add(ft);YH.led.push(LEDT[i])}
   /* 2) 망선루 2층 디제잉 자리: 가운데 칸 앞쪽에 낮은 탁자, 판 두 개·믹서 불빛, 뒤 작은 스피커 */
   {const FL=.45+2.7;const t=box(2.4,.95,.8,M(0x1c1c1e,{roughness:.5}));t.position.set(MX,FL+.48,MZ+1.6);G.add(t);
@@ -117,7 +130,7 @@ export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.G
  }
  /* ================= 움직이는 그림(해리포터식): 옛 공간 곳곳의 족자·병풍·깃발 속 그림이 살아 움직임, 성벽 너머 지금 청주가 안개처럼 비침 =================
     버튼으로 바꾸지 않고 한 화면에 과거와 지금이 함께 있음(허범 12/26). 그림은 먹선 수묵풍, 내용은 기록 있는 이야기만 */
- const ANIM=[];
+
  if(!mini){
   const panel=(w,h,pw,ph2,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const q=c.getContext('2d');const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const m=new THREE.MeshStandardMaterial({map:t,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.45,roughness:.9,side:THREE.DoubleSide});const me=new THREE.Mesh(new THREE.PlaneGeometry(pw,ph2),m);me.userData.noBatch=true;const A={t,q,w,h,draw,acc:0,k:0};ANIM.push(A);draw(q,w,h,0);t.needsUpdate=true;return me};
   const paper=(q,w,h)=>{q.fillStyle='#ece0c4';q.fillRect(0,0,w,h);q.fillStyle='rgba(120,90,50,.06)';for(let i=0;i<30;i++)q.fillRect((i*53)%w,(i*97)%h,40,3);
@@ -206,7 +219,7 @@ export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.G
   const TL=[];for(let i=0;i<600&&TL.length<150;i++){const x=PX0+4+r()*(PX1-PX0-8),z=PZ0+4+r()*(PZ1-PZ0-8);if(!free(x,z))continue;if(TL.some(t=>Math.hypot(t[0]-x,t[2]-z)<6.5))continue;TL.push([x,0,z,1.1+r()*.6,2.6+r()*.8,[0x5e7a34,0x6e8a3a,0x55703a][i%3]])}
   plantBroad(G,TL,{solids})}
 
- let tt=0;const tick=(P,dt)=>{const d=dt||.016;tt+=d;if(tt<10)DARK();/* LED 화면 천천히 흐름, 초롱 살랑 */for(let i=0;i<YH.led.length;i++){YH.led[i].offset.x=Math.sin(tt*.15+i)*.02}for(let i=0;i<YH.lan.length;i++)YH.lan[i].rotation.z=Math.sin(tt*1.3+i*.7)*.06;
+ let tt=0;const tick=(P,dt)=>{const d=dt||.016;tt+=d;if(tt<10)DARK();/* LED 화면 천천히 흐름, 초롱 살랑 */for(let i=0;i<YH.lan.length;i++)YH.lan[i].rotation.z=Math.sin(tt*1.3+i*.7)*.06;
   /* 움직이는 그림: 1초에 열 번 다시 그림 */for(const A of ANIM){A.acc+=d;if(A.acc>.1){A.acc=0;A.draw(A.q,A.w,A.h,tt);A.t.needsUpdate=true}}if(ANIM.city){const nt=window.__WX&&window.__WX.night;ANIM.city.opacity=nt?.09+.05*Math.sin(tt*.35):.15+.06*Math.sin(tt*.35)}for(const P of PEO)walkP(P,d);if(window.__WX&&window.__WX.night)nightOn()};/* 늦게 붙는 지붕 부품도 어둡게 */
  const meta={quest:{t:'청주 야행 둘러보기',d:'망선루에서 철당간까지.',steps:[['망선루','망선루'],['압각수','압각수'],['병마절도사 영문','영문'],['철당간','철당간']]},
   title:'청주 야행',hint:'망선루, 압각수, 영문, 철당간을 둘러봐요.',
