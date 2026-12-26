@@ -453,7 +453,7 @@ export function buildYahaeng(opts={}){const mini=!!opts.mini;const BOL={m:null};
  /* ================= 밤(야행 18~23시가 기본): 빛이 실제로 비추게 몇 곳에 등(성능 위해 8개) ================= */
  let NL=null;const nightOn=()=>{if(NL||mini)return;NL=[];for(const[x,y,z,c,i,dd]of[[MX,2,MZ+5,0x8aa8ff,26,16],[MX,5.4,-39.5,0xfff0d0,40,18],[-37,4,-23,0xffc880,30,30],[67,6,10,0xffd890,26,26],[YX,4,YZ+5,0xffb070,18,14],[146,4,-30,0xffc070,22,34],[146,4,30,0xffc070,22,34],[DX,8,DZ+2,0xffe0b0,18,16],[DX+30,3.2,DZ,0xffc070,16,18],[DX+39,3.5,DZ,0xffb050,10,9],[146,3.2,136,0xffb060,22,16],[146,8.5,145,0xffd0a0,14,14],[146,3,149,0xffb060,14,14],[146,3.2,-164,0xffb060,18,14]]){const L=new THREE.PointLight(c,i,dd,1.6);L.position.set(x,y,z);G.add(L);NL.push(L)}};
  /* ---------- 나무: 공원 둘레 숲(항공사진 「나무 많음」 자리), 길과 마당은 비움 ---------- */
- if(!mini){const free=(x,z)=>!(x>-58&&x<-16&&z>-46&&z<-1)&&!(Math.abs(x+53.5)<5&&z>-2)&&!(z>-19&&z<-10&&x>-18&&x<46)&&!(x>44&&x<91&&z>-11&&z<59)&&!(x>3&&x<40&&z>-63&&z<-33)&&!(x>49&&x<77&&z>-47&&z<-21)&&!(Math.abs(x-PX0-3)<4&&z>-15&&z<23);
+ if(!mini){const free=(x,z)=>!(x>-58&&x<-16&&z>-46&&z<-1)&&!(Math.abs(x+53.5)<5&&z>-2)&&!(z>-19&&z<-10&&x>-18&&x<46)&&!(x>44&&x<91&&z>-11&&z<59)&&!(x>3&&x<40&&z>-63&&z<-33)&&!(x>49&&x<77&&z>-47&&z<-21)&&!(Math.abs(x-PX0-3)<4&&z>-15&&z<23)&&!(x<PX0+28&&Math.abs(z+50)<10)&&!(x<PX0+46&&Math.abs(z+50)<6.5);/* 12/27 서문 청추문 앞은 비워 문이 보이게 */
   const TL=[];for(let i=0;i<600&&TL.length<150;i++){const x=PX0+4+r()*(PX1-PX0-8),z=PZ0+4+r()*(PZ1-PZ0-8);if(!free(x,z))continue;if(TL.some(t=>Math.hypot(t[0]-x,t[2]-z)<6.5))continue;TL.push([x,0,z,1.1+r()*.6,2.6+r()*.8,[0x5e7a34,0x6e8a3a,0x55703a][i%3]])}
   plantBroad(G,TL,{solids})}
 
