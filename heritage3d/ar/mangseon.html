@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>청주 야행 현장 AR · 시민이 지킨 망선루</title>
+<!-- 2026-12-27 「라」 현장 AR 시제품 2. 진짜 망선루 앞 표지판 QR → 이 주소 → 카메라 → 지붕 용마루를 금빛 선에, 양 끝을 두 점선에 맞추고 「맞췄어요」
+     → 빛 윤곽이 망선루에 겹침 → 1921~22 흩어짐 → 1923 시민이 옮겨 지킴 → 2000 이 공원으로 돌아옴 → 처음 자리 방향 빛 화살표(나침반)
+     이야기 글은 3D 지도 청주 야행 안내 글과 같은 내용. 새 라이브러리 없음(엔진과 같은 three.js). 시험용: ?bg=그림주소&auto=1 -->
+<style>
+ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#fff4dc;-webkit-user-select:none;user-select:none}
+ #v,#bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover}
+ #c{position:fixed;inset:0;width:100%;height:100%}
+ .ui{position:fixed;left:0;right:0;text-align:center;pointer-events:none}
+ .btn{pointer-events:auto;display:inline-block;padding:13px 26px;border-radius:30px;border:2px solid #f2d27a;background:rgba(30,20,12,.78);color:#fff4dc;font-size:18px;font-weight:700}
+ #start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(#2a1d12,#0b0806);gap:14px;padding:24px;text-align:center}
+ #start h1{margin:0;font-size:28px} #start p{margin:0;opacity:.85;line-height:1.6;font-size:15px}
+ #guide{position:fixed;inset:0;pointer-events:none}
+ #gl{position:absolute;left:50%;transform:translateX(-50%);border-top:3px dashed #f2d27a}
+ .gv{position:absolute;border-left:2px dashed rgba(242,210,122,.8);height:34%}
+ #tip{top:calc(14px + env(safe-area-inset-top));font-size:16px;text-shadow:0 2px 8px #000;padding:0 16px}
+ #card{bottom:calc(30px + env(safe-area-inset-bottom));display:none}
+ #card div{display:inline-block;max-width:88%;background:rgba(20,14,8,.82);border:1px solid #c8a050;border-radius:14px;padding:12px 16px;font-size:15px;line-height:1.55;text-align:left;transition:opacity .5s}
+ #yr{position:fixed;left:0;right:0;top:22%;text-align:center;font:700 54px/1 "Malgun Gothic",sans-serif;color:#ffe2a0;text-shadow:0 0 24px rgba(255,190,90,.8),0 2px 6px #000;opacity:0;transition:opacity .6s;pointer-events:none}
+ #bar{bottom:calc(22px + env(safe-area-inset-bottom))}
+ #sz{pointer-events:auto;width:56%;accent-color:#f2d27a}
+ #again{display:none;margin-top:10px}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head><body>
+<video id="v" playsinline muted autoplay></video>
+<img id="bg" alt="" hidden>
+<canvas id="c"></canvas>
+<div id="guide"><div id="gl"></div><div class="gv" id="g1"></div><div class="gv" id="g2"></div></div>
+<div id="yr"></div>
+<div class="ui" id="tip">지붕 용마루를 금빛 선에, 누각 양 끝을 두 점선에 맞춰요</div>
+<div class="ui" id="card"><div id="cardT"></div><br><span class="btn" id="again">처음부터 다시</span></div>
+<div class="ui" id="bar"><input id="sz" type="range" min="40" max="100" value="72" aria-label="폭 맞추기"><br><span class="btn" id="ok">맞췄어요</span></div>
+<div id="start"><div style="font-size:14px;letter-spacing:.3em;color:#f2d27a">2027 청주 국가유산 야행 · 현장 AR</div><h1>시민이 지킨 망선루</h1><p>폰 카메라로 진짜 망선루를 비추면<br>헐릴 뻔했던 누각을 시민이 지켜 낸 100년이 그 위에 겹쳐요</p><span class="btn" id="go">카메라 켜기</span><p style="font-size:12px;opacity:.6">카메라 화면은 폰 안에서만 쓰고 어디에도 보내지 않아요</p></div>
+<script type="module">
+import * as THREE from 'three';
+const qs=new URLSearchParams(location.search),$=s=>document.querySelector(s);
+const R=new THREE.WebGLRenderer({canvas:$('#c'),alpha:true,antialias:true});R.setPixelRatio(Math.min(2,devicePixelRatio));R.outputColorSpace=THREE.SRGBColorSpace;
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(60,1,.1,800);
+/* 망선루 앞면 대강 치수(정면 5칸 약 13.6m, 용마루 높이 약 9.4m). 화면 폭 맞추기로 거리 D를 정함 */
+const W=13.6,HR=9.4,G=new THREE.Group();S.add(G);
+const segs=[];const L=(a,b)=>segs.push([a,b]);
+{const x0=-W/2,x1=W/2,fl=.7,f2=4.2,eave=5.6,ex=1.9;
+ for(let i=0;i<=5;i++){const x=x0+i*W/5;L([x,0,0],[x,fl,0]);L([x,fl,0],[x,eave-.3,0])}/* 기둥 */
+ L([x0-.4,0,0],[x1+.4,0,0]);L([x0-.4,fl,0],[x1+.4,fl,0]);/* 기단·마루 */
+ L([x0,f2,0],[x1,f2,0]);L([x0,f2+1.0,0],[x1,f2+1.0,0]);for(let i=0;i<=20;i++){const x=x0+i*W/20;L([x,f2,0],[x,f2+1.0,0])}/* 2층 난간 */
+ L([x0,eave-.3,0],[x1,eave-.3,0]);
+ const e0=[x0-ex,eave+.35,0],e1=[x1+ex,eave+.35,0],r0=[x0+2.2,HR,0],r1=[x1-2.2,HR,0];L(e0,e1);L(e0,[x0-ex-.5,eave+.9,0]);L(e1,[x1+ex+.5,eave+.9,0]);L([x0-ex-.5,eave+.9,0],r0);L([x1+ex+.5,eave+.9,0],r1);L(r0,r1);/* 팔작 지붕 */
+ L([x0-.6,eave+2.0,0],r0);L([x1+.6,eave+2.0,0],r1);
+ for(let i=1;i<5;i++){const x=x0+i*W/5;L([x,eave-.3,0],[x-.35,eave-.9,0]);L([x,eave-.3,0],[x+.35,eave-.9,0])}/* 공포 */}
+const N=segs.length,home=new Float32Array(N*6),off=new Float32Array(N*6),pos=new Float32Array(N*6);
+let sd=7;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+segs.forEach(([a,b],i)=>{home.set([...a,...b],i*6);const dx=(rnd()-.5)*W*1.6,dy=-HR*.45-rnd()*2,dz=(rnd()-.5)*6;for(let k=0;k<2;k++){off[i*6+k*3]=dx+(rnd()-.5)*1.2;off[i*6+k*3+1]=dy;off[i*6+k*3+2]=dz}});
+const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const lm=new THREE.LineBasicMaterial({color:0xffd27a,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});const lines=new THREE.LineSegments(lg,lm);G.add(lines);
+const lm2=lm.clone();lm2.color.set(0xff9a40);const lines2=new THREE.LineSegments(lg,lm2);lines2.scale.setScalar(1.004);G.add(lines2);
+/* 1923 제일교회로 옮겨 감: 윤곽 사본이 옆으로 미끄러짐 */const ghost=new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(home.slice(),3)),new THREE.LineBasicMaterial({color:0xbfd8ff,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));G.add(ghost);
+/* 처음 자리 방향 화살표(땅 위, 폰 들고 선 사람 앞 5m) */
+const AR=new THREE.Group();S.add(AR);{const sh=new THREE.Shape();sh.moveTo(-.35,0);sh.lineTo(.35,0);sh.lineTo(.35,1.6);sh.lineTo(.9,1.6);sh.lineTo(0,2.8);sh.lineTo(-.9,1.6);sh.lineTo(-.35,1.6);sh.closePath();
+ const am=new THREE.MeshBasicMaterial({color:0xffc860,transparent:true,opacity:0,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false});const a=new THREE.Mesh(new THREE.ShapeGeometry(sh),am);a.rotation.x=-Math.PI/2;a.position.z=.0;AR.add(a);AR.userData.m=am}
+AR.position.set(0,-1.45,-5);AR.scale.setScalar(1.35);
+/* 지도 기준: 지금 망선루 → 처음 자리(옛 청주경찰서 자리로 추정)는 동북동 약 62도, 약 170m (OSM 실좌표로 만든 3D 지도에서 잼) */
+const BEAR=62,DIST=170;
+let lineY=+(qs.get('ly')||.30),wFrac=+(qs.get('wf')||.01),placed=false,t0=0,heading=null,h0=null,beta0=null,beta=null;
+const layout=()=>{const w=innerWidth,h=innerHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();const px=w*(+$('#sz').value/100)+w*wFrac;$('#gl').style.top=(h*lineY)+'px';$('#gl').style.width=(px*.62)+'px';for(const[id,s]of[['#g1',-1],['#g2',1]]){$(id).style.left=(w/2+s*px/2)+'px';$(id).style.top=(h*lineY)+'px'}
+ const vh=2*Math.tan(THREE.MathUtils.degToRad(C.fov/2));const D=W/((px/h)*vh);/* 용마루를 금빛 선 높이에 */const yTop=(1-2*lineY)*D*vh/2;G.position.set(0,yTop-HR,-D);G.userData.D=D};
+if(qs.get('sz'))$('#sz').value=qs.get('sz');addEventListener('resize',layout);$('#sz').oninput=layout;
+const onOri=e=>{beta=e.beta||0;let hd=null;if(e.webkitCompassHeading!=null)hd=e.webkitCompassHeading;else if(e.absolute&&e.alpha!=null)hd=(360-e.alpha)%360;if(hd!=null)heading=hd};
+const card=t=>{$('#cardT').innerHTML=t};const yr=t=>{$('#yr').textContent=t;$('#yr').style.opacity=t?1:0};
+$('#go').onclick=async()=>{try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission().catch(()=>{})}catch(_){}addEventListener('deviceorientationabsolute',onOri);addEventListener('deviceorientation',onOri);
+ if(qs.get('bg')){$('#bg').src=qs.get('bg');$('#bg').hidden=false;$('#v').hidden=true}else{try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280}},audio:false});$('#v').srcObject=st}catch(e){$('#tip').textContent='카메라를 켤 수 없어요. 브라우저 설정에서 카메라를 허락해 주세요'}}
+ $('#start').style.display='none';layout()};
+const go=()=>{placed=true;t0=performance.now();h0=heading;beta0=beta;$('#guide').style.display='none';$('#bar').style.display='none';$('#tip').textContent='';$('#card').style.display='block';$('#again').style.display='none'};
+$('#ok').onclick=go;$('#again').onclick=go;
+/* 이야기 순서(초): 0 겹침 → 3 1921~22 흩어짐 → 8 1923 옮겨 지킴 → 13 2000 돌아옴 → 18 처음 자리 화살표 */
+const STORY=[[0,'',`<b>지금의 망선루</b><br>고려 때 취경루로 시작해 청주 객사 동쪽에 서 있던 누각이에요.`],[3,'1921',`<b>1921~22년, 헐릴 뻔했어요</b><br>낡았다며 헐기로 했고 기둥과 기와가 흩어졌어요.`],[8,'1923',`<b>1923년, 시민이 지켰어요</b><br>김태희와 청주 시민들이 나서 제일교회 터로 옮겨 다시 세웠어요.`],[13,'2000',`<b>2000년, 이 공원으로 돌아왔어요</b><br>시민이 지킨 누각, 2027 야행 「위대한 사수」의 주인공이에요.`],[18,'',`<b>처음 자리는 저쪽이에요</b><br>땅 위 화살표 쪽 약 ${DIST}m, 옛 청주경찰서 자리로 보고 있어요.<br><span style="opacity:.7;font-size:13px">기록: 객사 동쪽에 있었다는 것. 정확한 자리는 자료마다 조금 달라 추정</span>`]];
+let si=-1;const ease=u=>u<=0?0:u>=1?1:u*u*(3-2*u);
+const loop=()=>{requestAnimationFrame(loop);const now=performance.now();
+ if(placed){const t=(now-t0)/1000;let k=0;for(let i=0;i<STORY.length;i++)if(t>=STORY[i][0])k=i;if(k!==si){si=k;yr(STORY[k][1]);card(STORY[k][2]);const cs=$('#card').style;if(k===STORY.length-1){cs.bottom='auto';cs.top='calc(18px + env(safe-area-inset-top))';yr('');setTimeout(()=>$('#again').style.display='inline-block',2500)}else{cs.top='auto';cs.bottom=''}}
+  /* 흩어짐 정도: 3~5초 흩어지고, 8~11초 다시 모임 */const sc=ease((t-3)/2)*(1-ease((t-8.5)/2.5));for(let i=0;i<N*6;i++)pos[i]=home[i]+off[i]*sc;lg.attributes.position.needsUpdate=true;
+  const fadeIn=Math.min(1,t/1.2);
+  /* 1923: 9~12초 다시 모인 누각이 오른쪽(제일교회 쪽)으로 옮겨 가며 흐려짐, 2000: 13~15초 왼쪽에서 돌아와 진짜 누각에 꼭 맞음 */const mv=t<13?ease((t-9.5)/2.5):1-ease((t-13)/2);const side=t<13?1:-1;lines.position.x=lines2.position.x=side*mv*W*1.15;const vis=1-mv*.85;ghost.material.opacity=0;
+  lm.opacity=fadeIn*vis*(.85+.15*Math.sin(now/400));lm2.opacity=fadeIn*vis*.35;/* 2000: 돌아와 꼭 맞으면 반짝 */if(t>15&&t<16.5){lm.opacity=1;lm2.opacity=.6+.4*Math.sin((t-15)*14)}
+  const am=AR.userData.m;am.opacity=t>18?Math.min(1,(t-18)/1)*(.7+.3*Math.sin(now/300)):0;
+  /* 나침반이 있으면 처음 자리 쪽으로, 없으면 「맞췄어요」 때 망선루 정면을 보고 있었다고(북쪽을 봄) 보고 셈 */const cur=heading!=null?heading:0;AR.rotation.y=-THREE.MathUtils.degToRad(BEAR-cur);
+  if(beta!=null&&beta0!=null){C.rotation.x=THREE.MathUtils.degToRad(beta-beta0)*.9}
+  if(qs.get('tilt'))C.rotation.x=THREE.MathUtils.degToRad(+qs.get('tilt'))}
+ R.render(S,C)};loop();
+if(qs.get('auto')){$('#go').click();setTimeout(()=>$('#ok').click(),400)}
+</script>
+</body></html>

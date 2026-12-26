@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>청주 야행 현장 AR · 돌아온 성돌</title>
+<!-- 2026-12-27 「라」 현장 AR 시제품 3. 중앙공원 서쪽 2013 복원 성벽(약 35m) 앞 표지판 QR → 이 주소 → 카메라 → 성벽 윗선과 밑선을 두 금빛 선에 맞추고 「맞췄어요」
+     → 1911 성벽이 헐려 성돌이 흩어짐 → 2013 시민이 찾아온 성돌이 하나씩 빛나며 제자리로 → 원래 높이(4~5m)와 여장(성가퀴)이 빛 윤곽으로 위에 겹침
+     이야기 글은 3D 지도 청주 야행 안내 글과 같은 내용. 새 라이브러리 없음(2D 그림판만). 시험용: ?bg=그림주소&auto=1&t1=&t2=(윗선·밑선 화면 높이 비율) -->
+<style>
+ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#fff4dc;-webkit-user-select:none;user-select:none}
+ #v,#bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover}
+ #c{position:fixed;inset:0;width:100%;height:100%}
+ .ui{position:fixed;left:0;right:0;text-align:center;pointer-events:none}
+ .btn{pointer-events:auto;display:inline-block;padding:13px 26px;border-radius:30px;border:2px solid #f2d27a;background:rgba(30,20,12,.78);color:#fff4dc;font-size:18px;font-weight:700}
+ #start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(#2a1d12,#0b0806);gap:14px;padding:24px;text-align:center}
+ #start h1{margin:0;font-size:28px} #start p{margin:0;opacity:.85;line-height:1.6;font-size:15px}
+ .ln{position:fixed;left:6%;right:6%;border-top:3px dashed #f2d27a;pointer-events:auto;touch-action:none;height:26px;margin-top:-13px;background:linear-gradient(transparent 11px,rgba(242,210,122,.0) 11px)}
+ .ln span{position:absolute;right:0;top:-24px;font-size:13px;color:#f2d27a;text-shadow:0 1px 4px #000}
+ #tip{top:calc(14px + env(safe-area-inset-top));font-size:16px;text-shadow:0 2px 8px #000;padding:0 16px}
+ #card{bottom:calc(30px + env(safe-area-inset-bottom));display:none}
+ #card div{display:inline-block;max-width:88%;background:rgba(20,14,8,.82);border:1px solid #c8a050;border-radius:14px;padding:12px 16px;font-size:15px;line-height:1.55;text-align:left}
+ #yr{position:fixed;left:0;right:0;top:12%;text-align:center;font:700 54px/1 "Malgun Gothic",sans-serif;color:#ffe2a0;text-shadow:0 0 24px rgba(255,190,90,.8),0 2px 6px #000;opacity:0;transition:opacity .6s;pointer-events:none}
+ #cnt{position:fixed;left:0;right:0;top:calc(12% + 62px);text-align:center;font-size:17px;color:#fff4dc;text-shadow:0 2px 6px #000;pointer-events:none}
+ #bar{bottom:calc(22px + env(safe-area-inset-bottom))}
+ #again{display:none;margin-top:10px}
+</style>
+</head><body>
+<video id="v" playsinline muted autoplay></video>
+<img id="bg" alt="" hidden>
+<canvas id="c"></canvas>
+<div class="ln" id="l1"><span>성벽 윗선</span></div><div class="ln" id="l2"><span>성벽 밑선</span></div>
+<div id="yr"></div><div id="cnt"></div>
+<div class="ui" id="tip">두 금빛 선을 끌어 성벽 윗선과 밑선에 맞춰요</div>
+<div class="ui" id="card"><div id="cardT"></div><br><span class="btn" id="again">처음부터 다시</span></div>
+<div class="ui" id="bar"><span class="btn" id="ok">맞췄어요</span></div>
+<div id="start"><div style="font-size:14px;letter-spacing:.3em;color:#f2d27a">2027 청주 국가유산 야행 · 현장 AR</div><h1>돌아온 성돌</h1><p>폰 카메라로 복원된 성벽을 비추면<br>시민이 집집마다 찾아온 성돌이 하나씩 빛나요</p><span class="btn" id="go">카메라 켜기</span><p style="font-size:12px;opacity:.6">카메라 화면은 폰 안에서만 쓰고 어디에도 보내지 않아요</p></div>
+<script>
+const qs=new URLSearchParams(location.search),$=s=>document.querySelector(s);
+const cv=$('#c'),q=cv.getContext('2d');let W=0,H=0,DPR=Math.min(2,devicePixelRatio||1);
+let y1=+(qs.get('t1')||.40),y2=+(qs.get('t2')||.62),placed=false,t0=0;
+const lay=()=>{W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;q.setTransform(DPR,0,0,DPR,0,0);$('#l1').style.top=(H*y1)+'px';$('#l2').style.top=(H*y2)+'px'};addEventListener('resize',lay);lay();
+for(const[id,k]of[['#l1',1],['#l2',2]]){const el=$(id);el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);const mv=ev=>{const v=Math.min(.92,Math.max(.08,ev.clientY/H));if(k===1)y1=Math.min(v,y2-.05);else y2=Math.max(v,y1+.05);lay()};const up=()=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up)};el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up)})}
+/* 성돌: 윗선~밑선 띠를 줄마다 크기 다른 돌로 나눔(복원 성벽의 막돌 허튼층쌓기 느낌). 순서는 섞어서 하나씩 */
+let stones=[];const build=()=>{stones=[];let sd=11;const r=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};const top=H*y1,bot=H*y2,hh=bot-top;const rows=Math.max(4,Math.round(hh/34));let y=top;for(let i=0;i<rows;i++){const rh=hh/rows*(i===rows-1?1:(.85+r()*.3));let x=W*.04-r()*20;while(x<W*.96){const w=rh*(1.1+r()*1.3);stones.push({x,y,w:Math.min(w,W*.96-x),h:Math.min(rh,bot-y),o:r(),fx:(r()-.5)*W*1.4,fy:H*(.9+r()*.4),rot:(r()-.5)*2});x+=w+2}y+=rh}stones.sort((a,b)=>a.o-b.o)};
+const rr=(x,y,w,h,rad)=>{q.beginPath();q.moveTo(x+rad,y);q.arcTo(x+w,y,x+w,y+h,rad);q.arcTo(x+w,y+h,x,y+h,rad);q.arcTo(x,y+h,x,y,rad);q.arcTo(x,y,x+w,y,rad);q.closePath()};
+const card=t=>{$('#cardT').innerHTML=t};const yr=t=>{$('#yr').textContent=t;$('#yr').style.opacity=t?1:0};
+const STORY=[[0,'1911',`<b>1911년, 성벽이 헐렸어요</b><br>읍성이 헐리며 성돌은 하수구와 집 담장으로 흩어졌어요.`],[4,'2013',`<b>2013년, 시민이 성돌을 찾아왔어요</b><br>청주 시민들이 집집마다 성돌을 찾아 와 이 성벽을 다시 쌓았어요.`],[13,'',`<b>원래 성벽은 이만큼 높았어요</b><br>성 높이 4~5m, 위에 몸을 숨기는 여장이 있었어요. 둘레 약 1.7km 성벽이 지금 성안길 일대를 둘러쌌어요.<br><span style="opacity:.7;font-size:13px">기록: 1911 헐림·2013 시민 성돌 찾기와 35m 복원(당시 기사), 성 높이(청주읍성도·1913 지적원도). 여장 모양은 다른 읍성 참고</span>`]];
+let si=-1;const ease=u=>u<=0?0:u>=1?1:u*u*(3-2*u);
+const go=()=>{build();placed=true;t0=performance.now();si=-1;for(const id of['#l1','#l2','#bar'])$(id).style.display='none';$('#tip').textContent='';$('#card').style.display='block';$('#again').style.display='none'};
+$('#ok').onclick=go;$('#again').onclick=go;
+$('#go').onclick=async()=>{if(qs.get('bg')){$('#bg').src=qs.get('bg');$('#bg').hidden=false;$('#v').hidden=true}else{try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280}},audio:false});$('#v').srcObject=st}catch(e){$('#tip').textContent='카메라를 켤 수 없어요. 브라우저 설정에서 카메라를 허락해 주세요'}}$('#start').style.display='none';lay()};
+const loop=()=>{requestAnimationFrame(loop);q.clearRect(0,0,W,H);if(!placed)return;const now=performance.now(),t=(now-t0)/1000;
+ let k=0;for(let i=0;i<STORY.length;i++)if(t>=STORY[i][0])k=i;if(k!==si){si=k;yr(STORY[k][1]);card(STORY[k][2]);if(k===STORY.length-1)setTimeout(()=>$('#again').style.display='inline-block',2500)}
+ const n=stones.length;const back=Math.max(0,Math.min(n,Math.floor((t-4.6)/7.6*n)));$('#cnt').textContent=t>4.6&&t<13?`돌아온 성돌 ${back} / ${n}`:'';
+ /* 0~4초: 흩어진 성돌(흐린 빛)이 아래로 떨어져 있음 → 4.6~12.2초: 하나씩 날아와 제자리에서 빛남 */
+ stones.forEach((s,i)=>{let u;if(t<4.6)u=1-ease((t-1.2-s.o*1.2)/1.6);/* 1911: 제자리에 있던 성돌이 1.2초부터 차례로 무너져 떨어짐 */else u=ease(((t-4.6)/7.6*n-i)/3);const x=s.fx*(1-u)+s.x*u,y=s.fy*(1-u)+s.y*u+(t<4?Math.min(1,t/1.5)*0:0);
+  const settled=u>=1&&t>=4.6,fresh=settled&&((t-4.6)/7.6*n-i)<6;q.save();q.translate(x+s.w/2,y+s.h/2);q.rotate(s.rot*(1-u));
+  const al=t<1.5?t/1.5:1;if(t<4.6){q.globalAlpha=al*(.25+.35*u);q.fillStyle='rgba(255,200,110,.12)';rr(-s.w/2+1,-s.h/2+1,s.w-2,s.h-2,4);q.fill();q.strokeStyle='#f2d27a';q.lineWidth=1;rr(-s.w/2+1,-s.h/2+1,s.w-2,s.h-2,4);q.stroke()}else if(u===0){q.globalAlpha=.28*al;q.strokeStyle='#f2d27a';q.lineWidth=1;rr(-s.w/2+1,-s.h/2+1,s.w-2,s.h-2,4);q.stroke()}else{q.globalAlpha=al*(settled?.55:.9);q.fillStyle=fresh?'rgba(255,214,130,.55)':'rgba(255,200,110,.16)';rr(-s.w/2+1,-s.h/2+1,s.w-2,s.h-2,4);q.fill();q.strokeStyle=fresh?'#fff0c0':'rgba(255,214,130,.75)';q.lineWidth=fresh?2:1.2;q.stroke()}q.restore()});
+ /* 13초부터: 원래 높이와 여장을 빛 윤곽으로(복원 성벽 높이를 약 3m로 보고 1.5배 위로) */
+ if(t>13){const a=ease((t-13)/1.5),top=H*y1,hh=(H*y2-H*y1),up=hh*.5*a,yy=top-up;q.save();q.globalAlpha=.85;q.strokeStyle='#ffd27a';q.lineWidth=2;q.setLineDash([7,6]);q.beginPath();q.moveTo(W*.04,top);q.lineTo(W*.04,yy);q.moveTo(W*.96,top);q.lineTo(W*.96,yy);q.moveTo(W*.04,yy);q.lineTo(W*.96,yy);q.stroke();q.setLineDash([]);
+  q.fillStyle='rgba(255,200,110,.12)';q.fillRect(W*.04,yy,W*.92,up);/* 여장: 몸 숨기는 낮은 담과 총구멍 */const mh=hh*.32*a,mw=Math.max(30,W*.14),gap=mw*.12;for(let x=W*.04;x<W*.96-4;x+=mw){const w=Math.min(mw-gap,W*.96-x);q.fillStyle='rgba(255,210,130,.2)';q.fillRect(x,yy-mh,w,mh);q.strokeStyle='#ffe2a0';q.lineWidth=1.6;q.strokeRect(x,yy-mh,w,mh);q.fillStyle='rgba(40,25,10,.8)';q.fillRect(x+w/2-4,yy-mh*.6,8,mh*.28)}
+  q.font='bold 14px "Malgun Gothic",sans-serif';q.fillStyle='#fff0c8';q.textAlign='left';q.fillText('원래 성벽 4~5m',W*.05,yy-mh-8);q.restore()}
+};loop();
+if(qs.get('auto')){$('#go').click();setTimeout(()=>$('#ok').click(),400)}
+</script>
+</body></html>
