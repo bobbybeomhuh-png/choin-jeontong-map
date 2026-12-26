@@ -24,6 +24,7 @@ export const HANOK={
  choga2:{f:'misc/choga2',h:null,fr:0,n:'초가(일자)'}};
 /* 크기(앞면 +z 기준, 높이 맞춘 뒤): 미리 재 둔 값. 충돌 상자를 모델이 오기 전에 만들 수 있게 */
 const FOOT={sarang:[16.1,10.1],nongga:[17.7,7.1],hall:[19.4,7.4],wall:[12.3,1.7],gate:[11.8,8.2],choga1:[14.9,14],choga2:[22.6,6.8]};
+/* 12/27 가벼운 판(_lo, 블렌더 Decimate 25%): 멀리 많이 놓는 민가용, 크기·높이는 원본과 같음 */for(const k of['sarang','nongga','choga1','choga2']){HANOK[k+'_lo']={...HANOK[k],f:HANOK[k].f+'_lo'};FOOT[k+'_lo']=FOOT[k]}
 export function footOf(k,ry=0,s=1){const[w,d]=FOOT[k];const ax=Math.abs(Math.sin(ry))>.5;return ax?[d*s,w*s]:[w*s,d*s]}
 /* 한 채 세우기. SOL에 충돌 상자(속까지 막음)를 넣는다. hole=true면 대문처럼 가운데를 비움 */
 export function placeHanok(G,SOL,k,x,z,ry=0,{y=0,s=1,sx=1,solid=true,hole=false,TOUCH=false,walls=false,doors=true}={}){const H=HANOK[k];const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;G.add(g);
