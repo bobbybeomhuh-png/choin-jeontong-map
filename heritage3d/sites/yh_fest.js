@@ -1,0 +1,77 @@
+/* 청주 야행 축제 볼거리 (2026-12-26 23시 새로, 허범 「웹 돌아다닐 때 볼 게 많게, 진짜 행사같이 화려하고 재미있게」)
+   ① 공원·철당간 하늘 불꽃놀이  ② 공원에서 천천히 떠오르는 풍등  ③ 무심천 물 위 유등
+   밤에만 보임. 모두 noBatch(엔진 합치기에서 빠짐), 점(Points)·인스턴스로 그려 그리기 횟수 몇 번만 늚. */
+import * as THREE from 'three';
+const glowTex=(()=>{let t=null;return()=>{if(t)return t;const c=document.createElement('canvas');c.width=c.height=64;const q=c.getContext('2d');const g=q.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.18,'rgba(255,255,255,.85)');g.addColorStop(.45,'rgba(255,255,255,.25)');g.addColorStop(1,'rgba(255,255,255,0)');q.fillStyle=g;q.fillRect(0,0,64,64);t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}})();
+export function festFX(G,o={}){
+ const F=new THREE.Group();F.userData.noBatch=true;F.name='festFX';G.add(F);let rs=20271;const r=()=>{rs=(rs*16807)%2147483647;return rs/2147483647};
+ /* ---------- ① 불꽃놀이: 한 번에 최대 5발, 한 발 200알 ---------- */
+ const NB=8,NP=260,N=NB*NP;const pos=new Float32Array(N*3),col=new Float32Array(N*3),vel=new Float32Array(N*3),life=new Float32Array(N),l0=new Float32Array(N),base=new Float32Array(N*3);pos.fill(-9999);
+ const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));pg.setAttribute('color',new THREE.BufferAttribute(col,3));pg.boundingSphere=new THREE.Sphere(new THREE.Vector3(60,60,0),400);
+ const pm=new THREE.PointsMaterial({size:o.touch?5:4.2,map:glowTex(),vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false,sizeAttenuation:true,toneMapped:false});
+ const pts=new THREE.Points(pg,pm);pts.frustumCulled=false;F.add(pts);
+ /* 하늘을 잠깐 밝히는 빛(불 없이 큰 점 하나) */const fl=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(),color:0xffd8a0,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,fog:false,toneMapped:false}));fl.scale.setScalar(160);F.add(fl);let flA=0;
+ /* 색: 금·주홍·옥빛·흰빛·연분홍(단청과 청사초롱 빛깔에 맞춤) */const PAL=[[1,.78,.35],[1,.35,.2],[.35,1,.75],[1,.95,.85],[1,.55,.7],[.45,.65,1]];
+ const B=[];for(let b=0;b<NB;b++)B.push({st:0,t:0});/* st 0 쉼, 1 올라감, 2 터짐 */
+ const SITES=o.sites||[[10,-20],[60,-40],[147,-60],[147,20],[100,-90],[-30,-40],[147,100]];
+ let nextT=2,shots=0;
+ const launch=()=>{const b=B.findIndex(x=>x.st===0);if(b<0)return;const s=SITES[(r()*SITES.length)|0];const X=s[0]+(r()-.5)*30,Z=s[1]+(r()-.5)*30;const bb=B[b];bb.st=1;bb.t=0;bb.x=X;bb.z=Z;bb.y=2;bb.vy=55+r()*10;bb.top=72+r()*30;bb.kind=(r()*4)|0;bb.c1=PAL[(r()*PAL.length)|0];bb.c2=PAL[(r()*PAL.length)|0];
+  /* 올라가는 꼬리: 첫 알 하나만 씀 */const i=b*NP;pos[i*3]=X;pos[i*3+1]=2;pos[i*3+2]=Z;col.set([1,.8,.5],i*3);for(let k=1;k<NP;k++){pos[(i+k)*3+1]=-9999;life[i+k]=0}};
+ const burst=bb=>{const b=B.indexOf(bb),i0=b*NP;bb.st=2;bb.t=0;const sp=bb.kind===2?18:27+r()*9;flA=1;fl.position.set(bb.x,bb.y,bb.z);fl.material.color.setRGB(bb.c1[0],bb.c1[1],bb.c1[2]);
+  for(let k=0;k<NP;k++){const i=i0+k;let vx,vy,vz;if(bb.kind===1){/* 고리 */const a=k/NP*Math.PI*2;vx=Math.cos(a);vy=Math.sin(a)*.25+(r()-.5)*.08;vz=Math.sin(a);}else{const u=r()*2-1,a=r()*Math.PI*2,s=Math.sqrt(1-u*u);vx=s*Math.cos(a);vy=u;vz=s*Math.sin(a)}const m=sp*(bb.kind===1?1:.75+r()*.35);
+   vel[i*3]=vx*m;vel[i*3+1]=vy*m+(bb.kind===2?4:0);vel[i*3+2]=vz*m;pos[i*3]=bb.x;pos[i*3+1]=bb.y;pos[i*3+2]=bb.z;const c=(bb.kind===3&&k%2)?bb.c2:bb.c1;base.set(c,i*3);const L=bb.kind===2?3.6+r()*1.2:1.9+r()*.9;life[i]=L;l0[i]=L}};
+ const fwTick=(d,on)=>{if(on){nextT-=d;if(nextT<=0){launch();shots++;/* 가끔 두세 발 한꺼번에 *//* 보통 0.9~2초에 한 발, 12발마다 대여섯 발 한꺼번에(피날레) */const fin=shots%12;nextT=o.fwtest?.2:(fin>=7)?.18:.9+r()*1.1;}}
+  for(let b=0;b<NB;b++){const bb=B[b],i0=b*NP;if(bb.st===1){bb.t+=d;bb.y+=bb.vy*d;bb.vy=Math.max(8,bb.vy-12*d);pos[i0*3+1]=bb.y;pos[i0*3]=bb.x+Math.sin(bb.t*9)*.15;if(bb.y>=bb.top)burst(bb)}
+   else if(bb.st===2){bb.t+=d;let alive=0;const g=bb.kind===2?5:7,drag=Math.pow(bb.kind===2?.35:.25,d);for(let k=0;k<NP;k++){const i=i0+k;if(life[i]<=0){col[i*3]=col[i*3+1]=col[i*3+2]=0;continue}alive++;life[i]-=d;vel[i*3]*=drag;vel[i*3+1]=vel[i*3+1]*drag-g*d;vel[i*3+2]*=drag;pos[i*3]+=vel[i*3]*d;pos[i*3+1]+=vel[i*3+1]*d;pos[i*3+2]+=vel[i*3+2]*d;
+     const u=life[i]/l0[i],tw=u<.35?(Math.sin((bb.t+k)*40)>0?1:.3):1;/* 끝 무렵 반짝반짝 */const br=Math.min(1,u*1.6)*tw*(bb.t<.12?2:1);col[i*3]=base[i*3]*br;col[i*3+1]=base[i*3+1]*br;col[i*3+2]=base[i*3+2]*br}if(!alive){bb.st=0;for(let k=0;k<NP;k++)pos[(i0+k)*3+1]=-9999}}}
+  flA=Math.max(0,flA-d*2.4);fl.material.opacity=flA*.5;pg.attributes.position.needsUpdate=true;pg.attributes.color.needsUpdate=true};
+ /* ---------- ② 풍등: 공원 곳곳에서 떠올라 하늘로 ---------- */
+ const NL=o.nLan||70;const lg=new THREE.CylinderGeometry(.42,.3,.95,8,1,true);lg.translate(0,.48,0);
+ const lm=new THREE.MeshBasicMaterial({color:0xffa850,side:THREE.DoubleSide,fog:false,toneMapped:false});const LI=new THREE.InstancedMesh(lg,lm,NL);LI.frustumCulled=false;F.add(LI);
+ const lgp=new Float32Array(NL*3),lgg=new THREE.BufferGeometry();lgg.setAttribute('position',new THREE.BufferAttribute(lgp,3));lgg.boundingSphere=new THREE.Sphere(new THREE.Vector3(0,80,0),400);
+ const lgm=new THREE.PointsMaterial({size:2.2,map:glowTex(),color:0xff8a30,transparent:true,opacity:.7,depthWrite:false,blending:THREE.AdditiveBlending,fog:false,toneMapped:false});const LG=new THREE.Points(lgg,lgm);LG.frustumCulled=false;F.add(LG);
+ const LAN=[];const AREA=o.lanArea||[-70,70,-55,55];const spawnL=(L,hi)=>{L.x=AREA[0]+r()*(AREA[1]-AREA[0]);L.z=AREA[2]+r()*(AREA[3]-AREA[2]);L.y=hi?3+r()*150:2.5;L.v=.9+r()*.8;L.ph=r()*6;L.s=.85+r()*.4};
+ for(let i=0;i<NL;i++){const L={};spawnL(L,true);LAN.push(L)}
+ const M4=new THREE.Matrix4(),Q=new THREE.Quaternion(),E=new THREE.Euler(),V=new THREE.Vector3(),SC=new THREE.Vector3();let lf=0;
+ const lanTick=(d,tt)=>{lf++;for(let i=0;i<NL;i++){const L=LAN[i];L.y+=L.v*d*(L.y<12?.7:1);L.x+=(.6+Math.sin(tt*.2+L.ph)*.5)*d;L.z+=Math.cos(tt*.17+L.ph)*.35*d;if(L.y>170)spawnL(L,false);
+   const fl=.9+.1*Math.sin(tt*7+L.ph*3);if(lf%2===0||i<8){E.set(Math.sin(tt*.9+L.ph)*.08,0,Math.cos(tt*.8+L.ph)*.08);Q.setFromEuler(E);V.set(L.x,L.y,L.z);SC.set(L.s,L.s,L.s);M4.compose(V,Q,SC);LI.setMatrixAt(i,M4)}lgp[i*3]=L.x;lgp[i*3+1]=L.y+.4*L.s;lgp[i*3+2]=L.z}
+  LI.instanceMatrix.needsUpdate=true;lgg.attributes.position.needsUpdate=true;lgm.opacity=.55+.1*Math.sin(tt*5)};
+ /* ---------- ③ 무심천 유등: 물 위에 떠 천천히 흘러감(연꽃·청사초롱 모양 둘) ---------- */
+ const W=o.water;let UI=null,UG=null,ugp=null,UD=[];if(W){const NU=W.n||46;const ug=new THREE.CylinderGeometry(.55,.65,.7,6);ug.translate(0,.35,0);
+  const um=new THREE.MeshBasicMaterial({color:0xffffff,fog:true,toneMapped:false});UI=new THREE.InstancedMesh(ug,um,NU);F.add(UI);const cA=new THREE.Color(0xffc070),cB=new THREE.Color(0xff6a50),cC=new THREE.Color(0xfff0c0);
+  ugp=new Float32Array(NU*3);UG=new THREE.BufferGeometry();UG.setAttribute('position',new THREE.BufferAttribute(ugp,3));UG.boundingSphere=new THREE.Sphere(new THREE.Vector3((W.x0+W.x1)/2,0,W.z),300);
+  const ugm=new THREE.PointsMaterial({size:4,map:glowTex(),color:0xffa050,transparent:true,opacity:.55,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false});const UP=new THREE.Points(UG,ugm);UP.frustumCulled=false;F.add(UP);UI.userData.gm=ugm;
+  for(let i=0;i<NU;i++){UD.push({x:W.x0+r()*(W.x1-W.x0),dz:(r()-.5)*W.w,v:.5+r()*.5,ph:r()*6,s:.8+r()*.5});UI.setColorAt(i,[cA,cB,cC][i%3])}UI.instanceColor.needsUpdate=true}
+ const uTick=(d,tt)=>{if(!UI)return;for(let i=0;i<UD.length;i++){const u=UD[i];u.x+=u.v*d;if(u.x>W.x1)u.x=W.x0;const z=W.zf?W.zf(u.x)+u.dz:W.z+u.dz,y=(W.y||0)+.05*Math.sin(tt*1.4+u.ph);E.set(0,tt*.1+u.ph,0);Q.setFromEuler(E);V.set(u.x,y,z);SC.set(u.s,u.s,u.s);M4.compose(V,Q,SC);UI.setMatrixAt(i,M4);ugp[i*3]=u.x;ugp[i*3+1]=y+.5;ugp[i*3+2]=z}UI.instanceMatrix.needsUpdate=true;UG.attributes.position.needsUpdate=true;UI.userData.gm.opacity=.45+.1*Math.sin(tt*3)};
+ /* ---------- ④ 라이트 쇼: 공원 둘레에서 하늘로 쏘는 빛기둥 여덟, 8초마다 짜임 바뀜(함께 쓸기·엇갈리기·부채·두근두근) ---------- */
+ const at=(()=>{const c=document.createElement('canvas');c.width=4;c.height=128;const q=c.getContext('2d');const g=q.createLinearGradient(0,0,0,128);g.addColorStop(0,'#000');g.addColorStop(.55,'#333');g.addColorStop(.92,'#fff');g.addColorStop(1,'#fff');q.fillStyle=g;q.fillRect(0,0,4,128);const t=new THREE.CanvasTexture(c);return t})();
+ const bgeo=new THREE.CylinderGeometry(6,.35,170,18,1,true);bgeo.translate(0,85,0);
+ const BPOS=o.beams||[[142,-70],[157,-70],[142,10],[157,10],[142,80],[157,80],[-20,68],[60,68],[110,68]];/* 철당간 큰길 양옆·남사로(트인 길)에서 쏨 */const BCOL=[0xffc860,0xff4a3a,0x3affc0,0x4a8cff,0xff70c0,0xffffff];
+ const BM=BPOS.map(([x,z],i)=>{const m=new THREE.MeshBasicMaterial({color:BCOL[i%BCOL.length],alphaMap:at,transparent:true,opacity:.0,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending,fog:false,toneMapped:false});const b=new THREE.Mesh(bgeo,m);b.position.set(x,.5,z);b.frustumCulled=false;F.add(b);
+  const h=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(),color:m.color,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));h.scale.setScalar(5);h.position.set(x,1.2,z);F.add(h);return {b,m,h,x,z,i}});
+ const beamTick=(d,tt,P)=>{const prog=Math.floor(tt/8)%4,u=tt%8,beat=Math.pow(Math.max(0,Math.sin(tt*Math.PI*2*1.1)),6);
+  for(const B of BM){const k=B.i,ang=Math.atan2(-B.z,-B.x);let tx,tz,op=.32;
+   if(prog===0){const a=Math.sin(tt*.6)*.55;tx=a;tz=Math.cos(tt*.45)*.3}/* 다 같이 쓸기 */
+   else if(prog===1){const a=Math.sin(tt*.9+(k%2)*Math.PI)*.6;tx=a;tz=(k%2?.25:-.25)}/* 엇갈리기 */
+   else if(prog===2){const a=.45+.25*Math.sin(tt*.7);tx=Math.cos(ang)*a*-1;tz=Math.sin(ang)*a}/* 가운데로 모이는 부채 */
+   else{tx=Math.sin(tt*1.3+k)*.35;tz=Math.cos(tt*1.1+k*1.7)*.35;op=.18+.5*beat}/* 두근두근 */
+   B.b.rotation.set(tz,0,tx);if(Math.floor(tt/8)!==B.cc){B.cc=Math.floor(tt/8);B.m.color.setHex(BCOL[(k+B.cc)%BCOL.length]);B.h.material.color.copy(B.m.color)}
+   const fade=Math.min(1,u/.6,(8-u)/.6);let near=1;if(P){const dd=Math.hypot(P.x-B.x,P.z-B.z);near=Math.min(1,Math.max(0,(dd-6)/14))}/* 빛기둥 바로 옆에선 화면이 한 빛으로 덮이지 않게 흐리게 */B.m.opacity=op*(.4+.6*fade)*near;B.h.scale.setScalar(4+3*beat)}};
+ /* ---------- ⑤ 성벽 미디어 파사드: 성벽 면에 빛 그림이 흐름(6초마다 바뀜: 빛 물결·단청 무늬 켜짐·별비·글·성돌 윤곽) ---------- */
+ const WL=o.wall;let wTick=()=>{};if(WL){const cw=1024,ch=128,c=document.createElement('canvas');c.width=cw;c.height=ch;const q=c.getContext('2d');const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.userData.live=true;
+  const wm=new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false,fog:false,polygonOffset:true,polygonOffsetFactor:-2});
+  const pl=new THREE.Mesh(new THREE.PlaneGeometry(WL.len,WL.h),wm);pl.position.set(WL.x,WL.y0+WL.h/2,WL.z);pl.rotation.y=WL.ry;F.add(pl);
+  const ST=[];{let y=0;let sd=5;const rr=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};while(y<ch){const h=18+rr()*14;let x=-rr()*30;while(x<cw){const w=h*(1.2+rr()*1.4);ST.push([x,y,w,h,rr()]);x+=w}y+=h}}
+  const HUE=['#ffc860','#ff5040','#40ffc0','#5a90ff','#ff70c0'];let acc=0;
+  const draw=tt=>{const sc=Math.floor(tt/6)%5,u=(tt%6)/6;q.globalCompositeOperation='source-over';q.fillStyle='rgba(0,0,0,1)';q.fillRect(0,0,cw,ch);q.globalCompositeOperation='lighter';
+   if(sc===0){/* 빛 물결: 여러 빛깔 띠가 가로로 흐름 */for(let i=0;i<5;i++){const x=((u*1.6+i/5)%1)*cw*1.3-cw*.15;const g=q.createLinearGradient(x-140,0,x+140,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.5,HUE[i]);g.addColorStop(1,'rgba(0,0,0,0)');q.globalAlpha=1;q.fillStyle=g;q.fillRect(x-140,0,280,ch);q.fillRect(x-60,0,120,ch)}}
+   else if(sc===1){/* 단청 무늬(머리초 꽃) 차례로 켜짐 */const n=12;for(let i=0;i<n;i++){const cx=(i+.5)*cw/n,cy=ch/2,on=Math.max(0,Math.min(1,u*n*1.3-i));if(!on)continue;q.globalAlpha=on;for(let k=0;k<8;k++){const a=k/8*Math.PI*2+tt*.6;q.fillStyle=HUE[(i+k)%5];q.beginPath();q.ellipse(cx+Math.cos(a)*22,cy+Math.sin(a)*22,14,7,a,0,7);q.fill()}q.fillStyle='#fff6d0';q.beginPath();q.arc(cx,cy,10,0,7);q.fill();q.strokeStyle='#ffc860';q.lineWidth=3;q.beginPath();q.arc(cx,cy,40,0,7);q.stroke()}}
+   else if(sc===2){/* 별비: 금빛 알갱이가 성벽을 타고 흘러내림 */for(let i=0;i<160;i++){const x=(i*61.7)%cw,sp=40+(i*13)%60,y=((tt*sp+i*37)%(ch+40))-20;q.globalAlpha=.9;q.fillStyle=HUE[i%5];q.fillRect(x,y,3,10);q.globalAlpha=.3;q.fillRect(x,y-18,3,18)}}
+   else if(sc===3){/* 글: 위대한 사수, 빛나는 유산 */q.globalAlpha=Math.min(1,u*4,(1-u)*4);q.font='bold 74px "Malgun Gothic",sans-serif';q.textAlign='center';q.textBaseline='middle';const g=q.createLinearGradient(0,0,cw,0);g.addColorStop(0,'#ff7050');g.addColorStop(.5,'#ffe090');g.addColorStop(1,'#60ffd0');q.fillStyle=g;q.fillText('위대한 사수, 빛나는 유산',cw/2,ch/2+4);q.globalAlpha*=.5;q.fillRect(cw*.1,ch-10,cw*.8*u,3)}
+   else{/* 성돌 윤곽: 돌마다 차례로 금빛 */for(const[x,y,w,h,o2]of ST){const on=Math.max(0,Math.sin((tt*2.2-x/90-o2*2)));if(on<.05)continue;q.globalAlpha=on;q.strokeStyle=HUE[((x/120)|0)%5];q.lineWidth=2.5;q.strokeRect(x+2,y+2,w-4,h-4);q.globalAlpha=on*.25;q.fillStyle=q.strokeStyle;q.fillRect(x+2,y+2,w-4,h-4)}}
+   q.globalAlpha=1;t.needsUpdate=true};
+  wTick=(d,tt)=>{acc+=d;if(acc>1/15){acc=0;draw(tt)}};draw(0)}
+ let vis=null,warm=0;
+ const tick=(d,tt,night,P)=>{if(night!==vis){vis=night;F.visible=night}if(!night)return;d=Math.min(d,.05);if(o.fwtest&&!warm){warm=1;/* 시험 사진용: 몇 초 미리 돌려 불꽃이 하늘에 떠 있게 */for(let i=0;i<64;i++)fwTick(.05,true)}fwTick(d,true);lanTick(d,tt);uTick(d,tt);beamTick(d,tt,P);wTick(d,tt)};
+ return {group:F,tick,launch,get st(){return {nextT,shots,vis,b:B.map(x=>x.st).join("")}}};
+}
