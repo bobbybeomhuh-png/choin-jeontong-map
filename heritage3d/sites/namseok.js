@@ -11,6 +11,7 @@ import {mergeGeometries,mergeVertices} from 'three/addons/utils/BufferGeometryUt
 import {getModel,placeHanok} from './hanokkit.js';
 import {mulb,materials} from './sungnyemun.js';
 import {buildHall} from './hallkit.js';
+import {plantWillow} from './treekit.js';
 
 export function buildNamseok(G,S,spots,{TOUCH=false,mini=false}={}){
  const r=mulb(77),NG=new THREE.Group();NG.userData.grade='자료';G.add(NG);
@@ -63,12 +64,9 @@ export function buildNamseok(G,S,spots,{TOUCH=false,mini=false}={}){
   for(let t2=0;t2<NR*5&&k<NR;t2++){const x=X0+15+r()*(X1-X0-30);if(Math.abs(x)<6)continue;const z=44+r()*(Z1-48);const edge=r()<.5;if(!edge&&r()<.75)continue;const s=.6+r()*.7;o.position.set(x,0,z);o.rotation.set(0,r()*6,0);o.scale.set(s,s*(.8+r()*.5),s);o.updateMatrix();im.setMatrixAt(k++,o.matrix)}
   im.count=k;im.userData.grade='-';NG.add(im)}
  /* ---------- 버드나무: 둑 위, 다리에서 떨어져 ---------- */
- if(!mini){const tr=new THREE.MeshStandardMaterial({color:0x4a3c2c,roughness:.95});const lc=document.createElement('canvas');lc.width=128;lc.height=512;const q=lc.getContext('2d');for(let i=0;i<16;i++){const x0=6+r()*116,len=200+r()*300,dx=(r()-.5)*.25;let xx=x0;q.strokeStyle='rgba(90,80,50,.8)';q.lineWidth=1;q.beginPath();q.moveTo(x0,0);q.lineTo(x0+dx*len/5,len);q.stroke();for(let t=4;t<len;t+=5){xx+=dx;q.fillStyle=`hsl(${70+r()*25},${40+r()*25}%,${32+r()*22}%)`;q.beginPath();q.ellipse(xx+(r()-.5)*5,t,1.4+r()*1.4,4+r()*3,(r()-.5)*.8,0,7);q.fill()}}
-  const lt=new THREE.CanvasTexture(lc);lt.colorSpace=THREE.SRGBColorSpace;const lm=new THREE.MeshStandardMaterial({map:lt,alphaTest:.45,side:THREE.DoubleSide,roughness:.9});lm.userData.fin=null;
-  const tg=[],lg=[];for(const zb of[40,Z1+1.1])for(let x=-150;x<=150;x+=8+r()*7){if(Math.abs(x)<9)continue;const xx=x+(r()-.5)*4,zz=zb+(r()-.5)*1.2,H=4.6+r()*2.6;
-   const t=new THREE.CylinderGeometry(.2,.38,H,7);t.rotateZ((r()-.5)*.25);t.translate(xx,TOP+H/2-.1,zz);tg.push(t);
-   for(let j=0;j<42;j++){const a=r()*6.28,rr=.3+r()*3.4,hl=3+r()*3;const p=new THREE.PlaneGeometry(1.5,hl);p.translate(0,-hl/2,0);p.rotateX(-.12-rr*.05);p.rotateY(a+1.57);p.translate(xx+Math.cos(a)*rr,TOP+H+.4+r()*1.2-rr*.25,zz+Math.sin(a)*rr);lg.push(p)}}
-  add(mergeGeometries(tg),tr,{grade:'-'});const lo=add(mergeGeometries(lg),lm,{grade:'-'});lo.userData.fin=null}
+ /* 12/26 청주 큐: 잎 판(1.5m 네모 판 42장)이 네모로 보이고 줄기가 곧은 막대 → treekit 능수버들(굽은 줄기·갈래 가지·가는 가닥)로 교체 */
+ if(!mini){const WL=[];for(const zb of[40,Z1+1.1])for(let x=-150;x<=150;x+=(Math.abs(x)<70?9:15)+r()*6){if(Math.abs(x)<9)continue;WL.push([x+(r()-.5)*4,TOP-.1,zb+(r()-.5)*1.2,.85+r()*.35])}
+  plantWillow(G,WL,{seed:1911,n:220})}
  /* ---------- 다리: 돌기둥 3행 26열 → 멍에돌 → 판석 ---------- */
  {const GT=ph('gidan.jpg',.16,.16);const gm=k=>mat(GT,[1.08*k,1.05*k,1*k],{roughness:.93});const g1=gm(1),g2=gm(.9),g3=gm(1.06),gd=gm(.78);
   const BY=TOP-.45;/* 멍에돌 밑 */
