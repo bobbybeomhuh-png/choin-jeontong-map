@@ -164,6 +164,15 @@ export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.G
      const pl=new THREE.Mesh(new THREE.PlaneGeometry(5,5),pool);pl.rotation.x=-Math.PI/2;pl.position.set(lx,.06,lz);pl.userData.noBatch=true;G.add(pl)}
     else{/* 나무 벤치 */const B=new THREE.Group();B.position.set(px,0,pz);B.rotation.y=ang+(side>0?Math.PI/2:-Math.PI/2);for(let i=0;i<3;i++){const sl=box(1.6,.04,.12,wd);sl.position.set(0,.44,-.14+i*.14);B.add(sl)}const bk=box(1.6,.3,.04,wd);bk.position.set(0,.68,-.24);B.add(bk);for(const sx of[-.7,.7]){const lg=box(.06,.44,.4,ir);lg.position.set(sx,.22,0);B.add(lg)}G.add(B);S(px-.8,px+.8,-9,.5,pz-.8,pz+.8)}
     k++}}}
+ /* ================= 12/26 성안길 야행 거리: 길 위를 가로지르는 청사초롱 줄(등 터널), 가게마다 다른 세로 간판 ================= */
+ if(!mini){const lanB=new THREE.MeshStandardMaterial({color:0x111111,emissive:0x2a5ad8,emissiveIntensity:1.5}),lanR=new THREE.MeshStandardMaterial({color:0x111111,emissive:0xd83a2a,emissiveIntensity:1.7}),cord=M(0x2a2218);
+  const lg1=new THREE.CylinderGeometry(.16,.18,.2,10),lg2=new THREE.CylinderGeometry(.18,.15,.24,10);
+  for(let z=-62;z<=62;z+=5){const cb=new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,10.6,3),cord);cb.rotation.z=Math.PI/2;cb.position.set(146,3.55,z);G.add(cb);
+   for(let k=0;k<4;k++){const x=142.2+k*2.55,sag=.28*Math.sin((k+.5)/4*Math.PI);const c=new THREE.Group();c.position.set(x,3.3-sag,z);const t1=new THREE.Mesh(lg1,lanB);t1.position.y=.11;const t2=new THREE.Mesh(lg2,lanR);t2.position.y=-.11;c.add(t1,t2);c.userData.noBatch=true;G.add(c);YH.lan.push(c)}}
+  const SN=['포목전','유기전','약재','떡집','짚신','주막','지전','어물전','미곡','잡화','갓방','소반'];let si=0;
+  for(const[x,face]of[[140.15,1],[151.85,-1]])for(let z=-60;z<=60;z+=8){if(face<0&&z>=24&&z<=56)continue;const nm=SN[si++%SN.length];
+   const T=tex(64,256,(q,w,h)=>{q.fillStyle='#e8dcc0';q.fillRect(0,0,w,h);q.strokeStyle='#5a3a20';q.lineWidth=6;q.strokeRect(3,3,w-6,h-6);q.fillStyle='#2a1a10';q.font='bold 44px "Batang","Malgun Gothic",serif';q.textAlign='center';q.textBaseline='middle';const ch=[...nm];ch.forEach((c,i)=>q.fillText(c,w/2,h/2+(i-(ch.length-1)/2)*58))});
+   const sg=new THREE.Mesh(new THREE.BoxGeometry(.05,1.2,.32),[M(0x5a3a20),M(0x5a3a20),M(0x5a3a20),M(0x5a3a20),new THREE.MeshStandardMaterial({map:T,roughness:.9,emissive:0xffffff,emissiveMap:T,emissiveIntensity:.08}),new THREE.MeshStandardMaterial({map:T,roughness:.9})]);sg.rotation.y=face>0?Math.PI/2:-Math.PI/2;sg.position.set(x,2.25,z+2.4);G.add(sg)}}
  /* ================= 압각수 소원 줄·영문 앞 달 포토존 (지금의 야행) =================
     2026 야행 반응 좋았던 「은행잎에 소원 쓰기」를 압각수 동쪽 줄에, 영문 비켜선 자리에 둥근 달 문 포토존(유산을 가리지 않게) */
  const WISH=[];
