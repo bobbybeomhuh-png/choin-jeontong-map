@@ -173,6 +173,16 @@ export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.G
   for(const[x,face]of[[140.15,1],[151.85,-1]])for(let z=-60;z<=60;z+=8){if(face<0&&z>=24&&z<=56)continue;const nm=SN[si++%SN.length];
    const T=tex(64,256,(q,w,h)=>{q.fillStyle='#e8dcc0';q.fillRect(0,0,w,h);q.strokeStyle='#5a3a20';q.lineWidth=6;q.strokeRect(3,3,w-6,h-6);q.fillStyle='#2a1a10';q.font='bold 44px "Batang","Malgun Gothic",serif';q.textAlign='center';q.textBaseline='middle';const ch=[...nm];ch.forEach((c,i)=>q.fillText(c,w/2,h/2+(i-(ch.length-1)/2)*58))});
    const sg=new THREE.Mesh(new THREE.BoxGeometry(.05,1.2,.32),[M(0x5a3a20),M(0x5a3a20),M(0x5a3a20),M(0x5a3a20),new THREE.MeshStandardMaterial({map:T,roughness:.9,emissive:0xffffff,emissiveMap:T,emissiveIntensity:.08}),new THREE.MeshStandardMaterial({map:T,roughness:.9})]);sg.rotation.y=face>0?Math.PI/2:-Math.PI/2;sg.position.set(x,2.25,z+2.4);G.add(sg)}}
+ /* ================= 12/26 중앙공원 바닥 결: 한 색 잔디 → 나무 밑 닳은 흙·짙은 풀·마른 풀 얼룩(큰 무늬), 흙길 가장자리 풀 무더기 ================= */
+ if(!mini){let sd7=7771;const rr=()=>{sd7=(sd7*16807)%2147483647;return sd7/2147483647};const PT=tex(1024,640,(q,w,h)=>{q.clearRect(0,0,w,h);const blot=(n,cols,rmin,rmax,al)=>{for(let i=0;i<n;i++){const x=rr()*w,y=rr()*h,rad=rmin+rr()*(rmax-rmin);const g=q.createRadialGradient(x,y,0,x,y,rad);const c=cols[(rr()*cols.length)|0];g.addColorStop(0,`rgba(${c},${al})`);g.addColorStop(1,`rgba(${c},0)`);q.fillStyle=g;q.beginPath();q.ellipse(x,y,rad,rad*(.5+rr()*.6),rr()*3,0,7);q.fill()}};
+   blot(90,['92,104,52','70,88,40'],30,90,.45);blot(70,['150,140,90','138,128,80'],20,70,.35);blot(60,['110,90,60','96,80,52'],14,40,.5)});
+  const pm=new THREE.MeshStandardMaterial({map:PT,transparent:true,depthWrite:false,roughness:1});const pp=new THREE.Mesh(new THREE.PlaneGeometry(214,134),pm);pp.rotation.x=-Math.PI/2;pp.position.set(0,.012,0);pp.visible=false;/* 12/26 얼룩 판은 잔디 결을 덮어 밋밋해져 끔 */
+  const BT=tex(64,64,(q,w,h)=>{q.clearRect(0,0,w,h);for(let i=0;i<22;i++){const x=6+rr()*52,hh=24+rr()*38;q.strokeStyle=['#5a7a32','#6a8a3a','#7a8a40','#4a6a2a'][i%4];q.lineWidth=2+rr()*2;q.beginPath();q.moveTo(x,64);q.quadraticCurveTo(x+(rr()-.5)*10,64-hh*.6,x+(rr()-.5)*16,64-hh);q.stroke()}});
+  const bm=new THREE.MeshStandardMaterial({map:BT,transparent:true,alphaTest:.4,side:THREE.DoubleSide,roughness:1});const bg=new THREE.PlaneGeometry(.7,.45);bg.translate(0,.22,0);
+  const segs=[[[-53.5,62],[-53.5,-2]],[[-53.5,-2],[-17,-14.5]],[[-17,-14.5],[44,-14.5]],[[44,-14.5],[67,-4]],[[5,-35],[38,-35]]];const pts=[];
+  for(const[[x0,z0],[x1,z1]]of segs){const L=Math.hypot(x1-x0,z1-z0),ux=(x1-x0)/L,uz=(z1-z0)/L;for(let d=0;d<L;d+=.9){if(rr()<.35)continue;const sd=rr()<.5?-1:1,o=2.35+rr()*.6;pts.push([x0+ux*d-uz*sd*o,z0+uz*d+ux*sd*o])}}
+  const IM=new THREE.InstancedMesh(bg,bm,pts.length*2);const m4=new THREE.Matrix4(),q4=new THREE.Quaternion(),e=new THREE.Euler(),sc=new THREE.Vector3();let n=0;
+  for(const[x,z]of pts){const a0=rr()*3,s0=.7+rr()*.7;for(const da of[0,Math.PI/2]){e.set(0,a0+da,0);q4.setFromEuler(e);sc.set(s0,s0*(.8+rr()*.5),s0);m4.compose(new THREE.Vector3(x,0,z),q4,sc);IM.setMatrixAt(n++,m4)}}IM.userData.noBatch=true;G.add(IM)}
  /* ================= 압각수 소원 줄·영문 앞 달 포토존 (지금의 야행) =================
     2026 야행 반응 좋았던 「은행잎에 소원 쓰기」를 압각수 동쪽 줄에, 영문 비켜선 자리에 둥근 달 문 포토존(유산을 가리지 않게) */
  const WISH=[];
