@@ -154,6 +154,16 @@ export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.G
   const lm=new THREE.MeshStandardMaterial({color:0x6a5040,emissive:0xffc070,emissiveIntensity:0,roughness:.8});SHOPL.push(lm);
   for(const[xw,face,xl]of[[136.46,1,140.3],[155.64,-1,151.7]]){for(let z=-64;z<=64;z+=8){if(face<0&&z>=24&&z<=56)continue;const gw=new THREE.Mesh(new THREE.PlaneGeometry(7.4,2.4),wm);gw.position.set(xw,1.5,z);gw.rotation.y=face>0?Math.PI/2:-Math.PI/2;gw.userData.noBatch=true;G.add(gw);
     for(const dz of[-2,2]){const l=new THREE.Mesh(new THREE.CylinderGeometry(.13,.15,.32,8),lm);l.position.set(xl,2.35,z+dz);l.userData.noBatch=true;G.add(l);const st=new THREE.Mesh(new THREE.CylinderGeometry(.005,.005,.3,3),M(0x222222));st.position.set(xl,2.66,z+dz);G.add(st)}}}}
+ /* ================= 12/26 중앙공원 길가: 나무 벤치·옛 모양 초롱 가로등(밤에 종이창 빛), 등 밑 빛 웅덩이 ================= */
+ if(!mini){const wd=M(0x6a4a30,{roughness:.85}),ir=M(0x2a2622,{metalness:.5,roughness:.5}),pap=new THREE.MeshStandardMaterial({color:0xe8dcc0,emissive:0xffb060,emissiveIntensity:0,roughness:.9});SHOPL.push(pap);
+  const pool=new THREE.MeshBasicMaterial({map:tex(128,128,(q,w,h)=>{const g=q.createRadialGradient(64,64,2,64,64,64);g.addColorStop(0,'rgba(255,190,110,.55)');g.addColorStop(1,'rgba(255,150,60,0)');q.fillStyle=g;q.fillRect(0,0,w,h)}),transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});SHOPL.push(pool);
+  const seg=[[[-53.5,60],[-53.5,-2]],[[-17,-14.5],[44,-14.5]],[[44,-14.5],[67,-4]],[[-53.5,-2],[-17,-14.5]]];let k=0;
+  for(const[[x0,z0],[x1,z1]]of seg){const L=Math.hypot(x1-x0,z1-z0),ux=(x1-x0)/L,uz=(z1-z0)/L,nx=-uz,nz=ux;for(let d=5;d<L-3;d+=11){const side=(k%2?1:-1),px=x0+ux*d+nx*side*2.6,pz=z0+uz*d+nz*side*2.6;const ang=Math.atan2(ux,uz);
+    if(k%2===0){/* 초롱 가로등 */const po=box(.14,2.7,.14,wd);po.position.set(px,1.35,pz);G.add(po);const arm=box(.6,.08,.08,wd);arm.position.set(px+nx*-side*.25,2.62,pz+nz*-side*.25);arm.rotation.y=ang+Math.PI/2;G.add(arm);
+     const lx=px+nx*-side*.5,lz=pz+nz*-side*.5;const lt=new THREE.Mesh(new THREE.BoxGeometry(.32,.42,.32),pap);lt.position.set(lx,2.28,lz);G.add(lt);const tp=new THREE.Mesh(new THREE.ConeGeometry(.3,.16,4),ir);tp.rotation.y=Math.PI/4;tp.position.set(lx,2.56,lz);G.add(tp);
+     const pl=new THREE.Mesh(new THREE.PlaneGeometry(5,5),pool);pl.rotation.x=-Math.PI/2;pl.position.set(lx,.06,lz);pl.userData.noBatch=true;G.add(pl)}
+    else{/* 나무 벤치 */const B=new THREE.Group();B.position.set(px,0,pz);B.rotation.y=ang+(side>0?Math.PI/2:-Math.PI/2);for(let i=0;i<3;i++){const sl=box(1.6,.04,.12,wd);sl.position.set(0,.44,-.14+i*.14);B.add(sl)}const bk=box(1.6,.3,.04,wd);bk.position.set(0,.68,-.24);B.add(bk);for(const sx of[-.7,.7]){const lg=box(.06,.44,.4,ir);lg.position.set(sx,.22,0);B.add(lg)}G.add(B);S(px-.8,px+.8,-9,.5,pz-.8,pz+.8)}
+    k++}}}
  /* ================= 압각수 소원 줄·영문 앞 달 포토존 (지금의 야행) =================
     2026 야행 반응 좋았던 「은행잎에 소원 쓰기」를 압각수 동쪽 줄에, 영문 비켜선 자리에 둥근 달 문 포토존(유산을 가리지 않게) */
  const WISH=[];
@@ -303,7 +313,7 @@ export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.G
   plantBroad(G,TL,{solids})}
 
  let tt=0;const tick=(P,dt)=>{const d=dt||.016;tt+=d;if(tt<10)DARK();/* LED 화면 천천히 흐름, 초롱 살랑 */for(let i=0;i<YH.lan.length;i++)YH.lan[i].rotation.z=Math.sin(tt*1.3+i*.7)*.06;
-  /* 움직이는 그림: 1초에 열 번 다시 그림 */for(const A of ANIM){A.acc+=d;if(A.acc>.1){A.acc=0;A.draw(A.q,A.w,A.h,tt);A.t.needsUpdate=true}}if(YH.bn)YH.bn.rotation.z=Math.sin(tt*1.3)*.05;if(ANIM.city){const nt=window.__WX&&window.__WX.night;ANIM.city.opacity=nt?.03+.02*Math.sin(tt*.35):.12+.05*Math.sin(tt*.35)}for(const P of PEO)walkP(P,d);idleS(d);for(let k=0;k<WISH.length;k+=1)WISH[k].rotation.z=Math.sin(tt*1.6+k)*.18;if(window.__WX&&window.__WX.night){nightOn();if(SHOPL.length&&SHOPL[0].emissiveIntensity===0){SHOPL[0].emissiveIntensity=1;SHOPL[0].opacity=.75;SHOPL[1].emissiveIntensity=1.5}}};/* 늦게 붙는 지붕 부품도 어둡게 */
+  /* 움직이는 그림: 1초에 열 번 다시 그림 */for(const A of ANIM){A.acc+=d;if(A.acc>.1){A.acc=0;A.draw(A.q,A.w,A.h,tt);A.t.needsUpdate=true}}if(YH.bn)YH.bn.rotation.z=Math.sin(tt*1.3)*.05;if(ANIM.city){const nt=window.__WX&&window.__WX.night;ANIM.city.opacity=nt?.03+.02*Math.sin(tt*.35):.12+.05*Math.sin(tt*.35)}for(const P of PEO)walkP(P,d);idleS(d);for(let k=0;k<WISH.length;k+=1)WISH[k].rotation.z=Math.sin(tt*1.6+k)*.18;if(window.__WX&&window.__WX.night){nightOn();if(SHOPL.length&&SHOPL[0].emissiveIntensity===0){SHOPL[0].emissiveIntensity=1;SHOPL[0].opacity=.75;SHOPL[1].emissiveIntensity=1.5;if(SHOPL[2]){SHOPL[2].emissiveIntensity=1.4;SHOPL[3].opacity=1}}}};/* 늦게 붙는 지붕 부품도 어둡게 */
  const meta={quest:{t:'청주 야행 둘러보기',d:'망선루에서 철당간까지.',steps:[['망선루','망선루'],['압각수','압각수'],['병마절도사 영문','영문'],['철당간','철당간']]},
   title:'청주 야행',hint:'망선루, 압각수, 영문, 철당간을 둘러봐요.',
   nightLights:true,ibl:true,env:{plaza:null,beds:false,trees:false,treeAvoid:()=>true,sign:{x:-50,z:60,lines:['청주 야행','중앙공원과 철당간']}},
