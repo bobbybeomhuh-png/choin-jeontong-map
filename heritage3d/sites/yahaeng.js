@@ -6,7 +6,7 @@
 import * as THREE from 'three';
 import {tex,mulb} from './sungnyemun.js';
 import {buildHall} from './hallkit.js';
-import {getModel,placeHanok,hanokWall} from './hanokkit.js';
+import {getModel,placeHanok,hanokWall,footOf} from './hanokkit.js';
 import {plantBroad} from './treekit.js';
 import {buildApgaksu} from './apgaksu.js';
 import {buildMarket} from './market.js';
@@ -252,7 +252,7 @@ export function buildYahaeng(opts={}){const mini=!!opts.mini;const BOL={m:null};
   placeHanok(G,solids,'gate',CX,z1,0,{hole:true,TOUCH,doors:false});
   const sl=stoneLantern(2.4);sl.position.set(CX-6,0,CZ+10);G.add(sl);const sl2=stoneLantern(2.4);sl2.position.set(CX+6,0,CZ+10);G.add(sl2);
   spots.push({x:CX,y:0,z:CZ+14,r:3.4,t:'청녕각',g:'추정',gs:'청주목 동헌 청녕각은 지금도 남은 건물(정면 6칸·측면 4칸 팔작지붕). 마당 안 자리는 어림, 담장·대문은 다른 관아 참고',h:'청주 목사가 일을 보던 동헌, 청녕각이에요. 성 안 관아 건물 가운데 지금까지 남은 귀한 건물이에요.'});
-  for(const[k2,x,z,ry]of[['nongga',112,-62,0],['choga2',112,-40,0],['nongga',128,-50,Math.PI/2],['choga2',178,10,0],['sarang',180,36,0],['nongga',178,62,0],['choga1',112,-82,0],['choga2',30,-110,0]])placeHanok(G,solids,k2,x,z,ry,{TOUCH,s:.85});
+  for(const[k2,x,z,ry]of[['nongga',112,-62,0],['choga2',112,-40,0],['nongga',128,-50,Math.PI/2],['choga2',178,10,0],['sarang',180,36,0],['nongga',178,62,0],['choga1',112,-82,0],['choga2',30,-110,0],/* 12/27 성안길 뒤 골목 민가를 촘촘히(허범 「전체 다 만들고 디테일」): 서쪽 객사 아래·동쪽 벽인문 둘레 */['choga2',108,-94,0],['nongga',105,-52,0],['sarang',105,-28,0],['choga2',126,-85,Math.PI/2],['nongga',184,-2,0],['sarang',199,10,0],['choga1',181,22,0],['choga2',184,46,0],['nongga',196,55,0],['sarang',196,67,0],['choga1',181,82,0],['choga2',193,28,Math.PI/2],['nongga',202,28,Math.PI/2],['sarang',196,82,Math.PI/2]]){placeHanok(G,solids,k2,x,z,ry,{TOUCH,s:.85});/* 12/27 집마다 흙 마당(잔디 위에 그냥 놓인 것처럼 보이던 것) */const[fw,fd]=footOf(k2,ry,.85);flat(fw+4,fd+4,x,z,YH.ydm||(YH.ydm=M(0x8a7458,{map:ph('yard.jpg',3,3)})),.03)}
   spots.push({x:120,y:0,z:-30,r:3,t:'성 안 민가',g:'추정',gs:'조선 때 성 안에 관아와 함께 민가가 있었다는 것은 기록, 집 모양과 자리는 추정',h:'성 안에는 관아 둘레로 기와집과 초가가 모여 있었어요. 장은 성 밖에서 섰고요.'});
   /* 12/27 청녕각·객사 밤 조명: 창호 안쪽에서 새는 따뜻한 빛 + 앞마당 양쪽 등롱 두 개(밤에만). 등롱 둘레 빛 스프라이트는 그리기 횟수가 700 늘어 뺌 */
  if(!mini){YH.hg=YH.hg||[];const gT=tex(64,64,(q,w,h)=>{const g=q.createLinearGradient(0,h,0,0);g.addColorStop(0,'rgba(255,196,120,1)');g.addColorStop(.7,'rgba(255,176,96,.55)');g.addColorStop(1,'rgba(255,160,80,0)');q.fillStyle=g;q.fillRect(0,0,w,h)}),sT=tex(64,64,(q,w,h)=>{const g=q.createRadialGradient(32,32,1,32,32,32);g.addColorStop(0,'rgba(255,220,150,1)');g.addColorStop(.35,'rgba(255,180,90,.5)');g.addColorStop(1,'rgba(255,150,60,0)');q.fillStyle=g;q.fillRect(0,0,w,h)});
