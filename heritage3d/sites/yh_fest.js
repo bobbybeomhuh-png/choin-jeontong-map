@@ -71,7 +71,25 @@ export function festFX(G,o={}){
    else{/* 성돌 윤곽: 돌마다 차례로 금빛 */for(const[x,y,w,h,o2]of ST){const on=Math.max(0,Math.sin((tt*2.2-x/90-o2*2)));if(on<.05)continue;q.globalAlpha=on;q.strokeStyle=HUE[((x/120)|0)%5];q.lineWidth=2.5;q.strokeRect(x+2,y+2,w-4,h-4);q.globalAlpha=on*.25;q.fillStyle=q.strokeStyle;q.fillRect(x+2,y+2,w-4,h-4)}}
    q.globalAlpha=1;t.needsUpdate=true};
   wTick=(d,tt)=>{acc+=d;if(acc>1/15){acc=0;draw(tt)}};draw(0)}
+ /* ---------- ⑥ 무대 레이저·무빙 라이트: 무대 뒤에서 부채꼴 레이저가 흔들리고, 트러스 위 조명 넷이 무대와 관객을 비춤 ---------- */
+ const ST=o.stage;let sTick=()=>{};if(ST){const NLZ=16;const lzg=new THREE.CylinderGeometry(.09,.09,1,5,1,true);lzg.translate(0,.5,0);const lzm=new THREE.MeshBasicMaterial({transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false,fog:false});const LZ=new THREE.InstancedMesh(lzg,lzm,NLZ);LZ.frustumCulled=false;F.add(LZ);const lzc=new THREE.Color(),UP=new THREE.Vector3(0,1,0),DIR=new THREE.Vector3();for(let i=0;i<NLZ;i++)LZ.setColorAt(i,lzc.setRGB(1,1,1));
+  const mg=new THREE.CylinderGeometry(1.6,.12,9,14,1,true);mg.translate(0,-4.5,0);const MH=[];for(let i=0;i<4;i++){const m=new THREE.MeshBasicMaterial({color:0xffffff,alphaMap:at,transparent:true,opacity:.3,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false,fog:false});
+   /* alphaMap 거꾸로(꼭대기가 밝게) */const b=new THREE.Mesh(mg,m);b.rotation.order='YXZ';const g=new THREE.Group();g.position.set(ST.x-5+i*10/3,ST.y+5.6,ST.z+(i%2?-.5:.5));g.add(b);F.add(g);MH.push({g,b,m,i})}
+  const pal=[[1,.25,.2],[.25,1,.6],[.3,.5,1],[1,.8,.3],[1,.35,.85]];
+  sTick=(d,tt,P)=>{const beat=Math.pow(Math.max(0,Math.sin(tt*Math.PI*2*1.1)),4),prog=Math.floor(tt/6)%3,sx=ST.x,sy=ST.y+3.2,sz=ST.z-2.2,L=60;
+   for(let i=0;i<NLZ;i++){const f=i/(NLZ-1)-.5;let a=f*1.6+(prog===0?Math.sin(tt*1.4)*.5:prog===1?Math.sin(tt*2.2+i)*.25:0),el=prog===2?.15+.25*Math.sin(tt*3+i*.5):.22+Math.sin(tt*.9)*.12;
+    const c=pal[(i+Math.floor(tt/2))%5];DIR.set(Math.sin(a)*Math.cos(el),Math.sin(el),Math.cos(a)*Math.cos(el));Q.setFromUnitVectors(UP,DIR);V.set(sx,sy,sz);SC.set(1+beat,L,1+beat);M4.compose(V,Q,SC);LZ.setMatrixAt(i,M4);const br=.45+.55*beat;LZ.setColorAt(i,lzc.setRGB(c[0]*br,c[1]*br,c[2]*br))}
+   LZ.instanceMatrix.needsUpdate=true;LZ.instanceColor.needsUpdate=true;
+   for(const M of MH){M.b.rotation.x=.5+.35*Math.sin(tt*1.3+M.i);M.b.rotation.z=.6*Math.sin(tt*.8+M.i*1.7);M.g.rotation.y=Math.sin(tt*.5+M.i)*.6;const c=pal[(M.i+Math.floor(tt/3))%5];M.m.color.setRGB(c[0],c[1],c[2]);M.m.opacity=.18+.3*beat}};}
+ /* ---------- ⑦ 내 풍등 날리기: 단추를 누르면 내 자리에서 소원 글을 단 풍등이 하늘로 ---------- */
+ let MYM=null;const WISHES=['청주에 빛이 가득','우리 가족 건강','시민이 지킨 유산','내년에도 야행에서','소원이 이뤄지길','망선루처럼 굳건히','철당간처럼 높이','행복한 밤'];const MY=[];
+ const myLan=(P)=>{if(!P)return null;const w=WISHES[(Math.random()*WISHES.length)|0];const g=new THREE.Group();const b=new THREE.Mesh(lg,MYM||(MYM=new THREE.MeshBasicMaterial({color:0xffa848,side:THREE.DoubleSide,fog:false,toneMapped:false})));b.scale.setScalar(1.8);g.add(b);
+  const c=document.createElement('canvas');c.width=256;c.height=64;const q=c.getContext('2d');q.font='bold 34px "Malgun Gothic",sans-serif';q.textAlign='center';q.textBaseline='middle';q.fillStyle='rgba(40,20,5,.6)';q.fillRect(0,6,256,52);q.fillStyle='#ffe2a0';q.fillText(w,128,33);const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthWrite:false,toneMapped:false,fog:false}));sp.scale.set(4,1,1);sp.position.y=2.6;g.add(sp);
+  const h=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(),color:0xff9a40,transparent:true,opacity:.4,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false,fog:false}));h.scale.setScalar(3.6);h.position.y=.9;g.add(h);
+  g.position.set(P.x,(P.y||0)+1.2,P.z);F.add(g);MY.push({g,t:0,ph:Math.random()*6,sp});return w};
+ const myTick=(d,tt)=>{for(let i=MY.length-1;i>=0;i--){const m=MY[i];m.t+=d;m.g.position.y+=d*(m.t<4?.3:m.t<6?.9:1.5);m.g.position.x+=Math.sin(tt*.4+m.ph)*.4*d;if(m.t>8)m.sp.material.opacity=Math.max(0,1-(m.t-8)/3);if(m.t>70){F.remove(m.g);MY.splice(i,1)}}};
  let vis=null,warm=0;
- const tick=(d,tt,night,P)=>{if(night!==vis){vis=night;F.visible=night}if(!night)return;d=Math.min(d,.05);if(o.fwtest&&!warm){warm=1;/* 시험 사진용: 몇 초 미리 돌려 불꽃이 하늘에 떠 있게 */for(let i=0;i<64;i++)fwTick(.05,true)}fwTick(d,true);lanTick(d,tt);uTick(d,tt);beamTick(d,tt,P);wTick(d,tt)};
- return {group:F,tick,launch,get st(){return {nextT,shots,vis,b:B.map(x=>x.st).join("")}}};
+ const tick=(d,tt,night,P)=>{if(night!==vis){vis=night;F.visible=night}if(!night)return;d=Math.min(d,.05);if(o.fwtest&&!warm){warm=1;/* 시험 사진용: 몇 초 미리 돌려 불꽃이 하늘에 떠 있게 */for(let i=0;i<64;i++)fwTick(.05,true)}fwTick(d,true);lanTick(d,tt);uTick(d,tt);beamTick(d,tt,P);wTick(d,tt);sTick(d,tt,P);myTick(d,tt)};
+ return {group:F,tick,launch,myLan,get st(){return {nextT,shots,vis,b:B.map(x=>x.st).join("")}}};
 }
