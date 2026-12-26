@@ -22,7 +22,7 @@ export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.G
  /* ---------- 땅: 공원 잔디(옛 병영 터), 흙길, 남사로·큰길 ---------- */
  const PX0=-105,PX1=105,PZ0=-62,PZ1=62;
  flat(420,320,20,0,M(0x6e8048,{map:ph('grass.jpg',60,46)}),0);
- const DIRT=M(0xb8a888,{map:ph('yard.jpg',10,10)}),ROAD=M(0xa89878,{map:ph('yard2.jpg',30,3)}),BR=M(0xc0a890,{map:ph('brick.jpg',10,10)});
+ const DIRT=M(0xb8a888,{map:ph('yard.jpg',10,10)}),ROAD=M(0xa89878,{map:ph('yard2.jpg',30,3)}),BR=M(0x9a8c84,{map:ph('brick.jpg',10,10)});
  flat(300,10,20,67,ROAD,.03);/* 남사로(옛 큰길) */
  flat(12,220,146,0,M(0xa89878,{map:ph('yard2.jpg',2,36)}),.031);/* 철당간 큰길(지금 성안길 쪽, 남북) */
  flat(40,43,-37,-23.5,BR,.04);/* 벽돌 광장 */
@@ -71,12 +71,56 @@ export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.G
     옛 상권은 성 밖이 컸지만 성안 큰길에도 가게가 섰음. 가게 모양은 조선 시장 거리 부품(본떠 지은 연출, 추정) */
  buildMarket(G,solids,[],[{x:138.5,z0:-70,z1:-32,face:1,k:3},{x:138.5,z0:-26,z1:22,face:1,k:3},{x:138.5,z0:28,z1:72,face:1,k:3},{x:153.5,z0:-70,z1:-32,face:-1,k:3},{x:153.5,z0:-26,z1:28,face:-1,k:3},{x:153.5,z0:53,z1:72,face:-1,k:3}],{seed:962,mini});
  spots.push({x:146,y:0,z:0,r:3,t:'성안 큰길',g:'추정',gs:'남문과 북문을 잇던 큰길(지금 성안길)은 기록. 가게 모양과 줄은 상상해 지음',h:'읍성 남문과 북문을 잇던 큰길이에요. 일제 때 본정통, 1994년부터 성안길이라 불러요. 지금도 청주에서 가장 붐비는 거리예요.'});
+ /* ================= 지금의 야행(2027.6.4~6) — 옛 공간 안에서 현대식으로 진행되는 모습 =================
+    원칙: 옛 건물은 손대지 않고, 빛·화면·가가(차일 가게)·소품으로만 얹음. 배치는 12/22~23 재단 협의(망선루 2층 디제잉·1층 기둥 사이 LED 다섯 칸·앞 잔디 무대) */
+ const YH={led:[],lan:[]};
+ if(!mini){
+  const glow=(c,i=1.6)=>new THREE.MeshStandardMaterial({color:0x111111,emissive:c,emissiveIntensity:i,roughness:.6});
+  /* 1) 망선루 1층 기둥 사이 LED 다섯 칸(정면): 기둥을 가리지 않게 칸 안쪽에 얇게. 화면은 움직이는 그림(밤 하늘·옛 청주·무이) */
+  const LEDT=[0,1,2,3,4].map(i=>tex(256,224,(q,w,h)=>{const g=q.createLinearGradient(0,0,0,h);g.addColorStop(0,['#0b1a3a','#1a0f30','#0a2030','#20102a','#0b1a3a'][i]);g.addColorStop(1,'#03060c');q.fillStyle=g;q.fillRect(0,0,w,h);
+    for(let k=0;k<70;k++){q.fillStyle=`rgba(255,240,200,${.2+Math.random()*.8})`;q.fillRect(Math.random()*w,Math.random()*h*.6,1.5,1.5)}
+    q.fillStyle='rgba(255,214,120,.95)';q.beginPath();q.arc(w*(.2+i*.15),h*.25,16,0,7);q.fill();
+    q.fillStyle='#0a0d14';q.beginPath();q.moveTo(0,h*.82);for(let x=0;x<=w;x+=16)q.lineTo(x,h*(.74+.06*Math.sin(x*.05+i)));q.lineTo(w,h);q.lineTo(0,h);q.fill();
+    q.strokeStyle='rgba(255,200,120,.9)';q.lineWidth=3;q.strokeRect(2,2,w-4,h-4)}));
+  for(let i=0;i<5;i++){const bw=14.4/5;const x=MX-7.2+bw*(i+.5);const L=new THREE.Mesh(new THREE.PlaneGeometry(bw-.5,2.2),new THREE.MeshStandardMaterial({map:LEDT[i],emissive:0xffffff,emissiveMap:LEDT[i],emissiveIntensity:1.3,roughness:.4}));L.position.set(x,.45+.25+1.1,MZ+3.45);G.add(L);const fr=box(bw-.42,.08,.12,M(0x1a1a1a));fr.position.set(x,.45+.25+2.24,MZ+3.42);G.add(fr);const ft=box(.08,2.3,.12,M(0x1a1a1a));ft.position.set(x-(bw-.5)/2,.45+.25+1.1,MZ+3.42);G.add(ft);YH.led.push(LEDT[i])}
+  /* 2) 망선루 2층 디제잉 자리: 가운데 칸 앞쪽에 낮은 탁자, 판 두 개·믹서 불빛, 뒤 작은 스피커 */
+  {const FL=.45+2.7;const t=box(2.4,.95,.8,M(0x1c1c1e,{roughness:.5}));t.position.set(MX,FL+.48,MZ+1.6);G.add(t);
+   for(const dx of[-.7,.7]){const d=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.03,24),glow(0x3a8cff,1.2));d.position.set(MX+dx,FL+.97,MZ+1.6);G.add(d)}
+   const mx=box(.5,.04,.4,glow(0xff4a8a,1.4));mx.position.set(MX,FL+.97,MZ+1.6);G.add(mx);
+   for(const dx of[-2.2,2.2]){const sp=box(.5,1.1,.5,M(0x151515));sp.position.set(MX+dx,FL+.55,MZ+1.2);G.add(sp);const cn=new THREE.Mesh(new THREE.CircleGeometry(.16,16),M(0x2a2a2a));cn.position.set(MX+dx,FL+.7,MZ+1.46);G.add(cn)}}
+  /* 3) 앞 잔디 공연 무대(크게): 나무 무대+차일 지붕(옛 잔치 차일 모양)·조명 기둥 */
+  {const SX=MX,SZ=-39.5,SW=12,SD=6;const dk=box(SW,.8,SD,M(0x3a3634,{roughness:.7}));dk.position.set(SX,.4,SZ);G.add(dk);S(SX-SW/2,SX+SW/2,-9,.8,SZ-SD/2,SZ+SD/2);
+   const skirt=box(SW+.05,.62,.05,M(0x1d2a4a));skirt.position.set(SX,.38,SZ+SD/2+.03);G.add(skirt);
+   for(let i=0;i<4;i++){const st=box(2,.2,.4,M(0x5a3e28));st.position.set(SX,.1+i*.2,SZ+SD/2+.3+(3-i)*.35);if(i<4){st.scale.y=1;}G.add(st)}
+   const pm=M(0x2a2a2c,{metalness:.6,roughness:.4});for(const[px,pz]of[[-1,-1],[1,-1],[-1,1],[1,1]]){const pl=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,5,8),pm);pl.position.set(SX+px*(SW/2-.2),.8+2.5,SZ+pz*(SD/2-.2));G.add(pl);solids.push({cx:SX+px*(SW/2-.2),cz:SZ+pz*(SD/2-.2),r:.15,y0:0,y1:6})}
+   const CT=tex(256,128,(q,w,h)=>{q.fillStyle='#f3ead6';q.fillRect(0,0,w,h);q.fillStyle='#c84a3a';for(let x=0;x<w;x+=32)q.fillRect(x,0,16,10);q.fillStyle='#2e5a8a';for(let x=16;x<w;x+=32)q.fillRect(x,0,16,10)});
+   const cg=new THREE.PlaneGeometry(SW+.6,SD+.6,12,6);{const P=cg.attributes.position;for(let i=0;i<P.count;i++){const x=P.getX(i)/(SW/2),y=P.getY(i)/(SD/2);P.setZ(i,-.35*(1-x*x)*(1-y*y))}cg.computeVertexNormals()}
+   const ca=new THREE.Mesh(cg,new THREE.MeshStandardMaterial({map:CT,side:THREE.DoubleSide,roughness:.9}));/* 차일 지붕은 망선루를 가려서 뺌(무대 뒤 배경이 망선루) → 위 트러스 가로대만 */const tr=M(0x2a2a2c,{metalness:.6,roughness:.4});for(const pz of[-1,1]){const b=box(SW-.2,.25,.25,tr);b.position.set(SX,5.75,SZ+pz*(SD/2-.2));G.add(b)}for(const px of[-1,1]){const b=box(.25,.25,SD-.2,tr);b.position.set(SX+px*(SW/2-.2),5.75,SZ);G.add(b)}
+   for(let i=0;i<6;i++){const sl=new THREE.Mesh(new THREE.CylinderGeometry(.12,.16,.3,10),glow(0xfff2d0,2));sl.rotation.x=Math.PI/2.6;sl.position.set(SX-SW/2+1+i*(SW-2)/5,5.5,SZ+SD/2-.2);G.add(sl)}
+   spots.push({x:SX,y:0,z:SZ+SD/2+2.4,r:2.6,t:'야행 무대',g:'추정',gs:'망선루 앞 잔디 무대 자리는 2026-12-23 재단 협의. 무대 모양은 상상(추정)',h:'2027 청주 야행 공연 무대예요. 6월 4일부터 6일까지 저녁 6시부터 밤 11시까지 열려요.'})}
+  /* 4) 벽돌 광장 야행 부스: 옛 장터 가가(나무 틀+차일) 모양, 안은 지금의 야행(굿즈·야식·체험) */
+  {const NAMES=['무이 굿즈','청주 야식','성돌 쌓기','유물 복원','도장 찍기','소원 등불','반찬등속','전통 매듭','무이 사진','야행 안내','달빛 차','금속활자'];
+   const wood=M(0x6e4e32,{roughness:.85}),cloth=[0xf1e6cc,0xe8d8b8,0xf4ecd8].map(c=>new THREE.MeshStandardMaterial({color:c,side:THREE.DoubleSide,roughness:.95}));
+   let n=0;for(let row=0;row<3;row++)for(let col=0;col<4;col++){const bx0=-53+col*9.6,bz0=-40+row*13;if(row===1&&col>0&&col<3){n++;continue}const ry=row===2?Math.PI:0;const B=new THREE.Group();B.position.set(bx0+3,0,bz0+(row===2?3:0));B.rotation.y=ry;G.add(B);
+    for(const[px,pz]of[[-1.6,-1.2],[1.6,-1.2],[-1.6,1.2],[1.6,1.2]]){const pl=box(.12,2.5+(pz<0?.3:0),.12,wood);pl.position.set(px,(2.5+(pz<0?.3:0))/2,pz);B.add(pl)}
+    const rf=new THREE.Mesh(new THREE.PlaneGeometry(3.6,2.8,6,4),cloth[n%3]);{const P=rf.geometry.attributes.position;for(let i=0;i<P.count;i++){P.setZ(i,-.12*Math.cos(P.getX(i)*1.7)-.05*Math.sin(P.getY(i)*2))}rf.geometry.computeVertexNormals()}rf.rotation.x=-Math.PI/2+.11;rf.position.set(0,2.68,0);rf.castShadow=true;B.add(rf);
+    const ct=box(3,.9,.6,wood);ct.position.set(0,.45,1.0);B.add(ct);const top=box(3.1,.05,.7,M(0x8a6a48));top.position.set(0,.92,1.0);B.add(top);
+    const nm=NAMES[n%NAMES.length];const ST=tex(256,72,(q,w,h)=>{q.fillStyle='#2b1d14';q.fillRect(0,0,w,h);q.strokeStyle='#d8b060';q.lineWidth=4;q.strokeRect(4,4,w-8,h-8);q.fillStyle='#f6e6c0';q.font='bold 34px "Malgun Gothic",sans-serif';q.textAlign='center';q.textBaseline='middle';q.fillText(nm,w/2,h/2+2)});
+    const sg=new THREE.Mesh(new THREE.PlaneGeometry(1.7,.48),new THREE.MeshStandardMaterial({map:ST,emissive:0xffffff,emissiveMap:ST,emissiveIntensity:.35}));sg.position.set(0,2.25,1.27);B.add(sg);
+    /* 판매대 위 물건(색 상자·작은 등) */for(let k=0;k<5;k++){const it=box(.28,.22+r()*.2,.28,M([0xc8503a,0x3a6a9a,0xe8c050,0x6a9a5a,0xf0e8d8][(k+n)%5]));it.position.set(-1.1+k*.55,1.05,1.0);B.add(it)}
+    const lp=new THREE.Mesh(new THREE.SphereGeometry(.16,10,8),glow(0xffc070,1.8));lp.position.set(0,2.35,0);B.add(lp);
+    const wx=B.position.x,wz=B.position.z;S(wx-1.7,wx+1.7,-9,1,wz-1.3,wz+1.3);n++}
+   spots.push({x:-37,y:0,z:-23.5,r:3,t:'야행 부스',g:'추정',gs:'벽돌 광장에 부스가 선 것은 2025 사진과 지도로 본 추정. 부스 모양은 옛 장터 가가를 본떠 지음',h:'옛 장터 가가 모양 부스에서 무이 굿즈, 청주 야식, 성돌 쌓기와 유물 복원 체험을 해요.'})}
+  /* 5) 청사초롱 줄: 길을 따라 기둥 사이에 줄을 걸고 초롱(위 파랑, 아래 빨강) */
+  {const lanM=[glow(0x2a5ad8,1.6),glow(0xd83a2a,1.8)],pole=M(0x4a3a2a);const line=(x0,z0,x1,z1,step=7)=>{const L=Math.hypot(x1-x0,z1-z0),n=Math.max(1,Math.round(L/step));for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,z=z0+(z1-z0)*i/n;const pl=box(.1,3.2,.1,pole);pl.position.set(x,1.6,z);G.add(pl);if(i<n){const xm=x+(x1-x0)/n/2,zm=z+(z1-z0)/n/2;const c=new THREE.Group();c.position.set(xm,2.55,zm);const tp=new THREE.Mesh(new THREE.CylinderGeometry(.17,.19,.22,10),lanM[0]);tp.position.y=.12;const bt=new THREE.Mesh(new THREE.CylinderGeometry(.19,.16,.26,10),lanM[1]);bt.position.y=-.12;c.add(tp,bt);G.add(c);YH.lan.push(c);const cb=new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,Math.hypot(x1-x0,z1-z0)/n,3),pole);cb.position.set(xm,3.1,zm);cb.rotation.z=Math.PI/2;cb.rotation.y=-Math.atan2(z1-z0,x1-x0);G.add(cb)}}};
+   line(-50.5,60,-50.5,0);line(-56.5,60,-56.5,0);line(-16,-11,44,-11);line(-16,-18,44,-18);line(48,58,48,-8);line(87,58,87,-8);line(141,-66,141,66,8);line(151,-66,151,24,8)}
+ }
  /* ---------- 나무: 공원 둘레 숲(항공사진 「나무 많음」 자리), 길과 마당은 비움 ---------- */
  if(!mini){const free=(x,z)=>!(x>-58&&x<-16&&z>-46&&z<-1)&&!(Math.abs(x+53.5)<5&&z>-2)&&!(z>-19&&z<-10&&x>-18&&x<46)&&!(x>44&&x<91&&z>-11&&z<59)&&!(x>3&&x<40&&z>-63&&z<-33)&&!(x>49&&x<77&&z>-47&&z<-21)&&!(Math.abs(x-PX0-3)<4&&z>-15&&z<23);
   const TL=[];for(let i=0;i<600&&TL.length<150;i++){const x=PX0+4+r()*(PX1-PX0-8),z=PZ0+4+r()*(PZ1-PZ0-8);if(!free(x,z))continue;if(TL.some(t=>Math.hypot(t[0]-x,t[2]-z)<6.5))continue;TL.push([x,0,z,1.1+r()*.6,2.6+r()*.8,[0x5e7a34,0x6e8a3a,0x55703a][i%3]])}
   plantBroad(G,TL,{solids})}
 
- let tt=0;const tick=(P,dt)=>{tt+=dt||.016;if(tt<10)DARK()};/* 늦게 붙는 지붕 부품도 어둡게 */
+ let tt=0;const tick=(P,dt)=>{const d=dt||.016;tt+=d;if(tt<10)DARK();/* LED 화면 천천히 흐름, 초롱 살랑 */for(let i=0;i<YH.led.length;i++){YH.led[i].offset.x=Math.sin(tt*.15+i)*.02}for(let i=0;i<YH.lan.length;i++)YH.lan[i].rotation.z=Math.sin(tt*1.3+i*.7)*.06};/* 늦게 붙는 지붕 부품도 어둡게 */
  const meta={quest:{t:'청주 야행 둘러보기',d:'망선루에서 철당간까지.',steps:[['망선루','망선루'],['압각수','압각수'],['병마절도사 영문','영문'],['철당간','철당간']]},
   title:'청주 야행',hint:'망선루, 압각수, 영문, 철당간을 둘러봐요.',
   ibl:true,env:{plaza:null,beds:false,trees:false,treeAvoid:()=>true,sign:{x:-50,z:60,lines:['청주 야행','중앙공원과 철당간']}},
