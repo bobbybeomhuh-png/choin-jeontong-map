@@ -1,0 +1,75 @@
+/* 청주 야행 마당(2026-12-26 새로 지음, 허범 승인): 2027 청주 국가유산 야행이 열리는 중앙공원과 철당간 일대.
+   기본 골조: 목표는 청주에서 사용. 옛 모습이되 알아볼 수 있게, 예쁘게, 청주 VR·AR과 합칠 품질.
+   바탕=옛 모습(병영 터·망선루·영문·압각수·철당간 큰길), 그 위에 지금의 야행 부스·무대·빛이 자연스럽게 함께 있음(과거와 현대의 공존).
+   배치: 1210 청주 야행/청주_2027_야행_무이_배치안_2026-12-13.png(카카오맵 항공사진 따라 그림, 어림값, 현장 실측 필요). 단위 1=1m, 위(-z)가 북쪽.
+   좌표: 공원 가운데 (0,0), 남사로가 남쪽(+z 66). 철당간은 공원 동쪽 큰길(거리 추정). */
+import * as THREE from 'three';
+import {tex,mulb} from './sungnyemun.js';
+import {buildHall} from './hallkit.js';
+import {getModel} from './hanokkit.js';
+import {plantBroad} from './treekit.js';
+import {buildApgaksu} from './apgaksu.js';
+export function buildYahaeng(opts={}){const mini=!!opts.mini;const G=new THREE.Group();const solids=[],cam=[],spots=[];const r=mulb(2027);const TOUCH=matchMedia('(pointer:coarse)').matches;
+ const tl=new THREE.TextureLoader();
+ const ph=(f,rx,ry)=>{const t=tl.load(new URL('../textures/photo/'+f,import.meta.url).href);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;t.repeat.set(rx,ry);return t};
+ const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.92},o));
+ const box=(w,h,d,m)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.castShadow=b.receiveShadow=true;return b};
+ const S=(x0,x1,y0,y1,z0,z1)=>solids.push({x0,x1,y0,y1,z0,z1});
+ const flat=(w,d,x,z,m,y=.02)=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(w,d),m);p.rotation.x=-Math.PI/2;p.position.set(x,y,z);p.receiveShadow=true;G.add(p);return p};
+ const place=(p,{x,y=0,z,h=null,ry=0})=>{const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;G.add(g);if(mini)return g;getModel(p).then(src=>{if(!src)return;const o=src.clone();const b=new THREE.Box3().setFromObject(o),s=b.getSize(new THREE.Vector3());const sc=h?h/s.y:1;o.scale.setScalar(sc);o.updateMatrixWorld(true);const b2=new THREE.Box3().setFromObject(o);o.position.set(-(b2.min.x+b2.max.x)/2,-b2.min.y,-(b2.min.z+b2.max.z)/2);g.add(o)});return g};
+
+ /* ---------- 땅: 공원 잔디(옛 병영 터), 흙길, 남사로·큰길 ---------- */
+ const PX0=-105,PX1=105,PZ0=-62,PZ1=62;
+ flat(420,320,20,0,M(0x6e8048,{map:ph('grass.jpg',60,46)}),0);
+ const DIRT=M(0xb8a888,{map:ph('yard.jpg',10,10)}),ROAD=M(0xa89878,{map:ph('yard2.jpg',30,3)}),BR=M(0xc0a890,{map:ph('brick.jpg',10,10)});
+ flat(300,10,20,67,ROAD,.03);/* 남사로(옛 큰길) */
+ flat(12,220,146,0,ROAD,.031);/* 철당간 큰길(지금 성안길 쪽, 남북) */
+ flat(40,43,-37,-23.5,BR,.04);/* 벽돌 광장 */
+ flat(7,62,-53.5,31,DIRT,.035);/* 서쪽 남북 길 */
+ flat(62,7,14,-14.5,DIRT,.035);/* 동서 길 */
+ flat(45,68,67.5,24,DIRT,.036);/* 압각수 앞마당 */
+ flat(26,24,63,-34,DIRT,.035);/* 망선루 동쪽 마당 */
+ {const LW=M(0x7e9450,{map:ph('grass2.jpg',8,7)});flat(33,28,21.5,-48,LW,.045)}/* 망선루 잔디마당 */
+ /* 잔디마당 디딤돌(현장 사진: 잔디 위 판석 디딤돌) */{const st=M(0x8e8a80,{map:ph('gidan.jpg',.3,.3),roughness:.95});for(let i=0;i<26;i++){const t=i/25;const x=21.5+(r()-.5)*3+Math.sin(t*5)*2,z=-36-t*8;const g=new THREE.Mesh(new THREE.CylinderGeometry(.35+r()*.2,.4+r()*.2,.06,7),st);g.position.set(x,.06,z);g.rotation.y=r()*3;g.receiveShadow=true;G.add(g)}}
+
+ /* ---------- 망선루: 정면 5칸 측면 3칸 2층 팔작지붕(1461 이백상 중수·한명회 이름, 1923 시민이 제일교회로 옮김, 2000 이곳 복원) ----------
+    현장 사진(2026-12-23): 단청 없는 짙은 나무색, 아래층 나무 기둥, 위층 계자난간, 옆 나무 계단, 낮은 돌 기단 */
+ const MX=21.5,MZ=-55;
+ const MSL=buildHall({x:MX,z:MZ,W:14.4,D:7.2,nx:5,nz:3,FY:.45,PH:2.7,loft:{h:2.7,stone:false},roof:'hip',name:'望仙樓',pillar:0x4a3424,bare:true,bae:false,bracket:'ik',front:'open',back:'open',left:'open',right:'open',rail:true,stairs:'none',inner:true,mini,solids,light:false}).group;G.add(MSL);
+ /* 현장 사진 대조: 망선루 나무는 오래 기름 먹인 짙은 고동색(거의 흑갈색) → 나무 재질만 복제해 어둡게(공용 재질은 그대로) */
+ {const H=new THREE.Color(),hs={},done=new Map();MSL.traverse(o=>{if(!o.isMesh)return;const f=m=>{if(!m||!m.color)return m;if(done.has(m))return done.get(m);m.color.getHSL(hs);let n=m;if(hs.h>.02&&hs.h<.13&&hs.s>.18){n=m.clone();n.color.multiplyScalar(.5);n.color.offsetHSL(0,-.12,0)}done.set(m,n);return n};o.material=Array.isArray(o.material)?o.material.map(f):f(o.material)})}
+ /* 옆 나무 계단(동쪽, 앞에서 뒤로 오름) */if(!mini){const wm=M(0x4e3826,{roughness:.85});const n=14,H=3.15;for(let i=0;i<n;i++){const s=box(1.3,.06,.34,wm);s.position.set(MX+7.2+1.1,.45+H*(i+1)/n,MZ+4.4-i*.3);G.add(s)}for(const dx of[-.68,.68]){const L=Math.hypot(n*.3,H);const sb=box(.1,.3,L,wm);sb.position.set(MX+8.3+dx,.45+H/2,MZ+4.4-n*.15);sb.rotation.x=Math.atan2(H,n*.3);G.add(sb)}}
+ spots.push({x:MX,y:0,z:MZ+6.2,r:2.8,t:'망선루',g:'자료',gs:'정면 5칸·측면 3칸 2층 팔작지붕(국가유산 기록). 치수는 현장 사진 어림',h:'옛 이름은 취경루, 청주 객사 동쪽에 있던 누각이에요. 1923년 헐릴 뻔했을 때 청주 시민들이 제일교회로 옮겨 지켰고, 2000년에 이 자리로 옮겨 다시 세웠어요. 2027 야행 「위대한 사수」의 주인공이에요.'});
+
+ /* ---------- 충청도병마절도사영 영문: 병영 정문, 2층 누문(1988년까지 청녕각으로 잘못 알려짐) ---------- */
+ const YX=61,YZ=46;
+ G.add(buildHall({x:YX,z:YZ,W:9.6,D:4.8,nx:3,nz:1,FY:.5,PH:2.6,loft:{h:3,stone:false},roof:'hip',name:'湖西雄府',pillar:0x8e3a2a,bracket:'ik',front:'open',back:'open',left:'wall',right:'wall',rail:true,stairs:'none',mini,solids,light:false}).group);
+ spots.push({x:YX,y:0,z:YZ+4.6,r:2.6,t:'병마절도사 영문',g:'자료',gs:'2층 누문은 기록. 현판 글씨·치수는 사진 어림(추정)',h:'충청도 병마절도사가 있던 병영의 정문이에요. 지금 중앙공원 자리 전체가 옛 병영이었어요. 오래도록 청녕각으로 잘못 알려졌다가 1988년에 제 이름을 찾았어요.'});
+
+ /* ---------- 압각수: 기존 부품(높이 23.5m) ---------- */
+ buildApgaksu(G,solids,spots,{AX:67,AZ:10,TOUCH,mini});
+
+ /* ---------- 청주읍성 서벽(2013 시민이 찾은 성돌로 복원 35m, 공원 서쪽) ---------- */
+ {const FT=ph('fortwall.jpg',7,1);const fw=box(1.2,3.6,35,M(0xb0a898,{map:FT}));fw.position.set(PX0+3,1.8,4);G.add(fw);S(PX0+2.3,PX0+3.7,-9,3.6,-13.5,21.5);
+  const cap=box(1.5,.25,35.2,M(0x9a9284));cap.position.set(PX0+3,3.72,4);G.add(cap);
+  spots.push({x:PX0+6,y:0,z:4,r:2.6,t:'읍성 성돌',g:'자료',gs:'2013년 시민 성돌 찾기, 중앙공원 서쪽 35m 복원(당시 기사)',h:'1911년 읍성이 헐리며 성돌은 하수구와 집 담장으로 흩어졌어요. 2013년 청주 시민들이 집집마다 성돌을 찾아 와 이 성벽을 다시 쌓았어요.'})}
+
+ /* ---------- 용두사지 철당간(실측 스캔, kyoroki CC BY): 공원 동쪽 큰길 ---------- */
+ const DX=152,DZ=40;
+ {const base=box(4.6,.5,4.6,M(0x9a9284,{map:ph('gidan.jpg',1,1)}));base.position.set(DX,.25,DZ);G.add(base);S(DX-2.3,DX+2.3,-9,.5,DZ-2.3,DZ+2.3);
+  place('cheongju/cheoldanggan',{x:DX,y:.5,z:DZ,h:13.3});solids.push({cx:DX,cz:DZ,r:1.4,y0:0,y1:16});
+  flat(22,22,DX,DZ,M(0xa8a090,{map:ph('gidan.jpg',5,5)}),.04);
+  spots.push({x:DX-4.6,y:0,z:DZ+3.4,r:2.6,t:'철당간',g:'실측',gs:'철당간 모양은 실측 스캔. 공원에서 떨어진 거리는 추정',h:'고려 광종 13년(962)에 세운 쇠 당간이에요(국보). 처음엔 쇠통 서른 단이었고 지금은 스무 단이 남았어요.'})}
+
+ /* ---------- 나무: 공원 둘레 숲(항공사진 「나무 많음」 자리), 길과 마당은 비움 ---------- */
+ if(!mini){const free=(x,z)=>!(x>-58&&x<-16&&z>-46&&z<-1)&&!(Math.abs(x+53.5)<5&&z>-2)&&!(z>-19&&z<-10&&x>-18&&x<46)&&!(x>44&&x<91&&z>-11&&z<59)&&!(x>3&&x<40&&z>-63&&z<-33)&&!(x>49&&x<77&&z>-47&&z<-21)&&!(Math.abs(x-PX0-3)<4&&z>-15&&z<23);
+  const TL=[];for(let i=0;i<600&&TL.length<150;i++){const x=PX0+4+r()*(PX1-PX0-8),z=PZ0+4+r()*(PZ1-PZ0-8);if(!free(x,z))continue;if(TL.some(t=>Math.hypot(t[0]-x,t[2]-z)<6.5))continue;TL.push([x,0,z,1.1+r()*.6,2.6+r()*.8,[0x5e7a34,0x6e8a3a,0x55703a][i%3]])}
+  plantBroad(G,TL,{solids})}
+
+ const tick=()=>{};
+ const meta={quest:{t:'청주 야행 둘러보기',d:'망선루에서 철당간까지.',steps:[['망선루','망선루'],['압각수','압각수'],['병마절도사 영문','영문'],['철당간','철당간']]},
+  title:'청주 야행',hint:'망선루, 압각수, 영문, 철당간을 둘러봐요.',
+  ibl:true,env:{plaza:null,beds:false,trees:false,treeAvoid:()=>true,sign:{x:-50,z:60,lines:['청주 야행','중앙공원과 철당간']}},
+  npc:[],bounds:[-120,170,-75,80],level:()=>'청주 야행',camCap:()=>Infinity,fillAvoid:()=>true,tick,
+  mini:{S:1,ox:-25,oz:0,draw(g,X,Z,S){g.fillStyle='#7a944a';g.fillRect(0,0,300,300);g.fillStyle='#b8a888';g.fillRect(X(-120),Z(62),290*S,10*S);g.fillRect(X(140),Z(-75),12*S,150*S);g.fillStyle='#c0a890';g.fillRect(X(-57),Z(-45),40*S,43*S);g.fillStyle='#5a3a26';g.fillRect(X(MX-7),Z(MZ-4),14*S,8*S);g.fillRect(X(YX-5),Z(YZ-3),10*S,6*S);g.fillStyle='#d8b830';g.beginPath();g.arc(X(67),Z(10),6,0,7);g.fill();g.fillStyle='#333';g.fillRect(X(DX-2),Z(DZ-2),4,4)}}};
+ return Object.assign({group:G,solids,cam,spots,spawn:{x:21.5,z:-24,yaw:Math.PI},size:{}},meta)}
